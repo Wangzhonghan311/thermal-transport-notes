@@ -1,10 +1,10 @@
 # Transport and equilibrium
 
-**Zhonghan Wang · 30 December 2026 · Preprints v1.0.0**
+**Zhonghan Wang · 30 December 2026 · Preprints v1.0.1**
 
 How much can a local observation tell us about heat transport? The papers study the statistics needed to predict a response, the behavior of specific chains, and bounds on quantum equilibrium fluctuations.
 
-[Read the collection](https://wangzhonghan311.github.io/research/thermal-transport/) · [Download all seven papers](https://github.com/Wangzhonghan311/thermal-transport-notes/releases/download/v1.0.0/Transport-and-equilibrium.pdf) · [Versioned files and checksums](https://github.com/Wangzhonghan311/thermal-transport-notes/releases/tag/v1.0.0)
+[Read the collection](https://wangzhonghan311.github.io/research/thermal-transport/) · [Download all seven papers](https://github.com/Wangzhonghan311/thermal-transport-notes/releases/download/v1.0.1/Transport-and-equilibrium.pdf) · [Versioned files and checksums](https://github.com/Wangzhonghan311/thermal-transport-notes/releases/tag/v1.0.1)
 
 | Paper | Manuscript | Companion calculations |
 | --- | --- | --- |
@@ -18,9 +18,11 @@ How much can a local observation tell us about heat transport? The papers study 
 
 ## Scope
 
-These manuscripts are provisional and have not been peer reviewed. The papers give their own hypotheses. In particular, the window result uses a known distribution of consecutive bonds. The single-peak conductance guarantee is for a specified pair of oscillators. The phonon resonance calculation does not derive a fractional heat equation. The pinned-chain coefficient is a prediction for a different model from the unpinned example.
+The papers give their own hypotheses. In particular, the window result uses a known distribution of consecutive bonds. The single-peak conductance guarantee is for a specified pair of oscillators. The phonon resonance calculation does not derive a fractional heat equation. The pinned-chain coefficient is a prediction for a different model from the unpinned example.
 
-Zhonghan Wang directed the research project and set its objectives. OpenAI Codex contributed substantially to the mathematical development, proofs, literature searches, calculations, writing and internal checks. External specialist review remains open.
+## Author contribution and use of AI
+
+Zhonghan Wang conceived and led the research, defined the objectives and verification standards, reviewed and verified the arguments and results, and takes full responsibility for the manuscript. AI assistance (OpenAI Codex) was used for mathematical derivation, literature checking, numerical and symbolic calculations, drafting, and internal verification.
 
 ## Run the checks
 
@@ -47,4 +49,4 @@ This writes `paper.pdf`. The distributed PDF in the same folder is named after t
 
 ## Citation
 
-Use the individual manuscript title, Zhonghan Wang, 2026, version 1.0.0, and the paper page linked in the table. The citation file identifies the computational supplement.
+Use the individual manuscript title, Zhonghan Wang, 2026, version 1.0.1, and the paper page linked in the table. The citation file identifies the computational supplement.
