@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "For a specific result, cite the individual paper using its title and version."
+title: "Transport and equilibrium — computational supplement"
+version: "1.0.0"
+date-released: 2026-12-30
+type: software
+authors:
+  - family-names: Wang
+    given-names: Zhonghan
+url: "https://wangzhonghan311.github.io/research/thermal-transport/"
+repository-code: "https://github.com/Wangzhonghan311/thermal-transport-notes"

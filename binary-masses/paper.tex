@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,microtype}
+\usepackage{xcolor,fancyhdr}
+\usepackage[unicode,breaklinks=true,colorlinks=true]{hyperref}
+\definecolor{deep}{HTML}{173F50}
+\definecolor{accent}{HTML}{00676D}
+\hypersetup{linkcolor=deep,urlcolor=accent,citecolor=accent,pdfauthor={Zhonghan Wang},pdfsubject={Research preprint, v1.0.0. Not peer reviewed.}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep} Zhonghan Wang}
+\fancyhead[R]{\small\sffamily\color{deep} TRANSPORT AND EQUILIBRIUM\quad / \quad DISORDER}
+\fancyfoot[L]{\footnotesize\sffamily\color{deep} Preprint v1.0.0\enspace$\cdot$\enspace 30 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\papertitle}[1]{%
+\hypersetup{pdftitle={#1}}%
+\thispagestyle{plain}\noindent{\sffamily\small\bfseries\color{accent} TRANSPORT AND EQUILIBRIUM\hfill RESEARCH PREPRINT}\par
+\vspace{4pt}\hrule\vspace{15pt}
+\noindent{\LARGE\bfseries\color{deep}\raggedright #1\par}
+\vspace{12pt}\noindent{\large Zhonghan Wang}\hfill{\small 30 December 2026\quad v1.0.0}\par
+\vspace{5pt}\noindent{\small\itshape AI-assisted manuscript. The results are provisional and have not been peer reviewed.}\par
+\vspace{4pt}}
+\begin{document}
+\papertitle{Binary harmonic chains with identical three-site laws and different low-frequency scattering orders}
+\begin{abstract}
+A stationary chain of masses 1 and 2 is built from independent 72-site cells. Changing a parity constraint leaves every joint law on at most three sites unchanged, at arbitrary separations. The common mass spectrum starts with $(3115/48)k^6$. Yet the first random reflection term in a cell is cubic in frequency for one parity and quartic for the other. We compute both coefficients and derive bounds on the disorder-averaged Langevin conductance by contraction on the projective circle and a count of transmission peaks. The free-end decay powers are $1/6$ and $1/8$. For fixed positive end springs the corresponding powers are $1/2$ and $3/8$, with a logarithmic loss in the upper bound. The argument does not identify limiting amplitudes or sample fluctuations.
+\end{abstract}
+
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\SL}{\mathrm{SL}(2,\mathbb R)}
+\newcommand{\proj}{\mathbb{RP}^1}
+\section{What information determines the decay power?}
+
+In a chain of unit springs, how much of the spatial law of the masses does a low-frequency wave detect? Correlated isotopic disorder can change the length dependence of heat conduction \cite{hgt}. Related calculations treat correlated mass and bond disorder with weak bond disorder and weak impedance mismatches \cite{hg}. Fourth-order effects of non-Gaussian disorder also arise in perturbative localization theory \cite{tessieri}. The issue here is whether a change in transport can remain invisible even to the complete collection of three-site distributions at fixed mass contrast. We use an open chain and consider conductance, the current per unit temperature difference. Multiplication by length would change the powers. For comparison, Ajanki and Huveneers \cite{ah} obtain a $3/2$ decay power for the mean current in their independent-mass setting.
+
+\subsection{A family with one variable probability}
+Let $0\le\delta\le1$. Independently in each cell draw four signs with law
+\[
+ \Pr(s_1,s_2,s_3,s_4)=\tfrac1{16}\bigl(1+(2\delta-1)s_1s_2s_3s_4\bigr).
+\]
+Write $u=(1,-1,-1,1,-1,1,1,-1)$. For the pairs $(i,j)=(1,2),(3,4)$ in that order, append the signs $u_r s_i,u_r s_j$ for $r=0,\ldots,7$ in order. Convert each of these 32 signs $X$ to a mass $(3+X)/2$. Append four independent mass words, chosen uniformly from the rows $A,A,B,B$ in succession, independently of the signs.
+\[
+\begin{array}{c@{\qquad}cc}
+\toprule
+ &\text{first word}&\text{second word}\\ \midrule
+ A&\mathtt{12212112}&\mathtt{21121221}\\
+ B&\mathtt{121222111212}&\mathtt{212111222121}\\ \bottomrule
+\end{array}
+\]
+Concatenate cells in both directions and shift by an independent uniform offset in $\{0,\ldots,71\}$. This is stationary. It is ergodic since on each phase the shift by 72 is a Bernoulli shift and the unit shift permutes all phases transitively.
+
+\begin{theorem}\label{th:main}
+All these processes have identical joint laws on any set of at most three sites. Their centered mass covariance $C_j$ vanishes for $|j|\ge72$, and
+\[
+ \sum_j C_j e^{ikj}=\frac{3115}{48}k^6+O(k^8).
+\]
+Take $N$ successive sites, unit nearest-neighbor springs, no bulk pinning, end springs of strength $h$ and identical Langevin friction $\gamma>0$. Let $G_N(h)$ be the conductance defined in Section~\ref{sec:contact}. Set $n=N/72$ and define $w>0$ by
+\begin{equation}\label{eq:width}
+ n(B_0\delta w^6+D_0w^8)=1,\qquad B_0=8/3,\qquad D_0=169234 .
+\end{equation}
+For sufficiently large $N$, uniformly in $\delta$, one has
+\begin{align}
+ c w &\le \Ex G_N(0)\le Cw,\label{eq:free}\\
+ c_h w^3 &\le \Ex G_N(h)\le C_h w^3(\log N)^{1/2}
+             \qquad(h>0\text{ fixed}).\label{eq:pin}
+\end{align}
+Here and below constants may depend on $\gamma$. In particular the limit of $-\log\Ex G_N(h)/\log N$ is as follows for fixed $\delta$.
+\[
+\begin{array}{c@{\qquad}cc}
+\toprule
+ & h=0 & h>0\\ \midrule
+ \delta=0 &1/8&3/8\\
+ 0<\delta\le1 &1/6&1/2\\ \bottomrule
+\end{array}
+\]
+\end{theorem}
+
+The bounds also apply to samples consisting of whole cells. They concern the disorder average. The normalization in \eqref{eq:width} uses the two leading scattering coefficients computed below. Bounds up to constants cannot single out this particular normalization.
+
+\section{Common statistics and different cell transfers}
+Any three of the four signs are independent and fair, as summing over a missing sign removes the parity term. Each of the first 32 sites reads a single sign. Conditioning on the offset and using independence across cells proves the joint-law assertion. Every position within a cell has mean mass $3/2$. Thus only pairs in the same cell contribute to the covariance and, writing $X_j=2m_j-3$ within a cell,
+\[
+ \widehat C(k)=\frac1{4\cdot72}\Ex\left|\sum_{j=0}^{71} X_j e^{ikj}\right|^2 .
+\]
+For each of the four interlaced sign sequences and the four appended words, the signed moments of degrees $0,1,2$ vanish separately. This follows by summing the displayed words. The absolute third moments are $8\cdot48$ for each interlaced sequence and $48,48,198,198$ for the words. Translation leaves them unchanged and doubling the spacing multiplies a third moment by eight. Their signs are pairwise independent. Consequently the second moment of the total signed third moment is
+$4\cdot384^2+2\cdot48^2+2\cdot198^2=672840$.
+Division by $4\cdot72\cdot(3!)^2$ gives the claimed coefficient. Evenness gives the stated remainder.
+
+\subsection{An integer calculation}
+In coordinates $(q_j,(q_j-q_{j-1})/\omega)$ the site transfer and a word transfer are
+\[
+ D_m=\begin{pmatrix}1-m\omega^2&\omega\\-m\omega&1\end{pmatrix},
+ \qquad T=D_{m_{\ell}}\cdots D_{m_1}.
+\]
+Write $T_d=[\omega^d]T$ and $E_{ij}$ for the matrix units. For a whole cell,
+\begin{align*}
+ T_0&=I, &T_1&=\begin{pmatrix}0&72\\-108&0\end{pmatrix},
+ &T_2&=\diag(-3942,-3834),\\
+ T_3&=\begin{pmatrix}0&-93294\\139926+c&0\end{pmatrix},
+ &c&=-2(s_1s_2+s_3s_4).
+\end{align*}
+In particular $\Ex c=0$ and $\Ex c^2=16\delta$. For negative parity,
+\[
+ T_4-\Ex[T_4\mid s_1s_2s_3s_4=-1]=d\,\diag(1,-1),\qquad
+ \Ex[d^2\mid s_1s_2s_3s_4=-1]=169234 .
+\]
+Conditional laws here refer to the two uniform parity ensembles even at a parameter endpoint.
+
+For a reproducible calculation, initialize $(q,r)$ to either column of $I$ and work modulo $\omega^5$. For each next mass $m$ apply, in order,
+\[
+ r\gets r-m\omega q,\qquad q\gets q+\omega r .
+\]
+Even coefficients are diagonal and odd ones off diagonal. The following intermediate entries suffice to check the random terms. In the prefix, group the signs by $s_1s_2$ and $s_3s_4$. The third-order lower entry is $12268+c$. For negative parity the fourth-order upper diagonal entry takes the four values below, each twice among eight choices.
+\[
+\begin{array}{lrr}
+\toprule
+\text{part}& (T_3)_{12} & (T_4)_{11}\\ \midrule
+\text{prefix, negative parity}&-8184&103798,103862,104566,104630\\
+ A&-126&444,492\\
+ B&-429&2137,2335\\ \bottomrule
+\end{array}
+\]
+The two words in each row $A,B$ agree through order three. The prefix agrees through order two for every sign choice. On negative parity all cross terms contributing to the fourth coefficient of the product are deterministic. Its trace is then fixed by $\det T=1$. The variance is the sum
+$148480+2\cdot24^2+2\cdot99^2=169234$.
+The accompanying \texttt{check.py} enumerates 128 cells per parity. It verifies the three moment tensors of the signs, the spectral coefficient and the variances of $(T_3)_{21}$ and $(T_4)_{11}$. The latter variance for positive parity is $219286$.
+
+\subsection{An elliptic mean and a reflection coefficient}\label{sec:mean}
+Put $a=\sqrt{3/2}$, $C_0=\diag(\sqrt a,1/\sqrt a)$,
+$J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$,
+$R_\theta=\exp(\theta J)$ and $\eta=72a$. Then $C_0 T_1 C_0^{-1}=\eta J$.
+Let $M=\Ex T$, $r=\sqrt{\det M}$ and
+$\sigma^2=\delta\omega^6+\omega^8$.
+The table gives $\Ex\|T-M\|^2\le C\sigma^2$, with operator norm throughout unless marked otherwise. Since $1=\det M+\Ex\det(T-M)$, we have $r=1+O(\sigma^2)$.
+
+For small $\omega$ there is a real analytic change of basis $C_\omega=C_0+O(\omega)$ with
+\begin{equation}\label{eq:mean}
+ P=C_\omega T C_\omega^{-1},\qquad \Ex P=rR_\theta,
+ \qquad \theta=\eta\omega+O(\omega^2).
+\end{equation}
+Indeed $F=C_0(M/r)C_0^{-1}$ has determinant one and half-trace $1-\eta^2\omega^2/2+O(\omega^3)$. Take the analytic branch of its angle with positive derivative at zero. Then $K=(F-\cos\theta\,I)/\sin\theta$ extends to $J$ at zero, and $K^2=-I$. In the basis $(e_1,-Ke_1)$ it equals $J$. These constructions and derivative bounds are uniform by compactness of $[0,1]$.
+
+Identify a vector with the complex number $q-ir'$ for real coordinates $(q,r')$. A real matrix acts as $z\mapsto\alpha z+\beta\bar z$ with
+$\beta=(P_{11}-P_{22}-i(P_{12}+P_{21}))/2$.
+This coefficient measures conversion between the two rotating components. It vanishes on rotations, so $\Ex\beta=0$. Conjugation sends $E_{21}$ to $E_{21}/a$ at zero and preserves diagonal matrices there. The preceding calculations give
+\begin{equation}\label{eq:scatter}
+ \Ex|\beta|^2=B_0\delta\omega^6+D_0\omega^8+
+ O(\delta\omega^7+\omega^9).
+\end{equation}
+Indeed the squared cubic coefficient averages to $16\delta/(4a^2)$. At $\delta=0$ the leading term is the squared quartic coefficient. The order-seven coefficient vanishes there and the order-eight coefficient varies by $O(\delta)$ by analyticity. Equivalently, the first difference of two transfers at the relevant order has a nonzero symmetric traceless part in sound coordinates. This rules out a difference due solely to a random rotation.
+
+\section{The contacts and the frequency integral}\label{sec:contact}
+For positions $q_j$ and momenta $p_j$ use the Hamiltonian
+\[
+ \mathcal H=\sum_{j=1}^N\frac{p_j^2}{2m_j}
+ +\frac12\sum_{j=1}^{N-1}(q_{j+1}-q_j)^2+\frac h2(q_1^2+q_N^2).
+\]
+Each end has additional force $-\gamma\dot q+\sqrt{2\gamma T_{\rm bath}}\,\dot W$ with independent Brownian motions. Write $K_N$ for the potential Hessian, $M_N$ for the diagonal mass matrix, $B_N=e_1e_1^t+e_Ne_N^t$ and $D=K_N-\omega^2 M_N-i\gamma\omega B_N$. Then
+\begin{equation}\label{eq:conduct}
+ G_N(h)=\frac1{2\pi}\int_0^\infty\tau(\omega)\,d\omega,
+ \qquad \tau=4\gamma^2\omega^2 |(D^{-1})_{1N}|^2.
+\end{equation}
+To see this, dissipation of energy in the homogeneous equation is $\gamma(\dot q_1^2+\dot q_N^2)$. A motion without loss has zero velocities throughout by the neighboring equations, leaving only the uniform translation when $h=0$. After removing this coordinate the linear dynamics is stable. The right bath contributes $2\gamma T_R\int_{\mathbb R}\omega^2 |(D^{-1})_{1N}|^2\,d\omega/(2\pi)$ to the stationary left velocity variance by Fourier transformation of the noise convolution. The left bath supplies $\gamma(T_L/m_1-\Ex_{\rm bath}\dot q_1^2)$. Linearity and zero current at equal temperatures give \eqref{eq:conduct}.
+
+Let $U_x=I+xE_{12}$, $L_x=I+xE_{21}$, $H=\diag(\sqrt\gamma,1/\sqrt\gamma)$ and set
+\[
+ V=U_{-\omega}D_{m_N}\cdots D_{m_1},\qquad
+ b=h/\omega,\qquad Z=HL_b V L_b H^{-1}.
+\]
+The tridiagonal cofactor is one. Starting the recurrence with $q_1=1$, $q_0=1-h+i\gamma\omega$ gives
+$\det D/\omega=(b-i\gamma,1)V(1,b-i\gamma)^t$.
+Expanding its squared modulus using $\det V=1$ gives
+\begin{equation}\label{eq:tau}
+ \tau=4/(2+\|Z\|_F^2)\le1 .
+\end{equation}
+For $\omega>W$ large enough the diagonal entries of $D$ have modulus at least $1+c\omega^2$. Induction on leading minors via the tridiagonal recursion bounds $|\det D|$ below by $(c\omega^2)^N$. Hence the integral above $W$ is exponentially small.
+
+\section{Suppression of transmission above the acoustic window}
+
+On $L^2(\proj,dv)$, with uniform angular probability $dv$, define
+\[
+ (\mathcal U_A f)(v)=\|A^{-1}v\|^{-1} f([A^{-1}v]),\qquad A\in\SL,
+\]
+using a unit representative of each line. The angular Jacobian is $\|A^{-1}v\|^{-2}$, so this is a unitary representation and $|\mathcal U_A f|^2dv=A_*(|f|^2dv)$. Also
+$\tau\le4\|Z\|^{-2}\le4\langle1,\mathcal U_Z1\rangle$ since $\|Z^{-1}\|=\|Z\|\ge1$.
+Condition on the offset and the two incomplete cells, if present. Let $l=n+O(1)$ be the number of complete cells and $\mathcal B=\Ex\mathcal U_T$. Independence and unitarity of all deterministic factors give
+\begin{equation}\label{eq:B}
+ \Ex[\tau\mid\text{end pieces}]\le4\|\mathcal B^l\|.
+\end{equation}
+A common change of basis leaves this operator norm unchanged.
+
+\begin{lemma}\label{lem:low}
+There are $c,C,\omega_0>0$, independent of $\delta$, such that
+$\|\mathcal B^l\|\le C\exp(-cl\sigma^2)$ for $0<\omega<\omega_0$.
+\end{lemma}
+\begin{proof}
+Use $P$ from \eqref{eq:mean} in the representation. Set $k=\lfloor1/\omega\rfloor$. If a loss at least $c k\sigma^2$ in squared norm over $k$ steps fails, there are $\omega\downarrow0$, varying parameters and unit vectors $f_0$ such that $f_{j+1}=\mathcal B f_j$ and
+\[
+ e_j=\|f_j\|_2^2-\|f_{j+1}\|_2^2
+     =\Ex\|\mathcal U_P f_j-f_{j+1}\|_2^2,\qquad
+ \sum_{j<k} e_j=o(k\sigma^2).
+\]
+Write $\mu_j=|f_j|^2dv$. These measures have masses uniformly tending to one. The difference $\Ex P_*\mu_j-\mu_{j+1}$ is positive of mass $e_j$ by Jensen's inequality. Parameterize $v=(\cos t,-\sin t)$ and let $m_{j,d}=\int e^{2idt}\,d\mu_j$ for $d=1,2$. Since every $P=R_\theta+O(\omega^3)$, iteration gives
+\[
+ m_{j,d}=e^{2idj\theta}m_{0,d}+O(k\omega^3+\textstyle\sum_{i<k}e_i)
+       =e^{2idj\theta}m_{0,d}+o(1)
+\]
+uniformly in $j\le k$.
+
+If $\delta\ge\omega^2$, choose two positive-parity cells with different cubic entries and put $p=3$, $\rho=\delta/128$. Otherwise take two negative-parity cells differing in one $A$ word and put $p=4$, $\rho=(1-\delta)/128$. Each chosen cell has weight $\rho$ and $\sigma^2\le C\rho\omega^{2p}$. Pass to a subsequence fixing the choice. The pair $P,P'$ satisfies $P-P'=\omega^p G+O(\omega^{p+1})$ with $G$ a nonzero multiple of $E_{21}$ or $\diag(1,-1)$. Cauchy--Schwarz applied to the squared moduli of the two images gives
+\[
+ \|P_*\mu_j-P'_*\mu_j\|_{\rm TV}\le4\sqrt{e_j/\rho}.
+\]
+After division by $\omega^p$ the mean square over $j<k$ tends to zero.
+
+The first angular Fourier test detects both possibilities for $G$. In complex coordinates write $Gz=i\lambda z+\beta_G\bar z$ with $\lambda$ real, $\beta_G\ne0$ and $\tr G=0$. For $z=e^{it}$ the test is $z/\bar z$. Differentiating at the identity, the difference of the two transformed tests divided by $\omega^p$ is uniformly
+$\beta_G+2i\lambda e^{2it}-\overline{\beta_G}e^{4it}+o(1)$.
+Integrate against $\mu_j$, pass to limits $m_{0,d}\to v_d$ along a subsequence, and use $j\theta=\eta j\omega+o(1)$. The vanishing mean square gives the Riemann integral of the squared modulus of
+\[
+ \beta_G+2i\lambda v_1 e^{2i\eta x}-\overline{\beta_G}v_2 e^{4i\eta x}
+\]
+equal to zero on $[0,1]$. This contradicts the nonzero constant term. Applying the resulting contraction to successive blocks of $k$ steps proves the lemma since $k\sigma^2$ is bounded.
+\end{proof}
+
+\begin{lemma}\label{lem:away}
+On $[\omega_0,W]$ one has $\sup_{\omega,\delta}\|\mathcal B\|<1$.
+\end{lemma}
+\begin{proof}
+If the supremum were one, pass to convergent parameters and a weak limit $\mu$ of the squared moduli of unit vectors whose average images have norms tending to one. The variance identity in Lemma~\ref{lem:low} forces every transfer having positive limiting weight to send $\mu$ to the same probability. This follows by testing continuous functions, since the projective maps converge uniformly.
+
+Fix the prefix and one of the two repeated rows, varying the other. By absorbing the common input factor and canceling the common output factor, the four products of two letters from that row must have a common image of some probability. Write its two word matrices as $T,TS$. Comparing $TT$ first with $TTS$ and then with $TST$ forces invariance of this probability under both $S$ and $S'=T^{-1}ST$. Such invariance is impossible if
+\[
+ P_*(y)=(\tr S)((\tr S)^2-4)\det(SS'-S'S)\ne0,\qquad y=\omega^2 .
+\]
+Indeed the finite set of atoms of largest mass, if present, is invariant. On one or two points a swap is excluded by nonzero trace, so a common eigenline makes the determinant zero. On three or more points the projective group is finite since three images determine a projective map. For an atomless invariant measure the group must be bounded. Otherwise matrices divided by their diverging norms have a rank-one subsequential limit, pushing that measure to a point off the exceptional kernel line. In either bounded case averaging a positive form over the compact closure conjugates the group into the rotations, again forcing zero determinant.
+
+Here is the finite polynomial calculation excluding simultaneous zeros. Use displacement coordinates $(q_j,q_{j-1})$, a common invertible change for $\omega>0$. For either row compute the two word products $T,V$ starting at $I$ and left multiplying by
+$\left(\begin{smallmatrix}2-my&-1\\1&0\end{smallmatrix}\right)$
+for each successive digit. Set $S=(\operatorname{adj}T)V$ and $S'=(\operatorname{adj}T)ST$. The polynomial above has the following data, with the last two columns reduced modulo 1009.
+\[
+\begin{array}{ccccc}
+\toprule
+\text{row}&\deg P_*&\operatorname{ord}_0 P_*&[y^{13}]P_*&\text{leading coefficient}\\ \midrule
+ A&102&13&398&908\\
+ B&158&13&338&294\\ \bottomrule
+\end{array}
+\]
+For clarity, the Euclidean check can be reproduced by taking $f=P_B/y^{13}$ and $g=P_A/y^{13}$ over $\mathbb F_{1009}$. While $g\ne0$, repeatedly replace
+$f$ by $f-(\operatorname{lc} f/\operatorname{lc} g)y^{\deg f-\deg g}g$
+until $f=0$ or $\deg f<\deg g$, then exchange $f,g$. The successive nonzero divisor degrees are $89,88,\ldots,0$ and the last divisor is $73$. The leading degrees survive reduction, so the resultant is nonzero over the integers. At every positive frequency one row therefore excludes a common image.
+\end{proof}
+
+\section{Integration and the effect of the end springs}
+By \eqref{eq:B} and both lemmas the small-frequency bound for $\Ex\tau$ is $C\exp(-cn\sigma^2)$, and the integral outside that band is exponentially small. For $x\ge1$, $n\sigma^2(wx)\ge c x^6$ by \eqref{eq:width}, where $\sigma^2(\omega)=\delta\omega^6+\omega^8$. Integration gives the free upper bound.
+
+\subsection{An integrated bound for pinned ends}
+For $h>0$ and $0<u<1$ we claim
+\begin{equation}\label{eq:sum}
+ \int_0^u\tau(\omega)\,d\omega\le C_h u^3
+\end{equation}
+for every sample. Write $R=D^{-1}$ and $g(z)=R_{11}(z)$. Stability gives analyticity on the closed upper half-plane and $g(z)=O(|z|^{-2})$ there. Cauchy's formula, subtracting the reflected lower-half-plane integral and using $g(-\omega)=\overline{g(\omega)}$, gives
+\[
+ g(0)-g(iu)=\frac2\pi\int_0^\infty
+ \frac{u^2}{\omega^2+u^2}\frac{\Im g(\omega)}{\omega}\,d\omega .
+\]
+Indeed $g(iu)$ has the same representation with the first fraction replaced by $\omega^2/(\omega^2+u^2)$. Since $\Im g=\gamma\omega(|g|^2+|R_{1N}|^2)$, the integral in \eqref{eq:sum} is at most $C u^2(g(0)-g(iu))$. The reciprocal $1/g(iu)$ minimizes the form of $K_N+u^2M_N+\gamma u B_N$ subject to the first coordinate being one. Both reciprocals are at least $h$. For $Nu\le1$ the static minimizer interpolates linearly between one and a value in $[0,1]$, so the added cost is $O(Nu^2+u)$. For $Nu>1$ use $x_j=e^{-u(j-1)}(1-(j-1)/(N-1))$. Its gradient costs $O(u)$ by a geometric sum, the end spring costs $h$ and the other terms cost $O(u)$. This proves \eqref{eq:sum}. Taking $u=w(K\log N)^{1/6}$ for a sufficiently large constant $K$ bounds the remaining expected integral by $O(N^{-2})$ by the two lemmas. This gives the upper bound in \eqref{eq:pin}.
+
+\subsection{A window containing many peaks}
+We give the lower bounds without assuming a density for any random phase. Fix a small constant $\epsilon>0$ and use $I=[\epsilon w,2\epsilon w]$. For each fixed $\omega\in I$, let $Q_j=P_j\cdots P_1$ be the product of the normalized cell matrices in \eqref{eq:mean}. Then $Y_j=r^{-j}R_{-j\theta}Q_j$ is a matrix martingale starting at $I_2$. Its conditional squared Frobenius increment is at most $C\sigma^2\|Y_{j-1}\|_F^2$ in expectation, by centering $P_j$ and the variance bound. Iteration and the $L^2$ maximal inequality give
+\[
+ \Ex\max_{j\le l}\|Y_j-I_2\|_F^2
+ \le C l\sigma^2\exp(C l\sigma^2)\le C'\epsilon^6 .
+\]
+Here $I_2$ denotes the identity matrix and $r^j=1+O(\epsilon^6)$. Consequently for any fixed small $\kappa>0$, choosing $\epsilon$ sufficiently small and then $N$ large, with probability at least $9/10$ all original site prefix products at that frequency are bounded by a fixed constant and
+\begin{equation}\label{eq:close}
+ \|V-C_0^{-1}R_{l\theta}C_0\|<\kappa .
+\end{equation}
+Indeed partial cells have bounded length and matrices $I_2+O(\omega)$, as does the final shear. The probability statement is pointwise in frequency and uniform in the fixed end pieces. For free ends \eqref{eq:tau} now gives a constant lower bound in expectation throughout $I$, proving \eqref{eq:free}.
+
+For pinned ends choose disjoint subintervals of $I$ with phase endpoints
+$l\theta=j\pi-\pi/4$ and $j\pi+\pi/4$. As $\theta'=\eta+O(\omega)$ there are at least $cnw$ such intervals, each of length comparable to $1/n$. On each one both endpoint events hold with probability at least $4/5$. On that event $V_{12}$ has opposite signs at the endpoints and is bounded away from zero there by \eqref{eq:close}, taking $\kappa$ small.
+
+Throughout this interval $\|V\|\le C$ and $\|V'\|\le Cn$. To justify the extension from the left endpoint $\omega_*$, write $F_i$ for each site prefix at $\omega_*$ with $F_0=I_2$. All $F_i$ and their inverses are bounded. The factors $F_i^{-1}D_{m_i}(\omega)F_{i-1}$ are $I_2+O(|\omega-\omega_*|)$ with bounded derivatives. Their product and its derivative are bounded by $Ce^{CN|\omega-\omega_*|}$ and $CNe^{CN|\omega-\omega_*|}$, respectively. Restoring $F_N$ and the final shear gives the assertions.
+
+The lower left entry of $L_bVL_b$ is
+$F=V_{21}+b\tr V+b^2V_{12}$.
+It has opposite signs at the two endpoints since $b=h/\omega\asymp w^{-1}$. At a zero, $bV_{12}=-\tr V-V_{21}/b$, so both diagonal entries of $L_bVL_b$ are bounded too. On the interval every entry of its derivative is $O_h(n/w^2)$ since $nw\to\infty$. Thus on a portion of length at least $c_h w^2/n$ adjacent to that zero the transmission is bounded below by a positive constant. Summing these contributions in expectation over the disjoint intervals gives $\Ex G_N(h)\ge c_h w^3$. No independence between intervals is required. This completes the proof of Theorem~\ref{th:main}.
+
+\paragraph{Scale and limitations.}
+Writing $z=nB_0\delta w^6$ gives $z^4/(1-z)^3=B_0^4 n\delta^4/D_0^3$. The normalization $D_0^3/B_0^4$ is about $9.585\times10^{13}$ cells. This is a scale in a balance equation, with no finite-length accuracy guarantee. Removing the logarithm or deriving a limiting amplitude would require additional control of peak areas above the window. A limit for individual samples would also require control of correlations between frequencies.
+
+\section{Two related questions about incomplete information}
+\subsection{Can a complete finite description decide a conductance class?}
+This concerns wider rational harmonic networks. The word encoding used in \cite{bjkp} provides two rational orthogonal generators giving an injective binary word map $X$. For a sequence of word pairs, let $S,T$ encode the two concatenations. On $\mathbb R\oplus\mathbb R^{3\times3}\oplus\mathbb R$ apply
+$(s,M,z)\mapsto(s,X(u)^t M X(v),z)$ for each successive pair $(u,v)$. Starting at $(3,I_3,2)/4$ and testing against $(1,-I_3,0)/2$ returns
+\[
+ f=(3-\tr(S^tT))/8=\|S-T\|_F^2/16 .
+\]
+Thus an exact match is detected by a vanishing overlap. In a segment of length $j$ one can take two vector chains and rotate away the successive orthogonal maps. In these coordinates let the two unit directions be $a,b$ with $a^tb=f$. For vector chains $x,y$ and scalar chain $z$, each with isotropic unit masses and $j$ ordinary unit bonds, add to twice the energy
+\[
+ \|x_0-aq_L\|^2+\|y_j-bq_R\|^2+
+ (z_0-a^ty_0)^2+(z_j-b^tx_j)^2 .
+\]
+Projecting $x$ onto $b$ and $y$ onto $a$ gives $3j+4$ unit springs in series between $fq_L$ and $fq_R$. The orthogonal components can be constant. Hence the static stiffness is $f^2/(3j+4)$. A match decouples the two ports dynamically by orthogonality. A variant adds a parallel path of stiffness
+$\lambda^{2j}/(j+2+2\sum_{i=0}^j\lambda^{2i})$ for rational $0<\lambda<1/8$. This follows by attenuating each end value through $j$ steps with squared errors $(X_i-\lambda X_{i-1})^2$ and a unit input spring, then joining the outputs with $j+2$ unit springs. Each attenuating arm has effective compliance $\sum_{i=0}^j\lambda^{2i}$ in output units by Cauchy--Schwarz.
+
+The proposed reductions would distinguish mean conductance of order $N^{-1/2}$ from exponential suppression with a pinned bypass, or from $O(N^{-b})$ for a prescribed $b\ge2$ with strictly positive segment stiffness. They require uniform dynamical estimates over random segment lengths, control of the bypass or weak path, and a full frequency bound in each case. The static calculation alone establishes no undecidability theorem.
+
+\subsection{Two islands and a random split}
+Consider a separate absorbing process on $L,A,B,R$. A particle at an interior island $i$ jumps to a neighbor $j$ at total configuration rate $(n_i/2)(1+n_j/d_j)$, where $n_i$ counts particles, $d_A=d_B=2$ and $1/d_L=1/d_R=0$. Endpoints absorb. A single particle from $A$ exits right with probability $1/3$. For two particles, the probabilities $x,z,y$ of both exiting right from $AA,AB,BB$ satisfy the first-step equations
+\[
+ x=z/2,\qquad y=z/2+1/3,\qquad 5z/2=3(x+y)/4+1/6 .
+\]
+Thus $(x,z,y)=(5/42,5/21,19/42)$ and $x-(1/3)^2=1/126$. Omitting the occupancy enhancement gives zero covariance. The script \texttt{islands.py} solves the finite absorption systems by rational elimination.
+
+The same variance has a continuous realization. For the Jacobi diffusion
+$dP=(1-2P)\,du+\sqrt{P(1-P)}\,dW_u$, $P(0)=0$, put $Z=\int_0^\infty e^{-u}P(u)\,du$.
+The process $\int_0^t e^{-u}P(u)\,du+e^{-t}(1+P(t))/3$ is a bounded martingale with terminal value $Z$. Writing $m_i=\Ex P^i$ gives $m_1=(1-e^{-2u})/2$ and $m_2'=3m_1-5m_2$. Thus $\Ex Z=1/3$ and
+$\Var Z=\int_0^\infty e^{-2u}(m_1-m_2)\,du/9=(1/8-3/56)/9=1/126$.
+Deriving such a split from deterministic mechanical dynamics needs a separate limiting argument. The heat-equation result of \cite{clo} concerns a different macroscopic observable.
+
+\section*{Materials and contributions}
+The \href{https://github.com/Wangzhonghan311/thermal-transport-notes/tree/v1.0.0/binary-masses}{versioned supplementary materials} include the source and checks. The checks address the indicated identities or examples. They do not certify the entire argument.
+Zhonghan Wang directed the research project and set its objectives. OpenAI Codex contributed substantially to the mathematical development, proofs, literature searches, calculations, drafting and internal checks. Review by an independent specialist remains open.
+
+\begin{thebibliography}{9}
+\bibitem{ah} O. Ajanki and F. Huveneers, \href{https://arxiv.org/abs/1003.1076}{Rigorous scaling law for the heat current in disordered harmonic chain}, arXiv:1003.1076 (2010).
+\bibitem{hgt} I. F. Herrera-Gonz\'alez, F. M. Izrailev and L. Tessieri, \href{https://arxiv.org/abs/1503.06502}{Recovery of normal heat conduction in harmonic chains with correlated disorder}, arXiv:1503.06502 (2015).
+\bibitem{hg} I. F. Herrera-Gonz\'alez, \href{https://arxiv.org/abs/2601.09683}{Controlling thermal conductivity in harmonic chains with correlated mass and bond disorder: Analytical approach}, Phys. Lett. A \textbf{563} (2025), 131044.
+\bibitem{tessieri} L. Tessieri, \href{https://arxiv.org/abs/cond-mat/0206383}{Delocalisation phenomena in one-dimensional models with long-range correlated disorder: a perturbative approach}, J. Phys. A \textbf{35} (2002), 9885--9600.
+\bibitem{bjkp} V. D. Blondel, E. Jeandel, P. Koiran and N. Portier, \href{https://doi.org/10.1137/S0097539703425861}{Decidable and undecidable problems about quantum automata}, SIAM J. Comput. \textbf{34} (2005), 1464--1473, Theorem 2.1 and its proof.
+\bibitem{clo} G. Canestrari, C. Liverani and S. Olla, \href{https://arxiv.org/abs/2310.13338v5}{Heat equation from a deterministic dynamics}, Invent. Math. \textbf{245} (2026), 1437--1504.
+\end{thebibliography}
+
+\end{document}

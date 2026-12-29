@@ -1,0 +1,385 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,microtype}
+\usepackage{xcolor,fancyhdr}
+\usepackage[unicode,breaklinks=true,colorlinks=true]{hyperref}
+\definecolor{deep}{HTML}{173F50}
+\definecolor{accent}{HTML}{00676D}
+\hypersetup{linkcolor=deep,urlcolor=accent,citecolor=accent,pdfauthor={Zhonghan Wang},pdfsubject={Research preprint, v1.0.0. Not peer reviewed.}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep} Zhonghan Wang}
+\fancyhead[R]{\small\sffamily\color{deep} TRANSPORT AND EQUILIBRIUM\quad / \quad DECAY}
+\fancyfoot[L]{\footnotesize\sffamily\color{deep} Preprint v1.0.0\enspace$\cdot$\enspace 30 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\papertitle}[1]{%
+\hypersetup{pdftitle={#1}}%
+\thispagestyle{plain}\noindent{\sffamily\small\bfseries\color{accent} TRANSPORT AND EQUILIBRIUM\hfill RESEARCH PREPRINT}\par
+\vspace{4pt}\hrule\vspace{15pt}
+\noindent{\LARGE\bfseries\color{deep}\raggedright #1\par}
+\vspace{12pt}\noindent{\large Zhonghan Wang}\hfill{\small 30 December 2026\quad v1.0.0}\par
+\vspace{5pt}\noindent{\small\itshape AI-assisted manuscript. The results are provisional and have not been peer reviewed.}\par
+\vspace{4pt}}
+\begin{document}
+\papertitle{Sharp dimension-free powers for correlations between ordered regions of long-range Gibbs chains}
+\begin{abstract}
+Consider a finite quantum chain in which the sum of the norms of terms containing any two sites at distance $r$ is at most $J(1+r)^{-p}$, including $r=0$, with $p>2$. For regions separated by $d$ intervening sites, the worst-case trace norm of the joint state minus the product of its marginals has order $d^{1-p}$. Relative entropy in either direction has order $d^{2-2p}$. We give a finite-volume argument uniform in local dimension, interaction order and region length. The proof combines a positive transfer with an auxiliary system, a comparison Hamiltonian obtained by centering on two blocks, and a spectral estimate on two copies of the chain. A classical two-body family attains the powers and permits evaluation of all three leading terms.
+\end{abstract}
+
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cbeta}{C_{\beta}}
+\newcommand{\corr}{\mathcal C}
+\section{Scope and result}
+On a finite integer interval take arbitrary finite-dimensional site spaces and a Hamiltonian $H=\sum_Z h_Z$, with $h_Z$ self-adjoint and supported on $Z$. Assume
+\begin{equation}\label{pair}
+ a_{ij}=\sum_{Z\ni i,j}\mu_Z\le J(1+|i-j|)^{-p},
+ \qquad \mu_Z=\|h_Z\|,\qquad p>2,\quad J>0 .
+\end{equation}
+Here $i=j$ is allowed. We use the operator norm and Schatten norms $\|\cdot\|_1,\|\cdot\|_2$. Write $\rho=e^{-\beta H}/\tr e^{-\beta H}$, $\beta>0$. For nonempty sets $A,B$ with $\max A+d<\min B$ let
+\[
+ \alpha=\rho_{AB},\quad \lambda=\rho_A\otimes\rho_B,\quad
+ \corr_\rho(A,B)=\|\alpha-\lambda\|_1,\quad
+ D(a\Vert b)=\tr a(\log a-\log b)
+\]
+with natural logarithms. In particular $D(\alpha\Vert\lambda)$ is mutual information. The intervening sites can interact with both regions.
+
+\begin{theorem}\label{main}
+There is a $C=C(p,J)$ such that for every integer $d\ge0$,
+\begin{align}
+ \corr_\rho(A,B)&\le e^{C(1+\beta)}(1+d)^{1-p},\label{trace}\\
+ \max\{D(\alpha\Vert\lambda),D(\lambda\Vert\alpha)\}
+ &\le e^{C(1+\beta)}(1+d)^{2-2p}.\label{kl}
+\end{align}
+At fixed $p,J,\beta$, the suprema of the three quantities separately have matching lower bounds up to positive constants.
+\end{theorem}
+
+Kimura and Kuwahara \cite[Theorem 1]{kk} treat ordinary correlations at arbitrary positive temperature, with bounded interaction order and a formulation allowing general subsets. For a power law their Eq.~(22) gives a bound of order $R^{2-p}\log^{2p}R$ at fixed temperature and separation $R$. Here a single cut must separate the sets. The norm in \eqref{trace} allows arbitrary joint tests. Yang \cite[Theorems II.2 and II.3]{yang} studies conditional mutual information for full tripartitions. Our operation discards the intermediate system. These distinctions matter even classically, since conditioning on an intermediate site can remove all dependence in a nearest-neighbor chain. No assertion about relaxation in time is intended.
+
+We write $\cbeta$ for a varying constant bounded by $\exp(C(1+\beta))$. Fixed auxiliary exponents or numbers of blocks may enter $C$. We first prove sharpness. For the upper bounds the key intermediate step is a rate $d^{2-p}$ that holds with arbitrary auxiliary systems. Centering the distant terms then gains a full power of distance. Finally we compare four states before taking a partial trace, avoiding any inverse marginal eigenvalue in the estimates.
+
+\section{An extremizing family for the powers}
+Take $3d$ binary spins with $d\ge1$. Write $U,V$ for the sums of the leftmost and rightmost $d$ spins, respectively. Use the diagonal Hamiltonian
+\[
+ H=-J(3d)^{-p}UV,\qquad \theta=\beta J(3d)^{-p},\quad t=d\theta .
+\]
+The farthest pair has distance $3d-1$ and each site has total strength at most $dJ(3d)^{-p}$. Under independent fair spins write $\EE_0$ for expectation. Global flip symmetry centers each sign, with $\operatorname{sgn}(0)=0$. Their product has expectation
+\[
+ \frac{\EE_0\sinh(\theta|UV|)}{\EE_0\cosh(\theta UV)}
+ \ge e^{-\theta d^2}\theta(\EE_0|U|)^2
+ \ge e^{-\beta J}t/3 .
+\]
+Indeed $\EE_0 U^2=d$ and $\EE_0 U^4=3d^2-2d$, so the last inequality follows by interpolation. This test bounds the full trace norm from below. Pinsker's inequality bounds each relative entropy from below by half its square.
+
+More precisely, put $Z=UV/d$ and let $f,g$ be the densities of $\alpha,\lambda$ relative to the fair law. We have $\EE_0 Z=0$, $\EE_0 Z^2=1$, $\EE_0 Z^4\le9$, and $|tZ|\le\theta d^2=o(1)$. Taylor expansion and normalization give
+\[
+ f=1+tZ+O_{L^2}(t^2),\qquad g=1+O_{L^2}(t^2).
+\]
+Each marginal first derivative vanishes by conditioning on one side. The marginal remainders multiply on independent spaces, and both densities converge uniformly to one. For either order $(h,k)$ of these densities the integrand $h\log(h/k)-h+k$ is $(1+o(1))(h-k)^2/2$ uniformly. By the central limit theorem and uniform integrability, $\EE_0|Z|\to 2/\pi$. Consequently
+\begin{equation}\label{leading}
+ \|\alpha-\lambda\|_1\sim (2/\pi)t,\qquad
+ D(\alpha\Vert\lambda)\sim D(\lambda\Vert\alpha)\sim t^2/2 .
+\end{equation}
+The family changes with $d$. The constants in \eqref{leading} describe this family alone.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$d$ & $d^{3/2}\|\alpha-\lambda\|_1$ & $d^3 D(\alpha\Vert\lambda)$ & $d^3 D(\lambda\Vert\alpha)$\\
+\midrule
+8 & .038413195 & .002057617562 & .002057633928\\
+32 & .040208961 & .002057613282 & .002057613540\\
+128 & .040680149 & .002057613171 & .002057613175\\
+512 & .040799327 & .002057613169 & .002057613169\\
+Limit & .040839177 & .002057613169 & .002057613169\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $p=5/2$ and $\beta J=1$ the table sums the normalized weights
+$\binom di\binom dj e^{\theta(2i-d)(2j-d)}$ on magnetization classes and compares them with the product of the row and column sums. Conditional laws inside classes agree. This finite check concerns only the example.
+
+\section{Real-time estimates for a cut}
+A principal restriction keeps terms supported entirely in the chosen interval. For any cut, the crossing terms $V$ have total norm sum at most
+$J_* = J\sum_{r\ge1}r(1+r)^{-p}$. Their sum weighted by $|Z|$ is at most $2J_*$, since a crossing support with $u,v$ sites on opposite sides has $u+v\le2uv$. Write $z=p-2$.
+
+For $H_x=H^0+xV$ with $H^0=H-V$, let $\tau_t^F(P)=e^{itF}Pe^{-itF}$. The real-time form of quantum belief propagation \cite{hastings,kk} uses
+\[
+ B_x=\int_{\mathbb R}g_\beta(t)\tau_t^{H_x}(V)\,dt,\qquad
+ g_\beta(t)=\sum_{n\ge0}\frac8{a_n^2}\frac{a_n}{2\beta}e^{-a_n|t|/\beta},
+ \qquad a_n=(2n+1)\pi .
+\]
+This density has mass one and tail at $|t|>T$ at most $e^{-\pi T/\beta}$. Its multiplier $\sum_n8/(a_n^2+\beta^2\omega^2)$ equals $\tanh(\beta\omega/2)/(\beta\omega/2)$ by logarithmic differentiation of the cosine product at imaginary argument. Thus in the eigenbasis of $H_x$ the multiplier converts the arithmetic mean of two Boltzmann weights to their logarithmic mean. Duhamel differentiation gives $(e^{-\beta H_x})'=-\beta\{B_x,e^{-\beta H_x}\}/2$. Solving
+\[
+ E'(x)=-\tfrac{\beta}{2}B_x E(x),\quad E(0)=I,\qquad E=E(1)
+\]
+gives $e^{-\beta H}=Ee^{-\beta H^0}E^\dagger$ and $\|E^{\pm1}\|\le M=e^{\beta J_*/2}$. For any replacement generators of norm at most $J_*$ the same bounds hold, and the final operators differ by at most $\beta M/2$ times the uniform generator error, by variation of constants. These statements apply to several simultaneous cuts with $J_*$ multiplied by the number of cuts.
+
+We record a propagation estimate. For an interaction $F$ with pair sums $a^F_{ij}$ let $D_w=\sup_i\sum_j a^F_{ij}e^{w|i-j|}$, $w>0$. Write $\mathcal P_I$ for normalized partial trace outside $I$ with identity restored. For $P$ supported on $S\subset I$ at distance $h$ from the outside,
+\begin{equation}\label{lr}
+ \|(1-\mathcal P_I)\tau_t^F(P)\|\le 2\|P\||S|e^{2D_w|t|-wh}.
+\end{equation}
+Indeed for an outside unitary $Y$, let $c(S,t)$ be the supremum of $\|[\tau_t^F(P),Y]\|$ over contractions on $S$. In the derivative of the commutator, the Jacobi identity gives a homogeneous commutator with the evolved sum of terms touching $S$, removable by unitary evolution. Thus for $t\ge0$,
+\[
+ c(S,t)\le c(S,0)+2\sum_{Z\cap S\ne\varnothing}\|F_Z\|\int_0^t c(Z,s)\,ds .
+\]
+At order $k$ choose sites in successive overlaps and a final outside site. The path sum is bounded by $2(2t)^k/k!$ times $\sum_{i\in S,j\notin I}((a^F)^k)_{ij}$. Weighting paths by their lengths gives \eqref{lr} after Haar averaging $Y$. The finite-volume iteration remainder vanishes by the factorial. The same proof works for negative times and time-dependent terms with uniform norm majorants, by evolving the observable backwards from the final time.
+
+\begin{lemma}\label{local}
+Let $I_b$ contain the first $b$ sites on each side of a cut, clipped at the chain ends. There is an invertible $E_b$ on $I_b$, with $\|E_b^{\pm1}\|\le M$, such that
+$\|E-E_b\|\le\cbeta(1+b)^{-z}$.
+For any fixed $N>z$ there is $\epsilon>0$ independent of temperature such that the error is at most $\cbeta(1+b)^{-N}$ if every term meeting $I_b$ or crossing the cut has diameter at most $\epsilon b$.
+\end{lemma}
+\begin{proof}
+First assume the diameter condition and take $b$ large. Replace $H_x$ by its principal restriction to $I_b$ in the integral. The whole crossing observable lies within distance $\epsilon b$ of the cut. Split the restricted generator of real-time dynamics into terms of diameter at most $r=\lceil b^a\rceil$, $a=p/(2(p-1))<1$, and the remainder. The latter has norm sum
+$L\le Cb r^{1-p}\le C b^{-z/2}$, since every site of such a term has another site at distance at least $r/2$. Put $\eta=\min((1-a)/2,z/4)$ and $T=b^\eta$. Choose an integer $q$ with $qz/4>N+3$, then $(q+2)\epsilon<1/8$.
+
+Expand the restricted evolution of $V$ by Duhamel in the longer terms up to $q-1$ commutators. For $|t|\le T$ the remainder has norm at most $J_*(2TL)^q/q!$, by retaining the full evolution at the last step. After each short evolution project onto the current support interval enlarged by $h=\lfloor b/(8(q+1))\rfloor$ on each side. By \eqref{lr} with $w=1/r$ the relative error is at most $Cb e^{CT-h/r}=O(b^{-N-4})$, since $D_w$ is bounded uniformly. Each long commutator enlarges the interval by at most $\epsilon b$ per side and has map norm at most $2L$. Telescoping the projections costs at most the relative error times $J_*\sum_{j<q}(j+1)(2TL)^j/j!$. The resulting approximation lies inside $I_{\lfloor b/2\rfloor}$ with error $O(b^{-N-3})$.
+
+In the Duhamel comparison with the full evolution, exterior terms commute with the restricted observable. Terms crossing the edges of $I_b$ have norm sum at most $2J_*$ and commute with this inner approximation. Hence the comparison costs $O(Tb^{-N-3})$. The integrated tail costs at most $2J_* e^{-\pi T/\beta}\le C_N(1+\beta)^{N/\eta}b^{-N}$. The generator comparison proves the stronger assertion.
+
+For the general assertion remove all terms violating the diameter condition. Those touching $I_b$ cost $O(b^{2-p})$ by the same per-site count. Additional crossing terms cost at most $J\sum_{r\ge b}r(1+r)^{-p}$. Changing $V$ and the evolution thus costs $O((1+|t|)b^{-z})$ in the integrand by Duhamel. Integrate and apply the stronger assertion to the reduced chain. Bounded radii are covered by enlarging constants.
+\end{proof}
+
+\section{A positive transfer for the preliminary power}
+Let $Q_J(d)$ denote the supremum of $\corr_\rho(A,B)$ in \eqref{pair} at gap at least $d$. By partial trace we may enlarge the sets to end intervals with exactly $d$ sites between them. This convention also applies to upper bounds on either divergence.
+
+\begin{proposition}\label{seed}
+$Q_J(d)\le\cbeta(1+d)^{-z}$.
+\end{proposition}
+\begin{proof}
+Use a left interval $C$, a right interval $B$, an arbitrary auxiliary space $P$ with state $\xi$, and Hermitian inputs $X$ on $PC$. Suppressing identity factors, set
+\[
+ m_\rho(X)=(\id_P\otimes\rho_C)(X),\qquad
+ T_\rho(X)=\sqrt\xi\left(\tr_C[X(I_P\otimes\rho_{CB})]\right)^{T_P}\sqrt\xi .
+\]
+In $m$ the state acts by expectation. In $T$ the middle matrix equals $(\id_P\otimes\Phi)(X^T)$, with a full transpose and $\Phi(D)=\tr_C[(D^T\otimes I)\rho_{CB}]$. Its Choi matrix is $\rho_{CB}$, so the map preserves positivity. The partial trace of the middle matrix over $B$ is $m_\rho(X)^T$. Consequently $\|T_\rho(X)\|_1\le\|X\|$, by sandwiching between $\pm\|X\|T_\rho(I)$ and testing the positive and negative spectral projections. For Hermitian state differences the bound is $\|X\|\|\rho-\rho'\|_1$ by Jordan decomposition.
+
+Put $m=M^{-4}$ and $K_0=16/m$. Let $s(d)$ be the supremum of $\|T_\rho(X)-T_\rho(Y)\|_1$ over all such choices at gap at least $d$, with both inputs between $I/K_0$ and $K_0 I$ and both means equal to $I$. Then $s(d)\le2$, and for $m_\rho(D)=0$,
+\begin{equation}\label{center}
+ \|T_\rho(D)\|_1\le2\|D\|s(d)
+\end{equation}
+by testing $I+D/(2\|D\|)$ against $I$ when $D\ne0$.
+
+Write $u(j)=\cbeta(1+j)^{-z}$ for the bound in Lemma~\ref{local}. Cut $\ell$ sites after $C$ with $d\ge2\ell$. Let $\omega^0=\omega_L\otimes\omega_R$ be the two principal Gibbs states in product and $Z=\omega^0(E^\dagger E)\in[M^{-2},M^2]$. Set
+\[
+ F_j=Z^{-1}(\id_P\otimes\omega_L\otimes\id_R)(E_j^\dagger X E_j),
+ \qquad N_j=F_j+(I-m_{\omega_R}(F_j))\otimes I_R.
+\]
+The exact $F$ using $E$ has mean $I$. Hence
+$\|m_{\omega_R}(F_j)-I\|\le2M^3 K_0u(j)$ and
+$\|N_j-N_i\|\le4M^3K_0\|E_j-E_i\|$.
+For $j\le d-\ell$, $E_j$ misses $B$, so cycling inside the physical partial trace gives $T_{E_j\omega^0 E_j^\dagger/Z}(X)=T_{\omega_R}(F_j)$. Therefore
+$\|T_\rho(X)-T_{\omega_R}(N_j)\|_1\le4M^3K_0u(j)$.
+
+Choose $\ell$ so that $2M^3K_0u(\ell)\le m/8$. Since $X$ and $E_\ell$ have disjoint physical supports, $F_\ell$ is bounded above and below by $M^{\pm2}(\id_P\otimes\omega_L)(X)/Z$ tensored with identity. Taking means in both inequalities and substituting back shows
+$mI/2\le N_\ell\le2I/m$. Thus $N_\ell=\gamma I+(1-\gamma)X'$ with $\gamma=m/4$ and $X'$ admissible in the right chain. Apply this to both inputs and telescope their corrected inputs on radii $j_n=2^n\ell$, $n\ge0$, stopping at the last $j_n\le d-\ell$. By \eqref{center}, with $b_n=2u(j_{n-1})$ and $P_0=16M^3K_0$,
+\[
+ s(d)\le(1-\gamma)s(d-2\ell)
+ +P_0\sum_{n\ge1}b_n\,s(d-\ell-j_n),
+\]
+where $s(h)=2$ for $h<0$. The tail covers the final replacement error since the first omitted $b_n$ is twice the last $u$.
+
+Take $\ell=\lceil e^{A(1+\beta)}\rceil$, $R=C_z\ell/\gamma$ and $w(d)=(1+d/R)^z$. Choose $C_z$ large so $(1-\gamma)w(2\ell)\le1-3\gamma/4$ and $w(2\ell)\le2$. By increasing $A$,
+\[
+ 2^zP_0\sum b_n\le\gamma/8,\qquad
+ \sup_{d\ge2\ell}P_0 w(d)\sum_{\ell+j_n>d/2} b_n\le\gamma/8 .
+\]
+Indeed the latter tail before weighting is at most $\cbeta\max(d,\ell)^{-z}$ by geometric summation. Induction gives $w(d)s(d)\le4$, using weight ratio at most $2^z$ on the near terms and $s\le2$ on the tail.
+
+Finally cut $r=\lfloor d/3\rfloor$ sites after $A$, $d\ge3$. The normalized replacement $\widetilde\rho=E_r\omega^0 E_r^\dagger/Z_r$ differs from $\rho$ by at most $4M^3u(r)$ in trace norm, by subtraction before normalization. Denote the adjacent left and right strips by $C,F$. Let
+\[
+ W=E_r^\dagger E_r,\quad V=\tr_C[(I_A\otimes W)(\omega_{AC}\otimes I_F)],
+ \qquad \xi=\widetilde\rho_A .
+\]
+The map $D\mapsto(\tr_C[(I_A\otimes D)\omega_{AC}])^T$ is completely positive since its Choi matrix is the factor swap of $\omega_{AC}^T$. Applying its amplification to $W$ gives
+$M^{-2}\omega_A^T\otimes I\le V^{T_A}\le M^2\omega_A^T\otimes I$.
+The same bounds after right expectation hold for $Z_r\xi^T$. Thus
+\[
+ X=Z_r^{-1}(\xi^T)^{-1/2}V^{T_A}(\xi^T)^{-1/2}
+\]
+is admissible on the auxiliary copy of $A$ and $F$, with mean $I$. Substitution cancels the two transposes and gives $T_{\omega_R}(X)=\widetilde\rho_{AB}$ and $T_{\omega_R}(I)=\xi\otimes\omega_B$. Taking the $B$ marginal and using the triangle inequality proves $Q_J(d)\le 2s(d-2r)+12M^3u(r)$, as required.
+\end{proof}
+
+\section{The cost of centering on two blocks}
+We need a time estimate with a polynomial prefactor, so that the Gibbs kernel can be integrated at any temperature.
+
+\begin{lemma}\label{row}
+Let $D_{ij}(t)$ be the supremum of $\|[\tau_t^H(P_i),R_j]\|$ for single-site contractions. Both row and column sums are bounded by $C(1+|t|)^{\lceil1+3/z\rceil}$. For contractions supported on $S,T$ the commutator is bounded by $4\sum_{i\in S,j\in T}D_{ij}(t)$.
+\end{lemma}
+\begin{proof}
+Average the backwards evolved second observable over individual sites in $S$ to make it commute with the first. The error is bounded by the sum of the individual commutator suprema by telescoping. Move each unitary forward and repeat on $T$. The two commutators with the errors give the factor four. This works also with blocks as sites.
+
+Partition into blocks of length $R$ with the last possibly shorter. Keep in $H_0$ the terms within one or two adjacent blocks. For the omitted terms let $B(Z)$ be the blocks touched. Then
+\[
+ \sup_i\sum_{Z\ {\rm omitted},\,i\in B(Z)}|B(Z)|\mu_Z\le CR^{-z}.
+\]
+If a touched block has block distance at least two from $i$, the number touched is at most four times the number of such distant blocks. Sum the pair costs $CR^2((s-1)R)^{-p}$ over distances $s\ge2$. Otherwise the term hits both neighbors of $i$, and their pair cost suffices.
+
+For $H_0$ remove the within-block dynamics by the interaction picture. Each adjacent coupling has norm at most $J_*$. By \eqref{lr} in block units with $w=1$, the short evolution of a single-block contraction splits into shells of radii $n$ around its block with norm majorants $b_n(s)$ satisfying
+$\sum_n(1+n)^k b_n(s)\le C(1+|s|)^k$ for $k=1,2$. Indeed project first at radius $\lceil v|s|\rceil+1$ and telescope larger radii with errors $Ce^{v|s|-n}$, where $v$ is independent of $R$.
+
+Let $F$ be the maximum block row sum for the full dynamics up to absolute time $T$. In the Duhamel comparison, each shell at time $s$ commutes with all omitted terms missing its neighborhood. Each remaining commutator has norm at most $2b_n(s)\mu_Z$ and touches at most $2n+1+|B(Z)|$ blocks. After full evolution for the remaining time, the rectangle estimate bounds its summed final commutators by this norm times $4F(2n+1+|B(Z)|)$. These bounds are uniform in both test operators. Summing over touching terms, shells and time gives
+$F\le C(1+T)+CR^{-z}(1+T)^3F$.
+Choose $R=\lceil(2C(1+T)^3)^{1/z}\rceil$ with $C$ enlarged if needed. A site row sum costs at most $RF$, and columns follow by reversing time.
+\end{proof}
+
+Fix $N>4(p-1)$. Divide the $d$ intervening sites into a fixed number $m$ of consecutive blocks of sizes differing by at most one, adding $A,B$ as end blocks. Choose $m$ so large that $2\lceil d/m\rceil\le\epsilon\lfloor d/32\rfloor$ for all sufficiently large $d$, with Lemma~\ref{local} applied at strength $10J$ and exponent $N$. The choice is independent of $\beta$. Write
+\[
+ \delta=d^{1-p},\qquad S_J(d)=1+\sum_{h=0}^d Q_J(h).
+\]
+Let $\pi$ be the product of principal block Gibbs states and $\mathcal E_i$ the expectation on block $i$ in that product with identity restored. Define
+\[
+ W_{ij}=\sum_Z T_{Z,ij},\quad
+ T_{Z,ij}=(1-\mathcal E_i)(1-\mathcal E_j)
+       \prod_{k<i\ {\rm or}\ k>j}\mathcal E_k(h_Z),
+ \qquad W=\sum_{j\ge i+2}W_{ij},\quad K=H-W .
+\]
+The last sum runs over all nonadjacent ordered block pairs, and the product denotes composition of the indicated expectations on $h_Z$. Expanding the identity on each block as $\mathcal E_i+(1-\mathcal E_i)$ and grouping by the first and last centered blocks leaves in $K$ only scalars, single blocks and adjacent pairs. Taking the support of each component inside the original support intersected with the retained blocks, a specified site costs at most one single and two neighboring pairs. Their norm factors are $2,4,4$, hence $K$ satisfies \eqref{pair} with $10J$.
+
+\begin{lemma}\label{cost}
+$\|W\|\le Cd\delta$ and $\|W\sqrt\rho\|_2\le\cbeta\delta S_J(d)$.
+\end{lemma}
+\begin{proof}
+For fixed nonadjacent blocks $i,j$ the matrix of original pair sums $a_{xy}$, $x\in i,y\in j$, has maximum entry, maximum row or column sum, and total sum bounded respectively by $C\delta/d,C\delta,Cd\delta$. This follows by summing the profile across distance at least $cd$, even for unbounded end lengths. Since $\|T_{Z,ij}\|\le4\mu_Z$, this gives the norm bound. At any fixed site the norm sum of components of $W$ touching it is at most $C\delta$, by pairing that site with a touched endpoint at distance at least $cd/2$.
+
+Set $k_{xx}=2$ and $k_{xx'}=Q_J(|x-x'|-1)$ otherwise. We claim
+\begin{equation}\label{square}
+ \|W_{ij}\sqrt\pi\|_2^2
+ \le C\sum_{x,x'\in i,\ y,y'\in j}a_{xy}a_{x'y'}k_{xx'}k_{yy'}
+ \le C\delta^2 S_J(d)^2.
+\end{equation}
+For the first inequality take two components from $Z,Z'$ in the square. In each endpoint block replace the bilinear form $\pi_i(PQ)$ by $\pi_i(PQ)-\pi_i(P)\pi_i(Q)$. The tensor product of the two replacements leaves the value unchanged by centering. This identity follows on expanding in simple tensors, without estimating any expansion coefficients.
+
+For disjoint supports in one endpoint, color the ordered union by origin and split it into maximal runs of one color. Successively separating the runs costs in trace norm at most the sum of $k_{xx'}$ across color changes, by the definition of $Q_J$ on that principal block. Taking each color marginal and applying the triangle inequality costs at most twice that sum again. Thus the difference form is represented by a signed matrix of trace norm at most $3\sum_{x\in Z\cap i,x'\in Z'\cap i}k_{xx'}$. For overlapping supports use two terms, the ordered product on one copy and separate expectations on two copies. Their combined cost is two, covered by the diagonal kernel. Tensor these representations at the two endpoints and keep ordered multiplication on other blocks. In each term the two whole operators are embedded by tensoring identities and permuting factors, so their product costs at most $16\mu_Z\mu_{Z'}$. This proves the first inequality also for entangled components.
+
+For the inner sum over $x',y'$, each kernel has row sum at most $CS_J(d)$ out to distance $d$ and pointwise bound $CS_J(d)/d$ beyond, by monotonicity. Use the maximum entry of $a$ when both distances are short, a row or column sum when one is long, and the total sum when both are long. The result is at most $C(\delta/d)S_J(d)^2$. Summing the outer pair proves \eqref{square}.
+
+Rejoin the original blocks simultaneously with crossing observable $V$. Its support-size weighted norm sum is at most $2(m+1)J_*$. Every interpolating Hamiltonian satisfies \eqref{pair}. The site bound for $W$ and Lemma~\ref{row} give
+$\|[W,\tau_t^{H_x}(V)]\|\le C\delta(1+|t|)^{\lceil1+3/z\rceil}$.
+Integrating and applying variation of constants to $[W,E(x)]$ yields $\|[W,E]\|\le\cbeta\delta$. Now $\rho=E\pi E^\dagger/\tr(E\pi E^\dagger)$, so
+\[
+ \|W\sqrt\rho\|_2\le\|E^{-1}\|
+ \big(\|E\|\|W\sqrt\pi\|_2+\|[W,E]\|\big).
+\]
+Sum \eqref{square} after taking square roots over the fixed number of pairs.
+\end{proof}
+
+\section{Closing the trace estimate}
+Write $\sigma$ for the Gibbs state of $K$, $r=\|\sqrt\rho-\sqrt\sigma\|_2$, $M_1=\|W\sqrt\rho\|_2$. The scalar inequality $(x-y)\log(x/y)\ge4(\sqrt x-\sqrt y)^2$, weighted by squared eigenbasis overlaps, gives
+\begin{equation}\label{pert}
+ 4r^2\le D(\rho\Vert\sigma)+D(\sigma\Vert\rho)
+ =\beta\tr W(\sigma-\rho)\le2\beta M_1r+\beta\|W\|r^2 .
+\end{equation}
+The last step expands $\sqrt\sigma$ about $\sqrt\rho$. For $d\ge C(1+\beta)^{1/z}$ we have $\beta\|W\|\le1$, so $r\le\beta M_1$ and $\|\rho-\sigma\|_1\le2r$ by Schatten Cauchy--Schwarz.
+
+Cut $K$ midway through the gap. In the two principal states let $q_L,q_R$ denote the correlations $\corr$ between the respective targets and the nearest $b=\lfloor d/32\rfloor$ sites on their side of the cut. Then
+\begin{equation}\label{twocut}
+ \corr_\sigma(A,B)\le\cbeta(q_L q_R+d^{-N}).
+\end{equation}
+Indeed any term meeting the cut neighborhood or crossing the cut lies on at most two adjacent interior blocks. Lemma~\ref{local} permits the replacement by $E_b$, with trace error at most $\cbeta d^{-N}$ after normalization. Let $\omega_A,\omega_B$ denote the original target marginals before joining. On each target use the projection $\Pi_A X=X-\omega_A\otimes\tr_A X$ and its counterpart on $B$. They commute with local multiplication and tracing out the two strips. Applied to the input restricted to targets and strips, the double projection has trace norm $q_Lq_R$ and the single ones have norms $q_L,q_R$. The joining map with its fixed normalization costs at most $M^4$ with $M$ evaluated at $10J$. For its output $\eta$ on $AB$,
+\[
+ \eta-\eta_A\otimes\eta_B=\Pi_A\Pi_B\eta
+ -(\eta_A-\omega_A)\otimes(\eta_B-\omega_B).
+\]
+The single projections control the two factors, proving \eqref{twocut}.
+
+The three marginal errors in returning to $\rho$ cost at most $6r$. Consequently
+\[
+ Q_J(d)\le\cbeta\big[d^{1-p}S_J(d)+Q_{10J}(\lfloor d/4\rfloor)^2\big]\qquad(d\ge1).
+\]
+Smaller distances are absorbed using $Q_J\le2$. Starting at $u=z$ from Proposition~\ref{seed}, suppose $Q_J(d)\le\cbeta(1+d)^{-u}$ for every fixed $J$. For $z\le u\le1$ the two terms cost at most $\cbeta d^{-z-u}\log(ed)$ and $\cbeta d^{-2u}$, giving exponent $u+z/2$. After finitely many steps $u>1$, so $S_J$ is bounded by $\cbeta$ and $2u\ge1+z$. One last step proves \eqref{trace}. The number of strength changes depends only on $p$.
+
+Apply \eqref{twocut} again in each principal half, cutting at the first and third quarters of the original gap. The same diameter condition holds, and all four new separations are at least $d/8$ for large $d$. By \eqref{trace} at strength $10J$ and Lemma~\ref{cost},
+\begin{equation}\label{ref}
+ \corr_\sigma(A,B)\le\cbeta\delta^4,\qquad M_1\le\cbeta\delta .
+\end{equation}
+
+\section{A spectral comparison and the two entropies}
+For faithful states write $H_t(a,b)=\tr(a-tb)_+$, the supremum of $\tr P(a-tb)$ over $0\le P\le I$. We use Frenkel's integral formula in the form of \cite[Eq.~(1.6)]{ht},
+\begin{equation}\label{int}
+ D(a\Vert b)=\int_1^\infty\left(\frac{H_t(a,b)}t+
+ \frac{H_t(b,a)}{t^2}\right)dt .
+\end{equation}
+For completeness, put $D_0=a-b$ and $C_x=(b+xI)^{-1/2}D_0(b+xI)^{-1/2}$. Taylor's formula for $\tr[(b+sD_0)\log(b+sD_0)]$ at $s=0$ gives the entropy as the integral of its second derivative against $1-s$ on $[0,1]$. The resolvent derivative of the logarithm gives that derivative as $\int_0^\infty\sum_{\lambda\in\operatorname{spec} C_x}\lambda^2/(1+s\lambda)^2\,dx$, counting multiplicities. Integration in $s$ gives $\lambda-\log(1+\lambda)$. For positive and negative eigenvalues integrate respectively $u/(1+u)$ and $u/(1-u)$ from zero to $|\lambda|$. By congruence, the counts of $\lambda>u$ and $\lambda<-u$ integrated over $x$ are $H_{1+u}(a,b)/u$ and $(1-u)H_{1/(1-u)}(b,a)/u$ respectively, the second for $0<u<1$. Indeed the first counts positive eigenvalues of $a-(1+u)b-uxI$ and the second those of $(1-u)b-a-uxI$. Changing variables gives \eqref{int}. Each $H_t$ decreases under partial trace by lifting effects.
+
+\begin{lemma}\label{four}
+Let $g,k,k',v$ be faithful states with respective reductions $a,s,s',b$ by the same partial trace. Write
+\[
+ R=\sqrt g-\sqrt k,\quad Y=(\log v)R-R\log g,\quad
+ \Delta=\tfrac12\|s-s'\|_1,\quad L=\|\log g-\log v\|.
+\]
+With an absolute constant $C$,
+\[
+ D(a\Vert b)\le C\big[D(g\Vert k)+D(k'\Vert v)
+ +(1+L)\sqrt\Delta+\|R\|_2^2+\|R\|_2\|Y\|_2\big].
+\]
+\end{lemma}
+\begin{proof}
+Use eigenvectors $i,j'$ of $g,v$ with eigenvalues $r_i,v_j$. Define
+\[f(u)=\sum_{\log(r_i/v_j)>u}|\langle j'|R|i\rangle|^2.\]
+Then $\int_0^\infty f(u)\,du\le\|R\|_2\|Y\|_2$ by Cauchy--Schwarz. For a lifted effect $P$, write $x=\tr gP$, $y=\tr vP$, $h=H_{e^u}(s,b)$. Expanding $x=\tr\sqrt gP\sqrt k+\tr\sqrt gP R$ gives
+\[
+ x\le\sqrt{xh}+\sqrt{xe^uy}+\sqrt{xf(u)}+
+ e^{u/2}\sqrt y\,\|R\|_2 .
+\]
+Indeed $\tr kP\le h+e^uy$. In the second trace split the matrix elements at $\log(r_i/v_j)=u$ and use $P^2\le P$, replacing $r_i$ by $e^uv_j$ on the low side. Each of the first three terms obeys $\sqrt{xq}\le x/6+3q/2$. The last is at most $(e^{2u}y+e^{-u}\|R\|_2^2)/2$. Hence
+\[
+ H_{4e^{2u}}(a,b)\le 3H_{e^u}(s',b)+3f(u)+e^{-u}\|R\|_2^2+3\Delta .
+\]
+A second bound follows from splitting $\tr\sqrt g P\sqrt g$ in the same way. With $F(u)$ defined like $f(u)$ using $\sqrt g$ in place of $R$, we get $x\le\sqrt{xF(u)}+e^{u/2}\sqrt y$. Thus $x-e^{2u}y\le F(u)+e^{-u}$ by completing the square. Moreover $F(u)\le L^2/u^2$, since the corresponding second log moment is $\|(\log v-\log g)\sqrt g\|_2^2$. We may therefore replace $3\Delta$ above by $\min(3\Delta,L^2/u^2+e^{-u})$. Its integral is at most $C(1+L)\sqrt\Delta$ by splitting the inverse square term at $L/\sqrt{3\Delta}$ and using the geometric mean for the exponential term, with zero cases by continuity. Taking $t=4e^{2u}$ proves the required bound for the forward integral over $t\ge4$ by \eqref{int}.
+
+For the remaining integrals insert both intermediate states in each effect,
+\begin{align*}
+ H_{r^2}(a,b)&\le H_r(a,s)+r\Delta+r H_r(s',b),\\
+ H_{r^2}(b,a)&\le H_r(b,s')+r\Delta+r H_r(s,a).
+\end{align*}
+Integrate the first against $2\,dr/r$ on $[1,2]$ and the second against $2\,dr/r^3$ on $[1,\infty)$. Formula \eqref{int} and lifting effects bound the sum by $C[D(g\Vert k)+D(k'\Vert v)+\Delta]$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Set $G=\rho\otimes\rho$, $S=\sigma\otimes\sigma$ and let $U$ swap the two copies on the entire right of the central cut. Use
+$(g,k,k',v)=(G,S,USU^\dagger,UGU^\dagger)$
+and retain only $AB$ in copy one. The outer reductions are $\alpha,\lambda$. Conjugating all four inputs by $U$ reverses them. In either case $\Delta\le\cbeta\delta^4$ by \eqref{ref} and $L\le4\beta J_*$ since the sums of all internal terms are unchanged. In particular either divergence is always at most $4\beta J_*$ by partial trace, covering $d<C(1+\beta)^{1/z}$ after increasing constants.
+
+Otherwise \eqref{pert} and \eqref{ref} give $D(g\Vert k)+D(k'\Vert v)\le\cbeta\delta^2$ by additivity and $\|R\|_2\le\cbeta\delta$. Let $X=\log g-\log k=-\beta T+cI$, where $T=W\otimes I+I\otimes W$ or its conjugate. Then $\|T\sqrt g\|_2\le2M_1$, $\|T\|\le2\|W\|$ and $|c|\le D(g\Vert k)+2\beta M_1$. Consequently $\|X\|\le\cbeta$ and $\|X\sqrt g\|_2+\|\sqrt k X\|_2\le\cbeta\delta$, using $\sqrt k=\sqrt g-R$. The identity
+\[
+ Y=(\log v-\log k)R-X\sqrt g+\sqrt k X
+\]
+now yields $\|Y\|_2\le\cbeta\delta$. Lemma~\ref{four} proves \eqref{kl} in both orders. The lower bounds were obtained in \eqref{leading}.
+\end{proof}
+
+\section*{Materials and contributions}
+The \href{https://github.com/Wangzhonghan311/thermal-transport-notes/tree/v1.0.0/gibbs-tails}{versioned supplementary materials} include the source and checks. The checks address the indicated identities or examples. They do not certify the entire argument.
+Zhonghan Wang directed the research project and set its objectives. OpenAI Codex contributed substantially to the mathematical development, proofs, literature searches, calculations, drafting and internal checks. Review by an independent specialist remains open.
+
+\begin{thebibliography}{9}
+\bibitem{kk} Y. Kimura and T. Kuwahara.
+Clustering theorem in 1D long-range interacting systems at arbitrary temperatures.
+\href{https://arxiv.org/abs/2403.11431v2}{arXiv:2403.11431v2} (2025).
+\bibitem{yang} T. H. Yang.
+Improved estimate of local Markovianity for quantum Gibbs states.
+\href{https://arxiv.org/abs/2609.38007v2}{arXiv:2609.38007v2} (2026).
+\bibitem{hastings} M. B. Hastings.
+Quantum belief propagation. \emph{Phys. Rev. B} \textbf{76}, 201102 (2007).
+\href{https://arxiv.org/abs/0706.4094}{arXiv:0706.4094}.
+\bibitem{ht} C. Hirche and M. Tomamichel.
+Quantum R\'enyi and $f$-divergences from integral representations.
+\emph{Commun. Math. Phys.} \textbf{405}, 208 (2024).
+\href{https://arxiv.org/abs/2306.12343v3}{arXiv:2306.12343v3}.
+\end{thebibliography}
+
+\end{document}

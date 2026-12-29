@@ -1,0 +1,278 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,microtype}
+\usepackage{xcolor,fancyhdr}
+\usepackage[unicode,breaklinks=true,colorlinks=true]{hyperref}
+\definecolor{deep}{HTML}{173F50}
+\definecolor{accent}{HTML}{00676D}
+\hypersetup{linkcolor=deep,urlcolor=accent,citecolor=accent,pdfauthor={Zhonghan Wang},pdfsubject={Research preprint, v1.0.0. Not peer reviewed.}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep} Zhonghan Wang}
+\fancyhead[R]{\small\sffamily\color{deep} TRANSPORT AND EQUILIBRIUM\quad / \quad SPECTRA}
+\fancyfoot[L]{\footnotesize\sffamily\color{deep} Preprint v1.0.0\enspace$\cdot$\enspace 30 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\papertitle}[1]{%
+\hypersetup{pdftitle={#1}}%
+\thispagestyle{plain}\noindent{\sffamily\small\bfseries\color{accent} TRANSPORT AND EQUILIBRIUM\hfill RESEARCH PREPRINT}\par
+\vspace{4pt}\hrule\vspace{15pt}
+\noindent{\LARGE\bfseries\color{deep}\raggedright #1\par}
+\vspace{12pt}\noindent{\large Zhonghan Wang}\hfill{\small 30 December 2026\quad v1.0.0}\par
+\vspace{5pt}\noindent{\small\itshape AI-assisted manuscript. The results are provisional and have not been peer reviewed.}\par
+\vspace{4pt}}
+\begin{document}
+\papertitle{Linear second moments without a diffusive heat profile in a connected anharmonic chain}
+\begin{abstract}
+We construct stationary one-dimensional Hamiltonian chains with positive bonds and a fixed nonlinear potential in which the current spectrum has mass of order $s^\alpha$ below frequency $s$, for any prescribed $0<\alpha<2$. The mechanism combines a renewal distribution of segment lengths with a cubic Toda charge localized on long segments. At $\alpha=1$ the spatially averaged energy response has a second moment of order $t$ and a positive, bounded Abel conductivity. Its diffusive rescaling nevertheless converges to a point mass. A smooth detector at ballistic distances sees a positive signal of order $t^{-1}$. Every contact has positive strength, with no uniform lower bound. We take the thermodynamic limit before the long-time limit and do not assume positivity of the response kernel.
+\end{abstract}
+
+\section{Model and result}
+A thermal second moment growing linearly in time can arise from a vanishingly small response far from the origin. Rare long flights can separate central and moment scales, as in the L\'evy--Lorentz gas \cite{Zamparo}. Sparse interactions in Hamiltonian chains can supply subdiffusive upper bounds \cite{DHO}. Here the same frozen sample admits both a barrier estimate and a matching lower bound from the overlap of the heat current with a local conservation law. We use a cubic integral of the classical Toda chain \cite{Spohn} in the interiors. We make no integrability assumption on the whole chain.
+
+Fix a temperature $T>0$, $\beta=T^{-1}$, $0<\alpha<2$ and
+\[
+ 0<\gamma<\frac{2(2-\alpha)}{2+\alpha}.
+\]
+Take independent identically distributed marked segments. The integer length $L\ge1$ and the independent mark $\epsilon\in(0,1]$ satisfy
+\[
+ \mathbb P(L\ge l)\asymp l^{-1-\alpha},\qquad
+ \mathbb P(\epsilon\le h)\asymp h^\gamma\quad (h\downarrow0).
+\]
+Here $\asymp$ denotes two-sided bounds by fixed positive multiples. For example one may use these powers with constants one. Write $\bar L=\mathbb E L$. Bias the segment containing the origin by its length and choose the origin uniformly in it, using ordinary independent segments on both sides. This stationary law is ergodic. Indeed a translation-invariant event restricted to segment starts is invariant under the independent segment shift. Spatial averages are expectations of segment sums divided by $\bar L$.
+
+Bond $i$ goes from site $i$ to site $i+1$. Let $b_i=1$ inside a segment and $b_i=\epsilon$ on its final bond. In an open interval of $n$ sites use unit masses and
+\[
+ H_n=\sum_{i=1}^n p_i^2/2+\sum_{i=1}^{n-1} V(s_i),\qquad
+ s_i=b_i(q_{i+1}-q_i),\qquad V(s)=e^{-s}+s-1 .
+\]
+Work modulo translation at zero applied tension. The equilibrium variables $p_i$ and $s_i$ are independent with respective densities proportional to $e^{-\beta p_i^2/2}$ and $e^{-\beta V(s_i)}$. In particular $u_i=e^{-s_i}$ is gamma distributed with shape $1/T$ and scale $T$. All distances are in site units. An unscaled stretch can have infinite first moment under spatial sampling. This construction neither fixes a macroscopic strain nor makes all bonds uniformly strong.
+
+Use the centered site energy $e_i$ obtained by assigning each bond to its left site. The equilibrium time evolution $U_t$ on observables has skew-adjoint generator $A$. Its equations give
+\begin{align*}
+ \dot s_i&=b_i(p_{i+1}-p_i), &\dot p_i&=b_i(1-u_i)-b_{i-1}(1-u_{i-1}),\\
+ j_i&=-p_{i+1}b_i(1-u_i), &Ae_i&=j_{i-1}-j_i ,
+\end{align*}
+with missing forces and currents zero. The finite flow is complete by confinement of the stretches on energy sublevels and preserves the product equilibrium by Hamiltonian invariance. Each force has zero mean so the current is orthogonal to total momentum.
+
+Write $[X,Y]=n^{-1}\mathbb E_T(\overline X Y)$ on centered observables with corresponding norm $\|\cdot\|$. Set $J(k)=\sum_i e^{\mathrm{i}k i}j_i$, $E(k)=\sum_i e^{\mathrm{i}k i}e_i$, $I_t(k)=\int_0^t U_vJ(k)\,dv$ and $J=J(0)$. Let $\mu$ denote the limiting spectral measure of $J$ for $-iA$. Write
+\begin{align*}
+ \chi&=\lim_n\|E(0)\|^2,\qquad
+ \kappa(s)=\beta^2\int\frac{s}{s^2+\omega^2}\,d\mu(\omega),\\
+ P_r(t)&=\frac1\chi\lim_n\frac1n\sum_{i:\,i,i+r\in[1,n]}
+                  \mathbb E_T(e_i U_t e_{i+r}) .
+\end{align*}
+
+\begin{theorem}\label{main}
+Almost surely in the medium at fixed $T$, these limits exist, $P(0)=\delta_0$ and $\sum_rP_r(t)=1$. As $s\downarrow0$ and $t\to\infty$,
+\[
+ \mu([-s,s])\asymp s^\alpha,\qquad
+ \kappa(s)\asymp s^{\alpha-1},\qquad
+ \sum_r r^2 P_r(t)\asymp t^{2-\alpha}.
+\]
+In particular there is no Drude atom. Put $\lambda=2\gamma/(2+\gamma)$. For every $\theta>\lambda$ and every Schwartz function $f$,
+\[
+ \sum_r P_r(t)f(r/t^\theta)\longrightarrow f(0).
+\]
+There exists a fixed nonnegative smooth $f$ compactly supported away from zero such that $\sum_r P_r(t)f(r/t)\asymp t^{-\alpha}$.
+\end{theorem}
+For $\alpha=1$, the strict condition $\gamma<2/3$ allows $\theta=1/2$. The assertion on $\kappa$ then gives positive finite upper and lower bounds. It leaves the existence of a limiting conductivity open.
+
+\section{Taking volume first}
+We include the locality justification since the forces are unbounded. At any fixed time all moments of $p_i,s_i,u_i$ and their first time derivatives are bounded uniformly in site, volume and medium. This follows from the product law and $\dot u_i=b_i u_i(p_i-p_{i+1})$. The fundamental theorem of calculus and H\"older's inequality give the same bounds for the suprema of the variables on $[-H,H]$ with $H$ fixed.
+
+Couple two boxes using common initial data in their overlap, with matching equations within distance $d$ of a test site. Except on an event of probability at most $C_{H,m}d D^{-m}$, every variable of either trajectory there is bounded by $D=d^{1/4}$ throughout the time window. The row Lipschitz constant of the equations in $(p,s,u)$ on this set is at most $C(1+D)$. Iterate the difference integral equation $a=\lfloor d/3\rfloor$ times. No initial difference enters before then and the remaining difference at the test site is at most
+\[
+  2D [CH(1+D)]^a/a!.
+\]
+Taking $m$ arbitrarily large and applying H\"older on the exceptional set gives an $O_{H,N}(d^{-N})$ error in $L^2$ for energy and current, for every $N$. No inverse bond occurs. This constructs the local limits from nested boxes in the common product space.
+
+Retain any original free boundary that falls inside a localization window. Localizing an evolved observation to a radius $\lfloor |r|/3\rfloor$ makes it independent of the initial observation $r$ sites away, for large $|r|$. Thus all such connected correlations are bounded by $C_{H,N}(1+|r|)^{-N}$. For a fixed displacement, boundary errors vanish in spatial average. The infinite-volume expectations are bounded covariant functions of the environment. The ergodic theorem for rational times and the derivative moment bounds give convergence at all real times on one full-measure set. The summable bounds permit Fourier transformation, displacement moments and time integration on bounded intervals. The limiting current correlation is continuous at zero, hence the finite spectral measures converge weakly by the continuity theorem. The static energy variance $\chi$ is finite and at least $T^2/2$. Product equilibrium, energy conservation and time reversal give the stated initial value, total mass and $P_{-r}(t)=P_r(t)$. Throughout the paper the response can be signed.
+
+\section{The cost of a cut}
+For deterministic weights, independence of energies and orthogonality of distinct currents give
+\begin{equation}\label{static}
+ \left\|\sum_i v_i e_i\right\|^2\le\frac Cn\sum_i|v_i|^2,\qquad
+ \left\|\sum_i z_i j_i\right\|^2\le\frac Cn\sum_i b_i^2|z_i|^2.
+\end{equation}
+We use the following two renewal averages. Select as cuts the segment ends with $\epsilon\le h$ and put $p=\mathbb P(\epsilon\le h)$. The gap $S$ at a cut is a sum of a geometric number of independent lengths, with mean count $p^{-1}$. Let $d_i$ count sites from the first site after the preceding cut, starting at zero. For integer $R\ge2$, put $D_R=\mathbb E[(L\wedge R)^2]$. Then
+\begin{align}
+ \mathbb E[(S\wedge R)^2]&\le p^{-1}D_R+2(1-p)p^{-2}\bar L^2,\label{gap}\\
+ \mathbb E_{\rm site}[(d_i\wedge R)^2]&\le C(R^{2-\alpha}+p^{-2}).\label{site}
+\end{align}
+For \eqref{gap} replace each summand by its truncation before squaring and use the second factorial moment of the count. For \eqref{site}, the distance within the origin segment has tail $\mathbb E[(L-l)_+]/\bar L=O(l^{-\alpha})$ at integer $l\ge1$. The number of preceding whole uncut segments has the geometric count law shifted down by one, so their truncated total length obeys the same second moment bound as in \eqref{gap}. By tail summation $D_R$ is $O(R^{1-\alpha})$, $O(1+\log R)$ or $O(1)$ according as $\alpha<1$, $\alpha=1$ or $\alpha>1$. In particular $D_R^2\lesssim R^{2-\alpha}$, which absorbs $p^{-1}D_R$ together with $p^{-2}$.
+
+Take $w_i=d_i\wedge R$ and $h=R^{-(2+\alpha)/4}$. Away from cuts, $1-w_{i+1}+w_i$ vanishes unless $d_i\ge R$, when it is one. At cuts it equals $1+w_i\le2(S\wedge R)$ with $S$ the preceding gap. The density of cuts is $p/\bar L$. By \eqref{site}, the fraction of sites with $d_i\ge R$ is at most $C(R^{-\alpha}+R^{-2}p^{-2})$. Combining this with \eqref{gap} at the cuts, the spatial mean of $b_i^2(1-w_{i+1}+w_i)^2$ is bounded by
+\[
+ C\{R^{-\alpha}+R^{-2}p^{-2}+h^2(D_R+p^{-1})\}\lesssim R^{-\alpha}.
+\]
+The last step uses $\gamma(2+\alpha)/2<2-\alpha$. The mean of $w_i^2$ is $O(R^{2-\alpha})$. At fixed $R$ the two incomplete end intervals do not affect the limits.
+
+Write $B_R=\sum_i w_i e_i$. Then
+\[
+ J=AB_R+\sum_i(1-w_{i+1}+w_i)j_i.
+\]
+The upper limits as $n\to\infty$ of the squared norms of $B_R$ and the remainder are bounded by $CR^{2-\alpha}$ and $CR^{-\alpha}$, respectively. Spectral projection to $|\omega|<s$ costs at most $s$ on the generator. With $R=\lceil1/s\rceil$ this proves $\mu([-s,s])\lesssim s^\alpha$ by first using a slightly larger open interval. Dyadic summation gives $\kappa(s)\lesssim s^{\alpha-1}$ since $\alpha<2$. Integrating the same decomposition with $R=\max(2,\lceil t\rceil)$ costs at most $2\|B_R\|$ for the derivative. Multiplication of $w_i$ by $e^{\mathrm{i}k i}$ adds a remainder bounded in squared norm by $Ck^2R^{2-\alpha}$, so
+\begin{equation}\label{int}
+ \limsup_n\|I_t(k)\|\le C t^{1-\alpha/2}
+ \qquad(t\ge1,\ |k|t\le1).
+\end{equation}
+For $0<t<1$ the direct bound is $Ct$.
+
+\section{A slow observable with nonzero heat current overlap}
+For indices with bonds $i-1,i,i+1$ interior to the same segment, set
+\begin{align*}
+ Q_i&=p_i^3/3+(p_i+p_{i+1})u_i-(T+2)p_i,\\
+ F_i&=p_{i+1}^2u_i+u_i u_{i+1}-(T+2)u_i .
+\end{align*}
+Here $\dot p_i=u_{i-1}-u_i$. Differentiating the cubic density gives
+\[
+ AQ_i=(p_i^2-T-2)(u_{i-1}-u_i)+u_i(u_{i-1}-u_{i+1})
+        +(p_i^2-p_{i+1}^2)u_i=F_{i-1}-F_i .
+\]
+For the local functions used here, the trajectory derivative belongs to $L^2$ by the equilibrium moment bounds. Integrating along trajectories and using strong continuity puts them in the generator domain.
+
+The momentum subtraction makes $Q_i$ orthogonal to $\sum_j p_j$, since its three terms have respective unnormalized pairings $T^2,2T,-(T+2)T$. In the pairing with $J$, the only possible contributions come from $j_{i-1}$ and $j_i$ by momentum independence. The former vanishes by the centered force on bond $i-1$. In particular the actual energy current satisfies
+\begin{equation}\label{overlap}
+ \mathbb E_T(j_a Q_i)=\mathbf 1_{a=i}\,T\mathbb E_T[(u_i-1)u_i]
+                     =\mathbf 1_{a=i}\,T^2.
+\end{equation}
+
+Fix $0\le g\in C_c^\infty((1/4,3/4))$ of positive integral. In each complete segment of length $L\ge R$ set $g_i=g(a/L)$ at its $a$th site and put $g_i=0$ elsewhere. Take $R$ sufficiently large so every term used lies in the interior. Write $z_i=e^{\mathrm{i}k i}g_i$ and
+\[
+ Q_R(k)=\sum_i z_i Q_i,\qquad AQ_R(k)=\sum_i(z_{i+1}-z_i)F_i .
+\]
+Terms of zero weight are omitted. We may center each $F_i$ in the sum since the derivative has zero mean. The centered local variables have bounded second moments and disjoint supports beyond a fixed distance. Their weighted variances are thus bounded by a constant times the sum of squared weights. In one selected segment,
+\[
+ \sum g_i\asymp L,\qquad \sum |z_i|^2\le CL,\qquad
+ \sum |z_{i+1}-z_i|^2\le C(L^{-1}+k^2 L).
+\]
+The first estimate follows by Riemann summation and the last by the bounded derivative of $g$.
+
+Put $m_R=\mathbb E[L\mathbf 1_{L\ge R}]/\bar L\asymp R^{-\alpha}$ by tail summation. Incomplete segments occupy a vanishing fraction of the box almost surely. Indeed the length of the $j$th ordinary segment is $o(j)$ by finite mean and Borel--Cantelli. Averaging the segment bounds, using $L^{-1}\le L/R^2$ there and applying \eqref{overlap}, gives for $|k|R\le1$
+\begin{equation}\label{slow}
+ \liminf_n\operatorname{Re}[J(k),Q_R(k)]\ge c R^{-\alpha},\qquad
+ \limsup_n\big(\|Q_R(k)\|^2+R^2\|AQ_R(k)\|^2\big)\le C R^{-\alpha}.
+\end{equation}
+The phases cancel exactly in the pairing. Only integer truncations and countably many cut thresholds are needed for the spatial averages throughout.
+
+\section{From the overlap to the spectrum and second moment}
+Since $AI_v(k)=U_vJ(k)-J(k)$ and $A$ is skew-adjoint,
+\[
+ t[J(k),Q_R(k)]=[I_t(k),Q_R(k)]+\int_0^t[I_v(k),AQ_R(k)]\,dv .
+\]
+Take $R=\lceil Dt\rceil$, $t\ge1$, $|k|\le(2Dt)^{-1}$, with $D$ large. By \eqref{int} and \eqref{slow} the upper limit of the absolute integral is at most
+$Ct^{2-\alpha/2}R^{-1-\alpha/2}$. Passing upper limits through this integral is justified by $\|I_v(k)\|\le Cv$ and the static variance bound for $AQ_R(k)$. Relative to $ctR^{-\alpha}$ this error costs at most $C'(t/R)^{1-\alpha/2}$. Fix $D$ large enough to make it at most one half. Cauchy--Schwarz now yields, with $\eta=(2D)^{-1}$,
+\begin{equation}\label{current}
+ W_t(k):=\lim_n\|I_t(k)\|^2\asymp t^{2-\alpha}
+               \qquad(t\ge1,\ |k|\le\eta/t).
+\end{equation}
+Existence and continuity in $k$ for fixed $t$ follow by integrating the limiting current correlations of Section 2.
+
+At $k=0$ the spectral theorem gives
+\[
+ W_t(0)=\int \frac{2(1-\cos(\omega t))}{\omega^2}\,d\mu(\omega),
+\]
+with value $t^2$ at zero. The mass upper bound, extended to all $s>0$ by finiteness, gives $\int_{|\omega|>s}4\omega^{-2}\,d\mu\le C s^{\alpha-2}$ by summing dyadic shells. Set $t=M/s$ for a sufficiently large fixed $M$. Then
+\[
+ c M^{2-\alpha}s^{\alpha-2}\le W_t(0)
+ \le (M/s)^2\mu([-s,s])+C s^{\alpha-2}.
+\]
+Absorbing the last term proves the lower spectral bound. Even the annulus $\delta s<|\omega|\le s$ carries mass of order $s^\alpha$ for sufficiently small fixed $\delta>0$, by subtracting the upper bound at $\delta s$. The Abel kernel is at least $1/(2s)$ on $[-s,s]$, proving the remaining conductivity estimate.
+
+Write $\widehat P_t(k)=\sum_r e^{ikr}P_r(t)$. Time reversal and stationarity make the two-time energy covariance matrix symmetric. Consequently $[E(k),U_tE(k)]$ is real. Independence gives $\|E(k)\|^2=\|E(0)\|^2$, so $|\widehat P_t(k)|\le1$. Summing the continuity equation gives $AE(k)=(e^{ik}-1)J(k)$. Hence
+\begin{equation}\label{wave}
+ 1-\widehat P_t(k)=\frac{1}{2\chi}\lim_n\|(U_t-1)E(k)\|^2
+                =\frac{|e^{ik}-1|^2}{2\chi}W_t(k).
+\end{equation}
+Division by $k^2/2$ and passage to zero are justified by absolute summability with weight $r^2$ at fixed time. Thus
+\[
+ \sum_r r^2P_r(t)=\chi^{-1}W_t(0)\asymp t^{2-\alpha}.
+\]
+The response corresponds to differentiating the expectation of the evolved local energy under an initial Gibbs tilt proportional to $e^{a e_i}$ at $a=0$, averaging over $i$ and dividing by $\chi$. Small exponential moments exist by the product law. All results concern this spatial average.
+
+\section{The center on growing length scales}
+For $0<|k|\le1/2$ take $M=\lceil |k|^{-1}\rceil$. Replace the phase at site $i$ by $v_i=e^{\mathrm{i}k(i-d_i)}$, constant between cuts. The error is at most $2|k|(d_i\wedge M)$, and the jump across a cut at most $2|k|(S\wedge M)$. For the error apply unitarity and \eqref{static}. For the new wave integrate the continuity equation, using the bound $b_i\le h$ at each jump. By \eqref{site}, \eqref{gap} and the cut density $p/\bar L$,
+\[
+ \limsup_n\|(U_t-1)E(k)\|^2
+ \le C\big\{|k|^\alpha+|k|^2p^{-2}
+             +t^2h^2|k|^2(D_M+p^{-1})\big\}.
+\]
+For $t\ge1$ choose a dyadic $h\asymp t^{-2/(2+\gamma)}$ so $p^{-1}\asymp t^\lambda$ and $t^2h^2\asymp t^\lambda$. Since $D_M^2\lesssim M^{2-\alpha}$, the mixed term is absorbed, giving
+\begin{equation}\label{freeze}
+ 0\le1-\widehat P_t(k)\le C\min\{1,|k|^\alpha+|k|^2t^{2\lambda}\}.
+\end{equation}
+The bound extends to all $k$ by enlarging $C$. For $k=\xi/t^\theta$ with $\theta>\lambda$ this tends to zero at every fixed $\xi$. With $\widehat f(\xi)=\int e^{-i\xi x}f(x)\,dx$, Fourier inversion and domination by $|\widehat f|$ prove the asserted convergence on Schwartz functions. In particular $\lambda<1-\alpha/2$ by the strict bound on $\gamma$, so the center remains at zero on the scale of the square root of the second moment.
+
+\section{A nonnegative detector at ballistic distances}
+Set $H_t(\xi)=t^\alpha(1-\widehat P_t(\xi/t))$. Equations \eqref{current}, \eqref{wave} and \eqref{freeze} imply for $t\ge1$
+\begin{align*}
+ c_0\xi^2\le H_t(\xi)&\le C_0\xi^2 &&(|\xi|\le\eta),\\
+ 0\le H_t(\xi)&\le C_1\xi^2 &&(\xi\in\mathbb R),\\
+ \limsup_{t\to\infty}H_t(\xi)&\le C_2|\xi|^\alpha &&(\xi\text{ fixed}).
+\end{align*}
+Indeed \eqref{freeze} gives $C(|\xi|^\alpha+\xi^2 t^{\alpha+2\lambda-2})$, with strictly negative time exponent in the second term. This also gives the global quadratic bound outside $[-\eta,\eta]$.
+
+Write $\Lambda_t(f)=t^\alpha\big(\sum_rP_r(t)f(r/t)-f(0)\big)$. Choose a smooth probability density $\rho$ supported in $(\eta/3,2\eta/3)$ and an integer $N\ge2$. The function
+\[
+ F(x)=\int \rho(a)\big\{1-\cos(ax)-N^{-2}(1-\cos(Nax))\big\}\,da
+\]
+is nonnegative by $|\sin(Ny)|\le N|\sin y|$. Its Taylor expansion starts at order four, and $F-(1-N^{-2})$ is Schwartz. By symmetry of the response and domination on the two bounded frequency bands,
+\[
+ \liminf_{t\to\infty}\Lambda_t(F)
+ \ge c_0\int a^2\rho(a)\,da-C_2 N^{\alpha-2}\int a^\alpha\rho(a)\,da .
+\]
+Fix $N$ so the right side is positive. To localize this test without using positivity of the kernel, note that for every Schwartz $g$,
+\[
+ |\Lambda_t(g)|\le\frac{C_1}{2\pi}\int |\xi|^2|\widehat g(\xi)|\,d\xi
+\]
+by Fourier inversion, and constants have zero action.
+
+Choose an even smooth cutoff $0\le\psi\le1$ equal to one on $[-1,1]$ and zero outside $[-2,2]$. The action of $F(x)\psi(x/d)$ is uniformly $O(d^2)$ as $d\downarrow0$. Indeed $d^{-4}F(dy)\psi(y)$ has uniformly bounded derivatives of all orders on a fixed compact support, and the weighted Fourier integral costs $d^{-2}$ on rescaling. The action of $F(x)(1-\psi(x/B))$ tends uniformly to zero as $B\to\infty$. The Schwartz part tends to zero in the Schwartz topology and the constant part costs $O(B^{-2})$ after removing its constant. Fix $d$ sufficiently small and $B>2d$ sufficiently large. Then
+\[
+ f(x)=F(x)(1-\psi(x/d))\psi(x/B)
+\]
+is nonnegative, compactly supported away from zero, and satisfies $0<\liminf_t\Lambda_t(f)\le\limsup_t\Lambda_t(f)<\infty$. Since $f(0)=0$, this proves the last assertion of Theorem~\ref{main}. The estimates control smooth observations at every sufficiently late time. They give no total variation bound for the signed response.
+
+\paragraph{A separate prediction for a pinned model.}
+For clarity, consider a different classical Hamiltonian on a finite interval with free ends,
+\[
+ H=\frac12\sum_i\left(p_i^2+(\nu+a_i)q_i^2\right)
+   +\sum_i b_i(1-\cos q_i)+\frac12\sum_i k_i(q_{i+1}-q_i)^2 .
+\]
+Here $\nu>0$ and the last sum runs over bonds. Use the stationary segments with $\mathbb P(L\ge l)\sim c_L l^{-2}$ and $0<\gamma<2/3$. On a segment of length $L$ take $0<b_i\le a_i\le C L^{-1-\sigma}$ and unit interior springs. On a contact between lengths $L,L'$ impose $0<k_i\le\min\{\epsilon,C(L+L')^{-1/2-\sigma}\}$ with $\sigma>0$. For the bond current $k_i(q_i p_{i+1}-p_i q_{i+1})/2$, comparison with free harmonic segments suggests
+\[
+ \kappa(0+)=\frac{c_L}{\bar L}\frac{7\zeta(3)}{\pi^3}
+                  (\sqrt{\nu+4}-\sqrt\nu).
+\]
+The long-time comparison required for this prediction is unverified here. The coefficient does not apply to the unpinned exponential interaction of Theorem~\ref{main}.
+
+\section*{Materials and contributions}
+The \href{https://github.com/Wangzhonghan311/thermal-transport-notes/tree/v1.0.0/renewal-chain}{versioned supplementary materials} include the source and checks. The checks address the indicated identities or examples. They do not certify the entire argument.
+Zhonghan Wang directed the research project and set its objectives. OpenAI Codex contributed substantially to the mathematical development, proofs, literature searches, calculations, drafting and internal checks. Review by an independent specialist remains open.
+
+\begin{thebibliography}{9}
+\bibitem{DHO} W. De Roeck, F. Huveneers and S. Olla.
+Subdiffusion in one-dimensional Hamiltonian chains with sparse interactions.
+\href{https://arxiv.org/abs/1909.07322}{arXiv:1909.07322}.
+\bibitem{Spohn} H. Spohn.
+Generalized Gibbs Ensembles of the classical Toda chain.
+\href{https://arxiv.org/abs/1902.07751}{arXiv:1902.07751}.
+\bibitem{Zamparo} M. Zamparo.
+Large fluctuations and transport properties of the L\'evy--Lorentz gas.
+\href{https://arxiv.org/abs/2010.09083}{arXiv:2010.09083}.
+\end{thebibliography}
+
+\end{document}

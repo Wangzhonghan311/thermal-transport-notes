@@ -1,0 +1,502 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,microtype}
+\usepackage{xcolor,fancyhdr}
+\usepackage[unicode,breaklinks=true,colorlinks=true]{hyperref}
+\definecolor{deep}{HTML}{173F50}
+\definecolor{accent}{HTML}{00676D}
+\hypersetup{linkcolor=deep,urlcolor=accent,citecolor=accent,pdfauthor={Zhonghan Wang},pdfsubject={Research preprint, v1.0.0. Not peer reviewed.}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep} Zhonghan Wang}
+\fancyhead[R]{\small\sffamily\color{deep} TRANSPORT AND EQUILIBRIUM\quad / \quad CONTACTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{deep} Preprint v1.0.0\enspace$\cdot$\enspace 30 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\papertitle}[1]{%
+\hypersetup{pdftitle={#1}}%
+\thispagestyle{plain}\noindent{\sffamily\small\bfseries\color{accent} TRANSPORT AND EQUILIBRIUM\hfill RESEARCH PREPRINT}\par
+\vspace{4pt}\hrule\vspace{15pt}
+\noindent{\LARGE\bfseries\color{deep}\raggedright #1\par}
+\vspace{12pt}\noindent{\large Zhonghan Wang}\hfill{\small 30 December 2026\quad v1.0.0}\par
+\vspace{5pt}\noindent{\small\itshape AI-assisted manuscript. The results are provisional and have not been peer reviewed.}\par
+\vspace{4pt}}
+\begin{document}
+\papertitle{Optimal bath friction for an anharmonic oscillator pair at every positive temperature}
+\begin{abstract}
+How closely can one approach the maximum thermal conductance of a nonlinear system using only equilibrium data? We study two unit masses with unit harmonic pinning, coupling potential $V(r)=r^2/2+\delta(1-\cos r)$, $0<\delta<1$, and equal Langevin frictions $\gamma$. At every positive temperature the inverse linear conductance is strictly convex in $\log\gamma$. The conductance has a unique peak, and setting $\gamma^2=\mathbb E V''-1/2$ attains at least $2\sqrt6/5$ of its height. A second equilibrium moment sharpens the guarantee. The proof uses Kuang's finite-chain Poisson corrector. Comparing correctors at different frictions gives a positive kernel for the resistance left after subtracting two explicit contact terms. For arbitrary finite length we also obtain a Stieltjes representation and a sharp relative prediction bound over the associated response class. For the pair we construct convergent upper and lower bounds from Hermite expansions and give a numerical example with rational error control.
+\end{abstract}
+
+\section{A choice of friction from one equilibrium average}
+
+Weak coupling to Langevin reservoirs limits the rate at which they supply energy. Strong damping impedes energy transfer through the contacts. This crossover is well documented \cite{Velizhanin}. Locating an optimal friction usually requires knowing the current as a function of the bath coupling. We ask when a static measurement suffices, and whether the entire curve has a single peak.
+
+In units with Boltzmann constant one, put
+\begin{equation}\label{ham}
+ H=\tfrac12\sum_{i=1}^N(p_i^2+q_i^2)+\sum_{i=1}^{N-1}V(q_i-q_{i+1}),
+ \qquad V(r)=\tfrac12r^2+\delta(1-\cos r).
+\end{equation}
+Here $N\ge2$ and $0<\delta<1$. Write $W$ for the potential part of $H$, $F_i=\partial_{q_i}W$ and $I=\{1,N\}$. The equations are $dq_i=p_i\,dt$ and
+\[
+ dp_i=-F_i\,dt+\mathbf 1_{i\in I}
+ \left(-\gamma p_i\,dt+\sqrt{2\gamma T_i}\,dB_i\right),
+\]
+where the endpoint Brownian motions are independent and $T_1=T_L$, $T_N=T_R$. Only the endpoint temperatures enter. For the stationary law $\mu_{T_L,T_R}$ define
+\[
+ J_N=\gamma(T_L-\mu_{T_L,T_R}p_1^2),\qquad
+ g_N(\gamma)=\lim_{T_L,T_R\to T,\ T_L\ne T_R}\frac{J_N}{T_L-T_R}.
+\]
+Fix $T>0$. All expectations $\mathbb E$ below refer to the Gibbs probability proportional to $e^{-H/T}$. We write $g=g_2$.
+
+\begin{theorem}[Equilibrium choice of friction]\label{main}
+For the pair in \eqref{ham} define
+\[
+ m=\mathbb E V''(q_1-q_2),\quad Q=\mathbb E q_1^2,\quad
+ \gamma_{\mathrm c}=\sqrt{m-1/2},\quad
+ \gamma_{\mathrm q}=\sqrt{1+m-T/Q}.
+\]
+The map $s\mapsto 1/g(e^s)$ is strictly convex on $\mathbb R$ and diverges at both ends. Thus $g$ increases strictly up to a unique $\gamma_*$ and then decreases strictly. Both choices are real and positive. With
+$a=\operatorname{Var}(V''(q_1-q_2))/m^2$ and $b_j=(1+m)\gamma_j^2/m^2-1$, we have
+\begin{equation}\label{static}
+ \frac{g(\gamma_j)}{g(\gamma_*)}\ge
+ \frac{2\sqrt{1+a+b_j}}{2+a+b_j}\ge\frac{2\sqrt6}{5},
+ \qquad j\in\{\mathrm c,\mathrm q\}.
+\end{equation}
+Here $0\le b_{\mathrm q}\le b_{\mathrm c}$. The second choice therefore improves or preserves the stated lower bound.
+\end{theorem}
+
+The distribution of $r=q_1-q_2$ has density proportional to
+$\exp(-3r^2/(4T)+\delta\cos(r)/T)$, and $Q=T/2+\mathbb E r^2/4$. Computing $\gamma_{\mathrm c}$ needs one expectation under this one-dimensional law. Its uniform guarantee exceeds $97.97\%$. We make no claim of optimality of this constant. In the harmonic limit $\delta=0$, both choices equal $1/\sqrt2$ and $g(\gamma)=\gamma/(2+4\gamma^2)$.
+
+The proof separates a finite-chain identity from a two-site estimate. The first uses the regularity and bath projections of Kuang \cite{Kuang}. An additional position projection and a comparison across frictions give a three-point constraint on the remaining resistance. A trial function involving both forces then controls this remainder for the pair. Sections~\ref{sec:stieltjes} and~\ref{sec:measure} concern the different problem of predicting a curve from finitely many conductance measurements. Sections~\ref{sec:trial} and~\ref{sec:example} give a way to check both predictions by equilibrium integration.
+
+\section{A positive kernel for the residual resistance}\label{sec:pair}
+
+Use the real $L^2$ inner product at equilibrium, also for endpoint fields with the two component products summed. Set
+\[
+ A=\sum_i (p_i\partial_{q_i}-F_i\partial_{p_i}),\quad
+ D=(\partial_{p_1},\partial_{p_N}),\quad
+ D^*z=\sum_{i\in I}(p_i/T-\partial_{p_i})z_i .
+\]
+The Hamiltonian operator $A$ is skew symmetric in these pairings.
+
+\paragraph{Finite-volume input.}
+We use the following facts from \cite[Secs.~1, 2 and 4]{Kuang}. For each fixed $N,T,\gamma$ as above there is a smooth corrector $\phi_\gamma$ with polynomial growth of every fixed derivative, satisfying
+\begin{equation}\label{poisson}
+ (A-\gamma T D^*D)\phi_\gamma=\gamma(p_1^2-T),\qquad
+ g_N(\gamma)=\gamma\bigl(1+\mathbb E\partial_{p_1}^2\phi_\gamma\bigr).
+\end{equation}
+The second identity uses a corrector at reference temperature $T_R$ before passing to the limit. Testing the generator at $(T_L,T_R)$ against this corrector gives
+$J_N=\gamma(T_L-T_R)(1+\mu_{T_L,T_R}\partial_{p_1}^2\phi_{\gamma,T_R})$. In the notation of \cite[Sec.~1]{Kuang}, take $a=T_L$, $b=T_R$. Section~4 there gives weak continuity of $\mu_{a,b}$ with locally uniform moments of all polynomial orders. Its last paragraph gives continuity in $b$ of the derivatives of $\phi_{\gamma,b}$ and locally uniform polynomial bounds. Truncating to a compact set and then removing the truncation thus justifies the joint limit, regardless of how small $|a-b|$ is. We also use $g_N>0$ from \cite[Eq.~(1)]{Kuang} when dividing by $g_N$. For the pair this follows independently from the trial bound below. Extensions to other potentials require these inputs or the paired identities derived from them. No regularity in $\gamma$ is assumed.
+
+Let $e_\gamma=(p_1,0)+D\phi_\gamma$ and $\sigma_1=1$, $\sigma_N=-1$. Then $A\phi_\gamma=\gamma T D^*e_\gamma$. Testing against $\phi_\gamma,H$ and using Gaussian integration by parts in \eqref{poisson} gives
+\begin{equation}\label{norm}
+ \langle p_i,e_{\gamma,i}\rangle=\sigma_i\|e_\gamma\|^2
+ =\sigma_i T g_N(\gamma)/\gamma,\qquad i\in I .
+\end{equation}
+Testing instead against $\phi_\eta$ and adding the exchanged equation cancels the two Hamiltonian terms. Consequently
+\begin{equation}\label{cross}
+ (\gamma+\eta)\langle e_\gamma,e_\eta\rangle
+ =T\bigl(g_N(\gamma)+g_N(\eta)\bigr).
+\end{equation}
+
+\begin{proposition}\label{residual}
+Put $Q_i=\mathbb E q_i^2$ and $\kappa_i=\mathbb E\partial_{q_i} F_i-T/Q_i$ for $i\in I$. Both $\kappa_i$ are positive. For any $k_i\ge\kappa_i$ the function
+\[
+ R(\gamma)=\frac1{g_N(\gamma)}-\frac2\gamma-\gamma\sum_{i\in I}\frac1{k_i}
+\]
+has a positive semidefinite kernel
+\begin{equation}\label{kernel}
+ \frac{R(\gamma)+R(\eta)}{\gamma+\eta}=\langle X_\gamma,X_\eta\rangle.
+\end{equation}
+In particular $R\ge0$. For each $h\in\mathbb R$, writing $d=\cosh h$, we have
+\begin{align}
+ e^{-|h|}R(\gamma)&\le R(\gamma e^h)\le e^{|h|}R(\gamma),\label{lip}\\
+ d^{-1}R(\gamma)&\le
+ \tfrac12\bigl(R(\gamma e^h)+R(\gamma e^{-h})\bigr)
+ \le dR(\gamma).\label{three}
+\end{align}
+\end{proposition}
+\begin{proof}
+For $i\in I$ test $A\phi_\gamma$ against $p_i^2/2$ and $q_i^2/2$. The first test gives
+$\gamma T\langle p_i,e_{\gamma,i}\rangle=\langle p_i F_i,\phi_\gamma\rangle
+=T\langle F_i,e_{\gamma,i}\rangle$. The second gives
+$0=\langle q_i p_i,\phi_\gamma\rangle=T\langle q_i,e_{\gamma,i}\rangle$.
+Thus $L_i=F_i-(T/Q_i)q_i$ satisfies
+\[
+ \langle L_i,e_{\gamma,i}\rangle=\sigma_i T g_N(\gamma),\qquad
+ \|L_i\|^2=T\kappa_i ,
+\]
+by $\mathbb E q_iF_i=T$ and $\mathbb E F_i^2=T\mathbb E\partial_{q_i}F_i$. Positivity follows. In component $i$ of $e_\gamma/(\sqrt T g_N(\gamma))$, the coefficients along the orthonormal vectors $p_i/\sqrt T$ and $L_i/\sqrt{T\kappa_i}$ are $\sigma_i/\gamma$ and $\sigma_i/\sqrt{\kappa_i}$. Subtracting these projections from \eqref{cross} gives \eqref{kernel} for $k_i=\kappa_i$, with $X_\gamma$ the remaining vector. Appending constant orthogonal coordinates $\sqrt{1/\kappa_i-1/k_i}$ handles larger $k_i$.
+
+If $R$ vanishes at one point, \eqref{kernel} forces it to vanish everywhere. Otherwise put $Z_s=\sqrt{s}\,X_s$, so that
+\[
+ \langle Z_s,Z_t\rangle=
+ \frac{R(s)+R(t)}{2\cosh(\tfrac12\log(s/t))}.
+\]
+Cauchy--Schwarz at $s=\gamma e^h,t=\gamma$ gives
+$(1+r)^2\le 4r\cosh^2(h/2)$ for $r=R(s)/R(t)$, proving \eqref{lip}. Let $u$ be the middle expression of \eqref{three} divided by $R(\gamma)$. The squared norm of $Z_{\gamma e^h}+Z_{\gamma e^{-h}}$ equals $2uR(\gamma)(1+1/d)$ and its inner product with $Z_\gamma$ equals $(1+u)R(\gamma)/\cosh(h/2)$. Hence
+$(1+u)^2\le u(d+1)^2/d$, or $(u-d)(u-1/d)\le0$.
+\end{proof}
+
+\section{Strict convexity for the pair}
+
+\subsection{A criterion in terms of equilibrium moments}
+
+For this subsection take $N=2$ and allow a smooth even interaction with the same pinning and the finite-volume input above. Write $c=V''(q_1-q_2)$, $m=\mathbb E c>0$, $v=\mathbb E c^2$. Assume the displayed integrations by parts are valid. The two $\kappa_i$ coincide with $1+m-T/Q$. Fix $k\ge\kappa_i$ and set
+\[
+ R_0(\gamma)=2/\gamma+2\gamma/k,\quad
+ R(\gamma)=1/g(\gamma)-R_0(\gamma),\quad
+ a=v/m^2-1,\quad b=(1+m)k/m^2-1 .
+\]
+The test
+\[
+ f=p_2 F_1-p_1 F_2,\qquad Z=c(p_1,-p_2)
+\]
+satisfies $Af=c(p_1^2-p_2^2)=T D^*Z$ and $Df=(-F_2,F_1)$. Indeed the diagonal Hessian entries of $W$ coincide, and the two mixed entries equal $-c$. Pairing $Af$ with $\phi_\gamma$ gives
+\[
+ \langle e_\gamma,Z+\gamma Df\rangle=\langle(p_1,0),Z\rangle=Tm .
+\]
+Here $Z\perp Df$, $\|Z\|^2=2Tv$ and $\|Df\|^2=2T(1+m)$. By \eqref{norm} and Cauchy--Schwarz, $g>0$ and
+\begin{equation}\label{trial}
+ \frac1{g(\gamma)}\le\frac{2v}{m^2\gamma}+\frac{2(1+m)\gamma}{m^2},
+ \qquad 0\le R(\gamma)\le \frac{2a}{\gamma}+\frac{2b\gamma}{k}.
+\end{equation}
+In particular $a,b\ge0$ by the two limits of this last inequality.
+
+\begin{proposition}\label{criterion}
+For $\gamma_0=\sqrt k$ the ratio $g(\gamma_0)/\max g$ is at least $2\sqrt{1+a+b}/(2+a+b)$. If $\max(a,b)<1$, the inverse conductance is strictly convex in $\log\gamma$, and its minimizer satisfies
+\begin{equation}\label{bracket}
+ \frac{1-a}{1+b}\le (\gamma_*/\gamma_0)^2\le \frac{1+a}{1-b}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \eqref{lip} the resistance is continuous. Its lower bound $R_0$ diverges at either end. Let $z=R(\gamma_0)/R_0(\gamma_0)\le (a+b)/2$. At $\gamma_0e^h$ the total resistance divided by $R_0(\gamma_0)$ is bounded below by
+\[
+ \cosh h+z e^{-|h|}=\tfrac12\bigl(e^{|h|}+(1+2z)e^{-|h|}\bigr)
+ \ge\sqrt{1+2z}.
+\]
+Divide by $1+z$ and use monotonic decrease of $\sqrt{1+2z}/(1+z)$ for $z\ge0$.
+
+If $\max(a,b)<1$, \eqref{trial} gives $R<R_0$. With $d=\cosh h>1$, the average of $1/g$ at $\gamma e^{\pm h}$ minus its value at $\gamma$ is at least
+$(d-1)(R_0(\gamma)-R(\gamma)/d)>0$ by \eqref{three}. Continuity and strict midpoint convexity imply strict convexity in the logarithmic coordinate. At a minimum, \eqref{lip} bounds the one-sided changes of $R$ by $R(\gamma_*)(e^{|h|}-1)$. Taking both signs of $h$ gives
+$|{-2}/{\gamma_*}+2\gamma_*/k|\le R(\gamma_*)$. Substitution of \eqref{trial} gives \eqref{bracket}.
+\end{proof}
+
+\subsection{Uniform estimates for the cosine perturbation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The relative coordinate $r$ has the centered Gaussian law of variance $\sigma^2=2T/3$ tilted by $\exp(\lambda\cos r)$, $\lambda=\delta/T$. The variable $(q_1+q_2)/\sqrt2$ is an independent centered Gaussian of variance $T$. Write
+\[
+ e^{\lambda\cos r}=\sum_{n\in\mathbb Z}c_n e^{inr},\qquad
+ B_j=\sum_{n\in\mathbb Z} c_n e^{-(n+j)^2\sigma^2/2}.
+\]
+The numbers $e^{-\lambda}c_n$ are the probabilities for the difference of two independent Poisson variables of mean $\lambda/2$, by their characteristic functions. In particular they are nonnegative and symmetric.
+
+We detail the log-concavity used here. For a nonnegative log-concave sequence $s$ with interval support, all ordered two-by-two minors of $(s_{i-j})$ are nonnegative. This follows by comparing successive ratios on the support, and zeros outside it preserve the inequalities. Convolution multiplies these matrices. Expanding each two-by-two minor of a product over ordered pairs of intermediate indices preserves nonnegativity, first with a finite index cutoff and then by passage to the limit. This applies to the Poisson probabilities, their reflection and the discrete Gaussian. Hence $B_1^2\ge B_0B_2$. Since $\mathbb E\cos(jr)=B_j/B_0$,
+\[
+ 0\le u=\mathbb E\cos r\le1,\qquad
+ \operatorname{Var}(\cos r)=\tfrac12(1+B_2/B_0)-u^2\le (1-u^2)/2 .
+\]
+Under the untilted Gaussian, the integral of $r^2 e^{inr}$ equals
+$(\sigma^2-n^2\sigma^4)e^{-n^2\sigma^2/2}$. Summing with the nonnegative coefficients gives $\mathbb E r^2\le\sigma^2$. It follows that $Q\le2T/3$ and $0<\kappa_i\le m-1/2$.
+
+For $k=m-1/2$, let $w=m-1=\delta u$. Direct substitution yields
+\[
+ a\le\frac{\delta^2-w^2}{2(1+w)^2},\qquad
+ b=\frac{w}{2(1+w)^2},\qquad
+ a+b\le\frac{\delta^2+w-w^2}{2(1+w)^2}\le\frac12.
+\]
+Taking $k=\kappa_i$ can only reduce $b$. Proposition~\ref{criterion} proves the result for both choices.
+\end{proof}
+
+The two-site test used the mixed derivative between the bath coordinates. For a longer nearest-neighbor chain this derivative vanishes and additional interior momentum terms appear in $Af$. Thus the proof of \eqref{trial} is specific to the pair. Proposition~\ref{residual} still applies at any finite length.
+
+\section{The response at arbitrary finite length}\label{sec:stieltjes}
+
+Spectral representations of transport coefficients and asymptotic variances via Poisson equations have a substantial history \cite{Pavliotis,Duncan}. Here the dissipative part acts only at the two ends. Its kernel contains all functions independent of endpoint momenta. A comparison in the space of endpoint fields avoids inverting this operator.
+
+\begin{theorem}\label{rept}
+For any $\gamma_{\rm ref}>0$ there is a probability $\nu$ on $[0,\infty]$ such that
+\begin{equation}\label{rep}
+ \mathcal F(t)=\frac{2g_N(\gamma_{\rm ref}t)}{\gamma_{\rm ref}t}
+ =\int f_t(x)\,d\nu(x),\qquad
+ f_t(x)=\frac1{1+t^2x},\quad f_t(\infty)=0,\quad t>0.
+\end{equation}
+In particular for $r>0$,
+\begin{equation}\label{scale}
+ \min(r,1/r)\le g_N(r\gamma)/g_N(\gamma)\le\max(r,1/r).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set $h=(p_1,-p_N)/2$, $\psi_t=\phi_{\gamma_{\rm ref}t}+H/2$, $E_t=e_{\gamma_{\rm ref}t}$ and $U_t=D\psi_t=E_t-h$. Then $\|h\|^2=T/2$ and
+\[
+ t\langle U_s,E_t\rangle=\frac{\langle\psi_s,A\psi_t\rangle}{\gamma_{\rm ref}T}
+ =-s\langle E_s,U_t\rangle .
+\]
+Thus $U_t+tE_t$ and $U_t-tE_t$ form two families with identical Gram matrices. Mapping the first family to the second preserves norms of all finite linear combinations, hence defines an isometry between the closed spans. After complexification and addition of a separable infinite-dimensional orthogonal summand the two complements have equal dimension. Extend the isometry to a unitary $V_0$. Then
+\[
+ [(1+t)V_0-(1-t)I]E_t=(V_0-I)h.
+\]
+The bracket is invertible since $1+t>|1-t|$. At $\zeta=e^{i\theta}$ on the unit circle,
+\[
+ \left|\frac{\zeta-1}{(1+t)\zeta-(1-t)}\right|^2
+ =\frac{\sin^2(\theta/2)}{\sin^2(\theta/2)+t^2\cos^2(\theta/2)} .
+\]
+Push the spectral probability of $h/\|h\|$ under $x=\cot^2(\theta/2)$, sending $1$ to $\infty$. Equation~\eqref{norm} identifies $\|E_t\|^2/\|h\|^2$ with \eqref{rep}. The ratio $rf_{rt}/f_t$ at finite $x$ lies between the endpoints of \eqref{scale}.
+\end{proof}
+
+Differentiating the bounded kernels on compact positive intervals shows that $\mathcal F(\sqrt y)$ is completely monotone and $y\mathcal F(\sqrt y)$ is increasing and concave. The upper bound in Proposition~\ref{residual} on $g_N$ excludes mass at zero by taking $t\to\infty$. The proof permits mass at infinity. In particular it does not prescribe a universal weak-friction limit. By \eqref{scale}, a fixed change of friction preserves two-sided orders of growth in $N$, without giving any such order by itself.
+
+For comparison, whenever a passive or reversible model has the response
+$\langle u,(I+t^2K)^{-1}u\rangle/\|u\|^2$ with $K$ nonnegative self-adjoint and $u\ne0$, the spectral theorem immediately yields \eqref{rep}. The prediction bounds below apply to this normalization as well. The spectral probability can depend on the entire model.
+
+\section{Predicting the response from finitely many frictions}\label{sec:measure}
+
+Suppose the only information about the sample is \eqref{rep} and $n$ exact readings at distinct positive $t_i$. The relative loss below remains meaningful for a small conductance. The rational approximation behind the formula is related to the classical Zolotarev problem and minimax separation of the Cauchy kernel \cite{Moussa}. We include the argument because a lower bound for prediction must cover nonlinear decisions based on normalized probability measures.
+
+\begin{theorem}\label{sampling}
+Let $\mathcal F>0$ range over all responses in \eqref{rep}, allowing arbitrary probabilities. Define
+\[
+ b(t)=\prod_{i=1}^n\frac{t-t_i}{t+t_i},\qquad
+ \eta(t)=\frac{2b(t)}{1+b(t)^2},\qquad
+ d_i=\prod_{j\ne i}\frac{t_i-t_j}{t_i+t_j}.
+\]
+For any target $t>0$,
+\[
+ \inf_{\mathcal A}\sup_{\mathcal F}
+ \left|\frac{\mathcal A(\mathcal F(t_1),\ldots,\mathcal F(t_n))}{\mathcal F(t)}-1\right|
+ =|\eta(t)|.
+\]
+At a sampled point return its reading. Else an optimal predictor is
+\begin{equation}\label{pred}
+ \widehat{\mathcal F}(t)=\sum_{i=1}^n a_i(t)\mathcal F(t_i),
+ \qquad a_i(t)=\eta(t)\frac{2t_i^2}{(t^2-t_i^2)d_i}.
+\end{equation}
+If reading $i$ has relative error at most $\epsilon_i$, the additional error is bounded by \[\sum_i|a_i(t)|\epsilon_i\max(1,t^2/t_i^2).\]
+\end{theorem}
+\begin{proof}
+For $t$ distinct from the nodes put
+\[
+ Z(w)=\prod_i\frac{1-t_i w}{1+t_i w},\qquad
+ C(x)=\tfrac12\bigl(Z(i\sqrt x)+Z(i\sqrt x)^{-1}\bigr).
+\]
+The symmetric expression is rational in $x$, and for $x\ge0$ it is $\cos(2\sum_i\arctan(t_i\sqrt x))$. Since $C(-1/t^2)=1/\eta(t)$, we have
+\begin{equation}\label{rational}
+ f_t(x)(1-\eta(t)C(x))=\sum_i a_i(t) f_{t_i}(x).
+\end{equation}
+Indeed the target pole cancels. Setting $x=-w^2$, the residues of $C(-w^2)$ and $f_{t_i}(-w^2)$ at $w=-1/t_i$ are $1/(t_i d_i)$ and $1/(2t_i)$, respectively, giving \eqref{pred}. The difference vanishes at infinity and has no poles. Integration proves the upper bound, and the noise estimate follows from $f_{t_i}\le\max(1,t^2/t_i^2) f_t$.
+
+For the converse, the phase in $C$ increases from zero to $n\pi$, producing $n+1$ alternating extrema including zero and infinity. Move the two endpoints a small distance inward in the compactified interval and append a larger finite point $X$. Denote the ordered points by $y_0,\ldots,y_{n+1}$ and put
+\[
+ D_0(x)=\prod_i(1+t_i^2x),\qquad
+ w_j=\frac{D_0(y_j)}{\prod_{\ell\ne j}(y_j-y_\ell)}.
+\]
+The leading coefficient in Lagrange interpolation of any polynomial of degree at most $n$ on these $n+2$ points vanishes. Applying this to $D_0$ and $D_0f_{t_i}$ gives $\sum w_j=\sum w_j f_{t_i}(y_j)=0$. Normalizing the positive and negative parts therefore gives two probabilities with identical readings. For their two target values $A,B>0$, any common prediction has maximum relative error at least
+\[
+ \frac{|A-B|}{A+B}
+ =|\eta(t)|\frac{|\sum_j w_j f_t(y_j) C(y_j)|}{\sum_j |w_j| f_t(y_j)}
+\]
+by \eqref{rational}. Multiply both sums by $X$ and send $X\to\infty$ with the other points fixed. The last term tends to zero since $w_{n+1}=O(1/X)$, while the remaining scaled weights have finite nonzero limits with alternating signs. Moving the two displaced endpoints back to their extrema makes the quotient after $|\eta(t)|$ tend to one. This proves sharpness with finite positive support.
+\end{proof}
+
+\subsection{Physical realizations of the lower bound}
+
+For a harmonic pair with pinning stiffness $\nu_0>0$, coupling stiffness $k>0$ and equal friction $\gamma$, denote stationary position and momentum covariances by $Q_{ij}$ and $P_{ij}$. Differentiating the stationary quadratic moments gives
+\[
+ J=k\,\mathbb E_{\rm stat}q_1p_2=\gamma(T_L-P_{11})=\gamma(P_{22}-T_R),\]\[
+ (\nu_0+k)(Q_{11}-Q_{22})=P_{11}-P_{22},\quad
+ 2\gamma J=k^2(Q_{11}-Q_{22}).
+\]
+The last two identities follow by subtracting the two diagonal and the two off-diagonal equations for the moments $q_i p_j$, using the skew symmetry of the position--momentum block. Hence $2g/\gamma=(1+\gamma^2(\nu_0+k)/k^2)^{-1}$. In units $t=\gamma$, a probability with atoms $x_i>0$ and weights $\rho_i>0$ is realized by parallel pairs sharing two temperatures. Give pair $i$ friction $\rho_i\gamma$ and stiffnesses $\nu_{0,i}=k_i=2\rho_i^2/x_i$. Adding currents gives exactly \eqref{rep}.
+
+The lower bound also holds for connected networks with several contacts at each temperature. Join the pairs in each of the two samples by small positive springs. The harmonic drift has strictly negative spectral real parts since the positive energy dissipates at every momentum, and a purely imaginary mode with all momenta zero must vanish. The stationary covariance solves an invertible Lyapunov equation and depends smoothly on the spring parameters near zero added coupling. Choose $n$ of the distinct atom locations across the two samples as adjustable parameters. At zero added coupling the Jacobian of the differences of the $n$ readings is, up to nonzero row and column factors, $[(t_i^{-2}+x_j)^{-2}]$. It is invertible. Indeed
+$(a+x)^{-2}=\int_0^\infty u e^{-au}e^{-xu}\,du$.
+Expanding determinants and symmetrizing gives the integral on $0<u_1<\cdots<u_n$ of the product of the two exponential determinants times $\prod u_i$. Each determinant has fixed nonzero sign on this domain. A nonzero linear combination of $n$ distinct real exponentials has at most $n-1$ distinct zeros by division by one exponential and Rolle's theorem inductively. The implicit function theorem now keeps all readings equal while the target gap varies continuously. The construction requires multiple contacts. For the specific family \eqref{ham}, Theorem~\ref{sampling} supplies an upper bound only.
+
+\subsection{Choice of nodes}
+
+On an interval $[A,B]\subset(0,\infty)$, minimizing the uniform relative loss is equivalent to minimizing $\max |b|$. In $u=\log t$, each factor is $\tanh((u-\log t_i)/2)$. The strict concavity of $\log|b|$ between nodes gives one maximum there, and the two exterior maxima are at the interval endpoints for interior nodes. Any $n+1$ ordered alternating values of $b$ give a lower bound on the best possible maximum by their smallest magnitude. Otherwise the difference with a better product would have $n$ positive roots. After clearing denominators the numerator is an odd polynomial of degree at most $2n-1$, which cannot have these roots, their negatives and zero unless identically zero. This gives an elementary certificate for a near-optimal design.
+
+\section{Converging bounds from equilibrium trial functions}\label{sec:trial}
+
+Set $T=1$ in this section and let $\psi=\phi_\gamma+H/2$, $h=(p_1,-p_N)/2$ and $e=h+D\psi$. Write $F=2g_N(\gamma)/\gamma$. Then $A\psi=\gamma D^*e$, $2\|e\|^2=F$ and $2\|h-e\|^2=1-F$ by \eqref{norm}. Take smooth real $f$ and an endpoint field $Z$ with $Af=D^*Z$ and polynomially bounded derivatives. By skew symmetry,
+\[
+ \langle D\psi,Z\rangle=-\gamma\langle e,Df\rangle,\qquad
+ \langle Df,Z\rangle=0.
+\]
+Consequently the pairings of $Z+\gamma Df$ with $e$ and $h-e$ equal $\langle h,Z\rangle$ and $\gamma\langle h,Df\rangle$, respectively. For $B=\|Z\|^2+\gamma^2\|Df\|^2>0$, Cauchy--Schwarz yields
+\begin{equation}\label{bounds}
+ \frac{2\langle h,Z\rangle^2}{B}\le F\le
+ 1-\frac{2\gamma^2\langle h,Df\rangle^2}{B}.
+\end{equation}
+Each side may use its own test. When $Af$ has zero average over the two endpoint momenta at fixed remaining variables, the minimum norm solution is $Z=D(D^*D)^\dagger Af$, where the inverse acts on the positive momentum degrees and is zero on constants. This follows by expanding in Gaussian Hermite polynomials and observing that every other solution differs by a field orthogonal to gradients.
+
+For $N=2$ introduce $x=(q_1-q_2)/\sqrt2$, $y=(q_1+q_2)/\sqrt2$ and the corresponding momenta $u,v$. The variables $y,u,v$ are independent standard normals independent of $x$, whose density is proportional to $\exp(-3x^2/2+\delta\cos(\sqrt2 x))$. In the rotated momentum coordinates $h=(v,u)/2$. Define
+\[
+ A_x=u\partial_x-U'(x)\partial_u,\quad
+ U'(x)=3x+\sqrt2\delta\sin(\sqrt2 x),\qquad
+ f=yP(x,u)+vQ(x,u).
+\]
+Here $Q(x,u)$ denotes a coefficient function. We have $Af=yB_1+vB_2$ with $B_1=A_xP-Q$, $B_2=P+A_xQ$. Use the probabilists' Hermite expansion $P=\sum_j P_j(x)\operatorname{He}_j(u)$ and similarly for $Q,B_1,B_2$. For a degree limit $d$ choose arbitrary polynomials $P_j,Q_{j\ge1}$ with monomials $x^r$ restricted by $j+r\le d$, including $P_0$, and set
+\begin{equation}\label{force}
+ Q_0=P_1'-U'P_1.
+\end{equation}
+This enforces $B_{1,0}=0$ by $u\operatorname{He}_j=\operatorname{He}_{j+1}+j\operatorname{He}_{j-1}$. The full sine force enters even at finite $d$. Since $D^*D$ has eigenvalues $j,j+1$ on $y\operatorname{He}_j,v\operatorname{He}_j$, the minimum norm formulas reduce to integrals over $x$ alone,
+\begin{align}
+ \|Z\|^2&=\mathbb E_x\left[\sum_{j\ge1}j! B_{1,j}^2/j+
+                       \sum_{j\ge0}j! B_{2,j}^2/(j+1)\right],\nonumber\\
+ \|Df\|^2&=\mathbb E_x\sum_{j\ge0}j!\left(jP_j^2+(j+1)Q_j^2\right),\label{integrals}\\
+ \langle h,Z\rangle&=\tfrac12\mathbb E_x B_{2,1},\qquad
+ \langle h,Df\rangle=\mathbb E_x Q_1.\nonumber
+\end{align}
+The last line follows from $h=D(uv/2)$.
+
+\begin{theorem}\label{conv}
+For the pair at $T=1$, the best lower and upper bounds in \eqref{bounds} over these spaces converge monotonically to $F$, uniformly on compact positive friction intervals.
+\end{theorem}
+\begin{proof}
+Project $\psi$ onto the first Hermite degree in $(y,v)$, with coefficients depending on $(x,u)$. This projection commutes with $A_x$, the rotation $v\partial_y-y\partial_v$ and the momentum number operator $D^*D$. The source $\gamma D^*h=\gamma uv$ is in its range. The difference $w$ from the projected solution solves $Aw=\gamma D^*Dw$, so pairing with $w$ gives $Dw=0$. We may thus take $\psi=yP+vQ$ with smooth coefficients of polynomial growth in every derivative.
+
+Decompose $\psi$ under simultaneous momentum reversal into odd and even parts $\psi_o,\psi_e$. The equation gives
+\[
+ A\psi_o=\gamma D^*(h+D\psi_e),\qquad
+ A\psi_e=\gamma D^*D\psi_o .
+\]
+The fields inside the divergences, including the factor $\gamma$, are gradients and hence the minimum norm choices of $Z$. With $f=\psi_o$ the test vector $Z+\gamma Df$ equals $\gamma e$. With $f=\psi_e$ it equals $\gamma(e-h)$. The lower and upper Cauchy--Schwarz inequalities are thus separately attained in the unrestricted space. Their denominators are positive by \eqref{trial} and $1/g\ge R_0$.
+
+To approximate either test, expand its coefficients in product Hermites for the Gaussian law $N(0,1/3)\otimes N(0,1)$ on $(x,u)$. Multiplication by the square root of this density gives Schwartz functions. Integration by parts against arbitrary powers of the harmonic oscillator gives square summability of the Hermite coefficients with every polynomial degree weight. The raising and lowering formulas then give convergence of total-degree truncations in $L^2$ of every fixed derivative with polynomial weights. The actual density differs from the Gaussian by a bounded positive factor with bounded reciprocal. Both exact tests obey \eqref{force}. Extracting $P_1$ commutes with $x$ derivatives, and $U'$ grows at most linearly with bounded positive-order derivatives. Replacing the truncated $Q_0$ by \eqref{force} therefore preserves convergence of $Af,Df$. The map $D(D^*D)^\dagger$ has norm at most one on the mean-zero modes, so $Z$ converges too.
+
+The spaces are nested. After removing the common kernel of the two squared norms in $B$, the finite quadratic form is positive definite for every $\gamma>0$. The optimal quotients are continuous there. The limit is continuous by Theorem~\ref{rept}, so Dini's theorem gives compact uniform convergence.
+\end{proof}
+
+\section{An example with rational error bounds}\label{sec:example}
+
+Take $T=1$, $\delta=1/2$. The following intervals are computer-assisted consequences of the inequalities above. The accompanying verification materials give the finite trial coefficients and integer checks. The proof of Theorem~\ref{main} uses none of these calculations.
+
+\subsection{Bounds on the peak}
+
+Equilibrium integration gives
+\[
+ \begin{aligned}
+ 1.383775441066&\le m\le1.383775441067,\\
+ 0.633010505272&\le Q\le0.633010505273,\\
+ 1.936680893612&\le\mathbb E (V'')^2\le1.936680893613.
+ \end{aligned}
+\]
+Evaluating \eqref{bounds} at $c=0.8958831$ and at $\ell=c/1.00001$, $u=1.00001c$ separates the lower bound for $g(c)$ strictly above both neighboring upper bounds. Thus $\ell<\gamma_*<u$. Put $S(\gamma)=1/g(\gamma)$. The three logarithmic coordinates are equally spaced. Extending the secant from $\ell$ to $c$ to the right of $c$, and the secant from $c$ to $u$ to the left, gives
+\[
+ 2S(c)-\max(S(\ell),S(u))\le S(\gamma_*)\le S(c).
+\]
+Using the adverse interval endpoints and rounding outwards gives
+\begin{equation}\label{numerics}
+ \begin{aligned}
+ 0.895874141258&\le\gamma_*\le0.895892058831,\\
+ 0.223696378734&\le g(\gamma_*)\le0.223696378747.
+ \end{aligned}
+\end{equation}
+Two additional trial pairs evaluate the static choices at rational approximations. If $a_0\le\gamma_j\le b_0$ and a trial uses $s$ in that interval, \eqref{scale} bounds the change in either direction by the factor $\max(s/a_0,b_0/s)$. The resulting enclosures include this correction.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Choice & Friction (approx.) & Bound from \eqref{static} & Enclosure of $g(\gamma_j)/g(\gamma_*)$\\
+\midrule
+$\gamma_{\rm c}$ & $0.940093315084$ & $0.998601934792$ & $[0.998843187179,0.998843187231]$\\
+$\gamma_{\rm q}$ & $0.896673200050$ & $0.999981209545$ & $[0.999999612137,0.999999612188]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column quantifies performance at these particular parameter values. The third column uses the static moments alone.
+
+\subsection{A five-point prediction on a decade}
+
+Take $\gamma_{\rm ref}=1/5$ and $1\le t\le10$. The five exact nodes are
+\[
+ \begin{aligned}
+ t_1&=1.068338657373,\quad t_2=1.668865219976,\quad t_3=3.162277660168,\\
+ t_4&=5.992095634986,\quad t_5=9.360327767781.
+ \end{aligned}
+\]
+The best uniform relative loss for five fixed nodes over the class of Theorem~\ref{sampling} lies in $[0.004956668246,0.004956668247]$. The displayed nodes achieve the upper bound with exact readings. To check it, bisect each interior gap 56 times using the sign of $\sum_i t_i/(t^2-t_i^2)$, the logarithmic derivative of $|b|$ divided by two. Bound the maximum by multiplying the larger endpoint magnitudes of each factor of $b$ on the final bracket. Include the outer endpoints and apply $x\mapsto2x/(1+x^2)$. The minimum magnitude from one endpoint of each bracket and the two outer endpoints gives the alternating lower bound after the same transformation.
+
+Use midpoints of the five trial intervals in \eqref{pred}. At seven additional frictions compute a fresh pair of trial bounds independently of the prediction. The twelve intervals for $\mathcal F$ have relative width (upper divided by lower minus one) below $3\cdot10^{-12}$. The table rounds the two middle columns to eight decimals. The last column bounds the relative error before display rounding.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$\gamma$ & Direct $\mathcal F$ & Predicted $\mathcal F$ & Error bound\\
+\midrule
+$0.20$ & $0.95223995$ & $0.95680508$ & $0.004794091098$\\
+$0.26$ & $0.92189643$ & $0.91749470$ & $0.004774641143$\\
+$0.40$ & $0.83312724$ & $0.83634823$ & $0.003866149194$\\
+$0.55$ & $0.72551791$ & $0.72765547$ & $0.002946251669$\\
+$0.90$ & $0.49709785$ & $0.49472627$ & $0.004770856077$\\
+$1.40$ & $0.29022768$ & $0.29130165$ & $0.003700428520$\\
+$2.00$ & $0.16702263$ & $0.16622184$ & $0.004794444284$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Multiplying each response by $\gamma/2$ gives conductance with the same relative error. These are comparisons of two mathematical computations for one model, with a common finite-volume input.
+
+\subsection{Arithmetic and a separate numerical check}
+
+The trial search used degree $17$ and floating point linear algebra. For verification each stored decimal coefficient of $x^r\operatorname{He}_j(u)$ is read as an exact rational. The programs enforce \eqref{force} and evaluate \eqref{integrals} without assuming that the proposed tests are optimal. Products involve only $1$, $\cos(k\sqrt2 x)$ and $\sqrt2\sin(k\sqrt2 x)$ for $k=1,2$, multiplied by monomials. Under the Gaussian $N(0,1/3)$, truncate $\exp(\cos(\sqrt2 x)/2)$ through degree $42$ in the cosine. Its uniform remainder is at most $2/(2^{43}43!)$. For a basis moment of degree $j$ the integrated error is bounded by
+\[
+ \frac{4(1+\mathbb E_0 x^{2j})}{2^{43}43!},
+\]
+where $\mathbb E_0$ denotes Gaussian expectation. Expanding powers of cosine gives frequencies $|k|\le44$. Let $M_j(k)$ be the Gaussian integral of $x^j$ times $\cos(k\sqrt2 x)$ for even $j$ and $\sqrt2\sin(k\sqrt2 x)$ for odd $j$. Integration by parts gives
+\[
+ M_0=e^{-k^2/3},\qquad M_1=2kM_0/3,\qquad
+ 3M_j=(j-1)M_{j-2}+
+ \begin{cases}2k M_{j-1}&j\text{ odd},\\-kM_{j-1}&j\text{ even}.\end{cases}
+\]
+For the exponential, use alternating Taylor sums through orders $60,61$ at $-k^2/(3\cdot4096)$ and square the interval twelve times with outward rounding. The positive normalization and unnormalized quadratic forms are bounded above, and the absolute values of the unnormalized linear terms below. This bounds each subtracted or retained quotient in \eqref{bounds} from below.
+
+As a numerical cross-check, a separate implementation used piecewise Gauss--Legendre integration in $x$ on $[-12,12]$ with $336$ and $528$ nodes, and $32$ Gauss--Hermite nodes in $u$. It reconstructed the fields for the $34$ tests at $17$ frictions. The largest computed $L^2$ residual of $Af-D^*Z$ was below $1.2\cdot10^{-15}$. Omitting \eqref{force} in the $17$ lower tests left a constant-mode mean square exceeding $0.0548$ in each. These diagnostics use the same trial coefficients and provide no rigorous quadrature bound. The enclosures above rely on the rational calculation.
+
+\section*{Materials and contributions}
+The \href{https://github.com/Wangzhonghan311/thermal-transport-notes/tree/v1.0.0/bath-friction}{versioned supplementary materials} include the source and checks. The checks address the indicated identities or examples. They do not certify the entire argument.
+Zhonghan Wang directed the research project and set its objectives. OpenAI Codex contributed substantially to the mathematical development, proofs, literature searches, calculations, drafting and internal checks. Review by an independent specialist remains open.
+
+\begin{thebibliography}{9}
+\bibitem{Velizhanin}
+K.~A. Velizhanin, S. Sahu, C.-C. Chien, Y. Dubi and M. Zwolak,
+\emph{Crossover behavior of the thermal conductance and Kramers' transition rate theory},
+Scientific Reports \textbf{5} (2015), 17506.
+\href{https://doi.org/10.1038/srep17506}{doi:10.1038/srep17506}.
+
+\bibitem{Kuang}
+F.-Y. Kuang,
+\emph{Two-sided finite-chain bounds from the bath corrector},
+\href{https://github.com/fykuang02/open-problem/blob/af0fb0a4d692b6ce4d12f7421a33941a0a2ffe23/problems/PC-7159/README.md}{PC-7159, research note, revision \texttt{af0fb0a4d692}}, especially Sections 1, 2 and 4.
+
+\bibitem{Pavliotis}
+G.~A. Pavliotis,
+\emph{Asymptotic analysis of the Green--Kubo formula},
+\href{https://arxiv.org/abs/1002.4103}{arXiv:1002.4103} (2010), Section 3.
+
+\bibitem{Duncan}
+A.~B. Duncan, T. Leli\`evre and G.~A. Pavliotis,
+\emph{Variance reduction using nonreversible Langevin samplers},
+\href{https://arxiv.org/abs/1506.04934}{arXiv:1506.04934} (2015).
+
+\bibitem{Moussa}
+J.~E. Moussa,
+\emph{Minimax separation of the Cauchy kernel},
+\href{https://arxiv.org/abs/1909.06911v2}{arXiv:1909.06911v2} (2020).
+\end{thebibliography}
+
+\end{document}

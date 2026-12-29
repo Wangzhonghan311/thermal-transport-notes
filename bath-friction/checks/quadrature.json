@@ -1,0 +1,36 @@
+{
+ "sets": 17,
+ "witnesses": 34,
+ "changed_checks": 17,
+ "coarse": {
+  "nodes_x": 336,
+  "nodes_u": 32,
+  "curvature": 1.3837754410661725,
+  "variance": 0.6330105052726638,
+  "gamma_static": [
+   0.9400933150842912,
+   0.8966732000503407
+  ],
+  "central_conductance": 0.22369637873476653,
+  "average_square_defect_without_Q0_min": 0.05489207514743358,
+  "max_residual_norm": 1.0948485401865641e-15,
+  "max_error_vs_outward_endpoints": 9.653389199115736e-14,
+  "max_relative_width": 2.3430062832849235e-12
+ },
+ "fine": {
+  "nodes_x": 528,
+  "nodes_u": 32,
+  "curvature": 1.3837754410661722,
+  "variance": 0.6330105052726638,
+  "gamma_static": [
+   0.9400933150842911,
+   0.8966732000503403
+  ],
+  "central_conductance": 0.22369637873476655,
+  "average_square_defect_without_Q0_min": 0.05489207514743356,
+  "max_residual_norm": 1.1313776653088512e-15,
+  "max_error_vs_outward_endpoints": 9.631184738623233e-14,
+  "max_relative_width": 2.3434726460005464e-12
+ },
+ "max_change": 1.1102230246251565e-16
+}

@@ -1,0 +1,532 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,microtype}
+\usepackage{xcolor,fancyhdr}
+\usepackage[unicode,breaklinks=true,colorlinks=true]{hyperref}
+\definecolor{deep}{HTML}{173F50}
+\definecolor{accent}{HTML}{00676D}
+\hypersetup{linkcolor=deep,urlcolor=accent,citecolor=accent,pdfauthor={Zhonghan Wang},pdfsubject={Research preprint, v1.0.0. Not peer reviewed.}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep} Zhonghan Wang}
+\fancyhead[R]{\small\sffamily\color{deep} TRANSPORT AND EQUILIBRIUM\quad / \quad WINDOWS}
+\fancyfoot[L]{\footnotesize\sffamily\color{deep} Preprint v1.0.0\enspace$\cdot$\enspace 30 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\papertitle}[1]{%
+\hypersetup{pdftitle={#1}}%
+\thispagestyle{plain}\noindent{\sffamily\small\bfseries\color{accent} TRANSPORT AND EQUILIBRIUM\hfill RESEARCH PREPRINT}\par
+\vspace{4pt}\hrule\vspace{15pt}
+\noindent{\LARGE\bfseries\color{deep}\raggedright #1\par}
+\vspace{12pt}\noindent{\large Zhonghan Wang}\hfill{\small 30 December 2026\quad v1.0.0}\par
+\vspace{5pt}\noindent{\small\itshape AI-assisted manuscript. The results are provisional and have not been peer reviewed.}\par
+\vspace{4pt}}
+\begin{document}
+\papertitle{Sharp window lengths for the energy-current response of disordered XX chains}
+\begin{abstract}
+How much of a stationary bond law determines the broadened energy-current response of an XX chain? We give an estimator from the exact joint law of consecutive bonds and a pair of indistinguishable laws that force the same leading window length. For inverse temperature $1/32$, broadening $1/T$ and relative accuracy $\delta$, the minimum number of site labels, each recording the two incident bonds, is asymptotic to
+$\log(1/\delta)/(2\operatorname{arsinh}(1/(4T)))$
+as $\delta$ tends to zero, uniformly for $T\ge1$. The upper bound holds for all stationary ergodic real bonds of modulus at most one. The lower bound uses only the two positive values $10^{-5}$ and $1$ and exponentially mixing finite-state hidden Markov laws, with no common bound on the mixing time or state count. A relative polynomial approximation and the span of closed walks give the estimator. For the lower bound we isolate a positive contribution to propagation between sparse weak bonds and control the interference term by contour deformation.
+\end{abstract}
+
+\section{The observation and the response}
+
+The joint law of a short stretch of a chain gives every local average on that stretch. An energy current, however, evolves under the full Hamiltonian. A natural question is how far local statistics must extend to determine a time-averaged response to a given relative accuracy. Even an exact finite-volume calculation leaves open the converse question of whether a different use of the same information could achieve a better accuracy.
+
+Consider a stationary ergodic process $(b_x)_{x\in\mathbb Z}$ with real $|b_x|\le1$. On $N$ consecutive sites, numbered from a fixed origin, let
+\[
+ e_x=b_x(\sigma_x^+\sigma_{x+1}^-+\sigma_x^-\sigma_{x+1}^+),
+ \qquad H_N=\sum_{x=1}^{N-1}e_x,\qquad
+ J_N=\sum_{x=2}^{N-1}\mathrm i[e_{x-1},e_x].
+\]
+Here $\sigma^\pm=(\sigma^1\pm\mathrm i\sigma^2)/2$ are spin raising and lowering matrices in Pauli notation. With $j_x=\mathrm i[e_{x-1},e_x]$ and zero boundary currents, $\dot e_x=j_x-j_{x+1}$. Thus $J_N$ is the energy current fixed by the bond energies.
+
+Set $\beta=1/32$, $\rho=e^{-\beta H_N}/\operatorname{Tr}e^{-\beta H_N}$, and $\widetilde B=B-\operatorname{Tr}(\rho B)I$. We use the centered Kubo--Mori product
+\[
+ (B,C)_\beta=\int_0^1\operatorname{Tr}
+ \bigl(\rho^{1-t}\widetilde B^*\rho^t\widetilde C\bigr)\,dt .
+\]
+For $T\ge1$, write $\mathcal A_N=\mathrm i[H_N,\cdot]$ and define
+\begin{equation}\label{eq:response}
+ F_N=(J_N,(I-T^2\mathcal A_N^2)^{-1}J_N)_\beta,\qquad
+ S_T=\lim_{N\to\infty} F_N/N .
+\end{equation}
+The resolvent weights each frequency $\omega$ by $(1+T^2\omega^2)^{-1}$, the Fourier transform of $e^{-|t|/T}/(2T)$. The limit is taken at fixed broadening. We prove existence almost surely and constancy under each law.
+
+A site label records $(b_{x-1},b_x)$ and hence all coefficients of $j_x$. The observation is the \emph{exact joint law} of $W$ consecutive labels, equivalently of $W+1$ consecutive bonds. For a class $\mathcal C$ let $W_*(T,\delta)$ be the smallest positive integer $W$ admitting a real-valued function of this observation, $T$ and $\delta$ such that
+\[
+ |\widehat S-S_T|\le\delta S_T\qquad\text{for every law in }\mathcal C .
+\]
+If $S_T=0$, the required output is zero. There is no restriction on computing time. Let $\mathcal E$ denote the full class above and $\mathcal M$ the subclass of outputs in $\{10^{-5},1\}$ of stationary, irreducible, aperiodic finite-state Markov chains. Such outputs are exponentially mixing by geometric convergence of the underlying transition matrix. The number of states and the mixing constants may vary with the law.
+
+\begin{theorem}\label{thm:windows}
+Suppose $\mathcal M\subseteq\mathcal C\subseteq\mathcal E$. Put
+$a=\operatorname{arsinh}(1/(4T))$ and $L=\log(1/\delta)$. For $T\ge1$ and $L\ge100$,
+\begin{equation}\label{eq:main}
+ 1+\left\lfloor\frac{L-\frac52\log L-10}{2a}\right\rfloor
+ \le W_*(T,\delta)\le
+ \left\lceil\frac{L+\log 24}{2a}\right\rceil .
+\end{equation}
+For $0<\delta\le1/10$ the same upper bound holds and
+$W_*(T,\delta)>\max\{1,\lfloor TL/300\rfloor\}$.
+In particular,
+\[
+ \lim_{L\to\infty}\sup_{T\ge1}
+ \left|\frac{2a W_*(T,e^{-L})}{L}-1\right|=0 .
+\]
+\end{theorem}
+
+At fixed $T$ the limiting ratio to $TL$ is $1/(2Ta)>2$. It tends to $2$ as $T\to\infty$. The logarithmic correction in the lower bound comes from the energy-current weight at the energy of slowest spatial decay. Its optimality remains open.
+
+\paragraph{Relation to earlier work.}
+Heidrich-Meisner studied thermal transport in bond-disordered XX chains through the free-fermion spectrum \cite{hm}. Etter, Massatt, Luskin and Ortner derived exponential spatial convergence and analyzed Chebyshev methods for Kubo conductivity in incommensurate bilayers \cite{etter}. The difference of two consecutive open-chain values is familiar from one-dimensional linked-cluster expansions \cite{heitmann}. Here a degree constraint makes that difference exact for the approximating kernel. Finite-region control of infinite-temperature correlation functions is studied by van Lomwel and Mintert \cite{vlm}. Goel considers bounds from static correlators on finite-volume Drude weight and stiffness \cite{goel}. Our question concerns relative recovery at positive broadening from the law of a specified number of consecutive labels. The converse bound compares actual energy currents of two connected chains whose entire observed laws agree. It applies to every estimator of that input.
+
+\section{One-particle formula and an estimator from two intervals}
+
+Let $h$ be the real symmetric tridiagonal matrix with zero diagonal and off-diagonal entries $b_x$, and let $X_{xx}=x$ with $X$ diagonal. Define
+\[
+ v=\mathrm i[h,X],\qquad u=\tfrac12(hv+vh)=\tfrac{\mathrm i}{2}[h^2,X].
+\]
+For clarity, define $c_x=(\prod_{y<x}(-\sigma_y^3))\sigma_x^-$. Anticommutation of $\sigma^3$ with $\sigma^\pm$ gives the canonical anticommutation relations and $c_x^*c_{x+1}=\sigma_x^+\sigma_{x+1}^-$. With $d\Gamma(B)=\sum B_{xy}c_x^*c_y$, one has $[d\Gamma(B),d\Gamma(C)]=d\Gamma([B,C])$. Thus $H_N=d\Gamma(h)$, and the energy polarization $\sum(x+1/2)e_x$ has matrix $(hX+Xh)/2$. Its derivative gives $J_N=d\Gamma(u)$. In particular $u_{x,x+2}=\mathrm i b_xb_{x+1}$ and the opposite entries are their conjugates. The matrix $v$ represents the particle current.
+
+For $f(z)=(1+e^{\beta z})^{-1}$ put
+\begin{align*}
+ g(z)&=-f'(z)/\beta=1/(4\cosh^2(\beta z/2)),\\
+ W_\beta(x,y)&=\int_0^1g((1-t)x+ty)\,dt
+             =\frac{f(y)-f(x)}{\beta(x-y)},\\
+ k(t)&=(1+T^2t^2)^{-1},\qquad
+ K(x,y)=W_\beta(x,y)k(x-y),\qquad
+ w(x,y)=\tfrac14(x+y)^2 W_\beta(x,y).
+\end{align*}
+Divided differences at equal arguments are taken by continuity. In a real orthonormal eigenbasis of $h$ with eigenvalues $x_p$, the occupation variables are independent with means $f(x_p)$. For $p\ne q$ the transition $c_p^*c_q$ in mode coordinates has squared Kubo--Mori norm
+\[
+ f(x_q)(1-f(x_p))\int_0^1 e^{-t\beta(x_p-x_q)}dt=W_\beta(x_p,x_q).
+\]
+Different ordered transitions are orthogonal by the occupation basis trace. Centered diagonal occupations have variances $g(x_p)$ and zero mutual covariance. Both currents have zero diagonal in this real basis. The transition frequencies now give
+\begin{equation}\label{eq:one}
+ F_N=\sum_{p,q}K(x_p,x_q)|u_{pq}|^2
+     =\sum_{p,q}w(x_p,x_q)k(x_p-x_q)|v_{pq}|^2 .
+\end{equation}
+On $[-2,2]^2$, which contains all spectral pairs, $.24\le W_\beta\le.25$ and $0\le w\le1$. Since $\|u\|_{\rm HS}^2\le2N$, we have $0\le F_N/N\le1/2$. If $|b_x|\ge\lambda>0$ then $F_N/N\ge .48\lambda^4(N-2)/(N(1+16T^2))$ for $N\ge2$.
+
+\begin{proposition}\label{prop:estimate}
+For every integer $\ell\ge1$, the law of $\ell$ labels determines an estimate satisfying
+\[
+ |\widehat S_\ell-S_T|\le24e^{-2\ell a} S_T .
+\]
+It is the expected difference of two explicitly specified polynomial traces on open intervals of $\ell+2$ and $\ell+1$ sites.
+\end{proposition}
+
+\begin{proof}
+Let $C_d$ be the Chebyshev polynomial of the first kind. The relative residual construction
+\[
+ p_m(t)=\frac{1-C_{2m}(t/4)/C_{2m}(\mathrm i/(4T))}
+ {1+T^2t^2}\qquad(m\ge1)
+\]
+gives a polynomial of degree at most $2m-2$ since the numerator vanishes at both poles. As $C_{2m}(\mathrm i/(4T))=(-1)^m\cosh(2ma)$,
+\[
+ |p_m(t)-k(t)|\le2e^{-2ma}k(t)\qquad (|t|\le4).
+\]
+Write $W_\beta=\sum_{j\ge0}B_j$ in homogeneous degrees. For $g(z)=\sum c_jz^j$, integration gives
+$B_j=c_j\sum_{r=0}^jx^{j-r}y^r/(j+1)$.
+On $|z|\le8$, $|g(z)|\le e^{1/4}/(3-e^{1/4})^2<1$, so $\sup_{[-2,2]^2}|B_j|\le4^{-j}$. Allocate the remaining degree separately for each $j$ by setting
+\[
+ P_\ell(x,y)=\sum_{j=0}^{2\ell-2}B_j(x,y)\,
+ p_{\ell-\lceil j/2\rceil}(x-y).
+\]
+Its total degree is at most $2\ell-2$. Since $a<1/4$,
+\[
+ \frac{|P_\ell-K|}{k(x-y)}
+ \le \frac{2e^a}{1-e^a/4} e^{-2\ell a}
+ +\frac43\,4^{-(2\ell-1)}
+ \le 24\cdot .24\, e^{-2\ell a}.
+\]
+Indeed the scaled tail is largest at $\ell=1$. This gives the required \emph{relative} bound term by term in the first sum of \eqref{eq:one}.
+
+Denote the corresponding unnormalized polynomial sum by $F_N^{(\ell)}$. Each monomial $x^r y^t$ contributes $\operatorname{Tr}(h^ru h^tu^*)$. Expanding each $u$ into two nearest-neighbor steps yields closed walks of length at most $2\ell+2$. The coordinate difference in $u$ depends only on the two steps. A walk on the line traverses every edge in its span at least twice. Its weight therefore uses at most $\ell+1$ consecutive bonds.
+
+For each walk shape translated so that its leftmost site is at zero, the ergodic theorem gives convergence of its spatial average to its expectation. End effects vanish at fixed degree. The countable set of all monomial traces gives one common event of probability one. Uniform approximation and $F_N/N\le1/2$ then yield the limit in \eqref{eq:response} and the same relative estimate for the limiting polynomial sum. The intervals here grow from a fixed origin. No uniformity over moving origins selected from the environment is needed.
+
+A shape of span $d$ bonds has $(m-d)_+$ translates on $m$ sites, all of equal expected weight. For $d\le\ell+1$ the multiplicities on the two indicated intervals differ by exactly one. Consequently the limiting polynomial sum is
+\begin{equation}\label{eq:boxes}
+ \widehat S_\ell=\mathbb E\bigl[F_{\ell+2}^{(\ell)}-F_{\ell+1}^{(\ell)}\bigr],
+\end{equation}
+using the smaller interval as a prefix. The larger interval uses exactly $\ell+1$ bonds, available from $\ell$ labels. This proves the proposition and the upper bound in Theorem~\ref{thm:windows}.
+\end{proof}
+
+\begin{remark}
+The diagonal matrix $D_{xx}=(-1)^x$ sends $h$ to $-h$ by conjugation, $v$ to $-v$ and $u$ to $u$. Since $K(-x,-y)=K(x,y)$, the mixed current term vanishes by conjugation of the spectral projections, including in degenerate eigenspaces. Minimizing the same quadratic response for $u-\alpha v$ over real $\alpha$ therefore gives the energy-current response. This statement concerns the specified quadratic form.
+\end{remark}
+
+\section{Indistinguishable laws with positive bonds}
+
+Fix $\lambda=10^{-5}$. A segment of length $m$ consists of $m$ sites connected by $m-1$ unit bonds, followed by a weak bond $\lambda$ to the next segment. For a finitely supported law $\nu$ of lengths, choose a stationary countdown chain. Its state $j>1$ outputs a unit bond and decreases by one. State $1$ outputs a weak bond and draws the next state from $\nu$. Writing $\bar m=\mathbb E_\nu m$, its stationary mass at $j$ is $\Pr_\nu(m\ge j)/\bar m$ by the transition rule. Every state up to the largest length communicates with $1$, and the first return law to $1$ is $\nu$. The chain is therefore aperiodic if $\gcd(\operatorname{supp}\nu)=1$.
+
+If all lengths are at least $n$, a string of $n$ bonds contains at most one weak bond. Each position has probability $1/\bar m$ of being that bond. Hence any two such laws with equal mean agree on all $n-1$ consecutive site labels.
+
+For the main construction take any integer $n\ge100T$. Write $\delta_m$ for unit mass at $m$ and take
+\begin{equation}\label{eq:laws}
+ \nu_1=.9\delta_{2n}+.1\delta_{2n+1},\qquad
+ \nu_2=.45\delta_n+.45\delta_{3n}+.1\delta_{2n+1}.
+\end{equation}
+Both means equal $2n+.1$. The supports have greatest common divisor one since $\gcd(n,2n+1)=1$. Denote their responses by $S_1,S_2$ with $T$ implicit.
+
+\begin{proposition}\label{prop:gap}
+With $s=n/T\ge100$ the laws in \eqref{eq:laws} satisfy
+\begin{equation}\label{eq:gap}
+ .0025\,s^{-5/2}e^{-2na}
+ \le S_2-S_1\le 10^6 s^{-5/2}e^{-2na}.
+\end{equation}
+\end{proposition}
+
+A fixed absolute perturbation estimate in $\lambda$ loses the small difference in \eqref{eq:gap}. We first remove the local terms common to the two laws. The remaining calculation uses endpoint resolvents. The leading term is a squared amplitude across one segment, and the term linear in the amplitude between different weak bonds has zero trace.
+
+\subsection{Auxiliary rings and the endpoint identity}
+
+For either law take $M\ge3$ complete consecutive segments starting just after the first weak bond at or to the right of the origin. Close them by a weak bond to make a ring of $N$ sites. Use the one-particle matrices $h,v$ with entries $b_x,\mathrm i b_x$ on the oriented edges $(x,x+1)$ modulo $N$ and conjugate entries on reverse edges. Define $u=(hv+vh)/2$ and $F$ by \eqref{eq:one}. This is a one-particle auxiliary calculation. It makes no assumption on a spin ring or its fermionic boundary conditions.
+
+Almost surely $N/M\to\bar m$, and segment proportions converge to $\nu$ by independent draws after each return. For every fixed polynomial trace, closing the interval changes only a bounded number of local contributions. The initial skipped part is bounded for each fixed law. The argument of Proposition~\ref{prop:estimate} therefore gives $F/N\to S_i$ on the corresponding rings. The same argument applies to any continuous two-variable kernel in a sum as in \eqref{eq:one} with a bounded finite-range local matrix replacing $u$, by uniform polynomial approximation.
+
+A direct edge calculation gives
+\[
+ D=\mathrm i[h,v]=\operatorname{diag}\bigl(2(b_x^2-b_{x-1}^2)\bigr)=2cS,
+ \qquad c=1-\lambda^2 ,
+\]
+where $S$ is $+1$ on each segment's left endpoint, $-1$ on its right endpoint and zero elsewhere. We also use $S$ for its restriction to the $2M$ endpoints. Since $D_{pq}=\mathrm i(x_p-x_q)v_{pq}$ in mode coordinates, \eqref{eq:one} yields
+\[
+ F=C-T^2\sum_{p,q} w(x_p,x_q)k(x_p-x_q)|D_{pq}|^2,\qquad
+ C=\sum_{p,q}w(x_p,x_q)|v_{pq}|^2 .
+\]
+
+Set $\gamma=1/T$, $\eta=\gamma/2$, and introduce
+\begin{align*}
+ r(z)&=w(z+\mathrm i\eta,z-\mathrm i\eta)
+ =\frac{z^2\sin(\beta\eta)}
+ {2\beta\eta(\cosh(\beta z)+\cos(\beta\eta))},\\
+ I(x,y)&=\frac{\gamma}{2\pi}\int_{\mathbb R}
+ \frac{r(E)\,dE}{(E-x+\mathrm i\eta)(E-y-\mathrm i\eta)},\\
+ R(x,y)&=w(x,y)k(x-y)-\tfrac12(I(x,y)+I(y,x)).
+\end{align*}
+
+\begin{lemma}\label{lem:analytic}
+The remainder $R$ continues holomorphically to a neighborhood of the closed bidisc $|x|,|y|\le16$ with $|R|\le1000\gamma$ on that bidisc. Also $|w|\le400$ there, $|r(z)|\le2000$ on $|\operatorname{Im}z|\le24$, and for real $E$,
+\[
+ 0\le r(E)\le E^2/2,\qquad r(E)\ge .24E^2\quad (|E|\le1).
+\]
+\end{lemma}
+\begin{proof}
+On the bidisc of radius $18$, $|W_\beta|\le1$ by the segment integral and
+$|\cosh(\beta z/2)|^2\ge\cos^2(\beta\operatorname{Im}z/2)$.
+Hence $|w|\le324$ there and each first partial derivative is bounded by $324$ on radius $17$ by Cauchy's estimate. For $z=t+\mathrm i y$ in the strip, $\operatorname{Re}\cosh(\beta z)\ge.73\cosh(t/32)$ and $\cos(\beta\eta)\ge.99$, whence
+\[
+ |r(z)|\le \frac{t^2+576}{2(.73(1+t^2/2048)+.99)} <2000 .
+\]
+The real estimates follow from the displayed formula for $r$, using $\sin u/u\ge1-u^2/6$ for $0<u\le1/64$.
+
+For real $x,y$, move the contour for $I$ to $\mathbb R+24\mathrm i$. The only crossed pole is $y+\mathrm i\eta$, so
+\[
+ I(x,y)=\frac{\mathrm i\gamma w(y+\mathrm i\gamma,y)}
+ {y-x+\mathrm i\gamma}+U_0(x,y).
+\]
+The integral $U_0$ on the new line is analytic near the bidisc of radius $16$. Both denominator factors have vertical separation at least $7$, giving $|U_0|\le2000\gamma/14$ by Cauchy--Schwarz and $\int_{\mathbb R}(t^2+7^2)^{-1}dt=\pi/7$. Now
+\[
+ k(x-y)=\frac{\mathrm i\gamma}{2}
+ \left(\frac{1}{y-x+\mathrm i\gamma}+
+ \frac{1}{x-y+\mathrm i\gamma}\right).
+\]
+Subtracting pairs leaves divided differences such as
+$[w(x,y)-w(y+\mathrm i\gamma,y)]/(y-x+\mathrm i\gamma)$.
+They extend across their diagonals with modulus bounded by $324$ on the required bidisc. This proves the assertion.
+\end{proof}
+
+Let $G(z)$ denote the compression of $(z-h)^{-1}$ to the endpoints, and set
+$Q(B)=\operatorname{Tr}(SBSB^*)$. Writing
+$D_R=\sum R(x_p,x_q)|D_{pq}|^2$, we obtain the exact identity
+\begin{equation}\label{eq:endpoint}
+ F=C-T^2D_R-\frac{2c^2 T}{\pi}\mathcal J,\qquad
+ \mathcal J=\int_{\mathbb R}r(E)Q(G(E+\mathrm i\eta))\,dE .
+\end{equation}
+Indeed the two terms of the symmetrized integral agree after interchanging $p,q$. Inserting the spectral resolutions in the trace gives the two resolvent denominators and $D=2cS$ supplies $4c^2$. In particular $\mathcal J/M$ has a limit for each law by \eqref{eq:endpoint} and polynomial approximation. No pointwise spectral limit is required.
+
+Write $\mathcal B_i$ for the limit of $(C-T^2D_R)/N$ under law $i$ in this subsection. Then
+\begin{equation}\label{eq:localerror}
+ |\mathcal B_2-\mathcal B_1|\le8\cdot10^5 T4^{-n}.
+\end{equation}
+To see this, Taylor coefficients of total degree $d$ for $w,R$ have moduli at most $400\cdot16^{-d}$ and $1000\gamma16^{-d}$ by Lemma~\ref{lem:analytic}. A trace $\operatorname{Tr}(h^jYh^{d-j}Y)$ with $Y=v$ or $D$ uses at most $d+2$ consecutive bonds per walk, counting both neighbors of each site carrying a diagonal $D$. All degrees $d\le n-3$ consequently have equal limits per site. For larger degrees each normalized trace has modulus at most $4\cdot2^d$, since $\|h\|,\|v\|,\|D\|\le2$. Thus the difference is at most
+\[
+ 8(400+1000T)\sum_{d\ge n-2}(d+1)8^{-d}
+ \le 8\cdot10^5 T4^{-n},
+\]
+using $8^{-d}\le4^{2-n}2^{-d}$ in the sum.
+
+\subsection{Propagation across a unit segment}
+
+Let $q(z)$ solve $q+q^{-1}=z$ with $|q|<1$ off $[-2,2]$. For $z=E+\mathrm i y$, $y>0$, write $q=e^{-\kappa-\mathrm i\theta}$ with $0<\theta<\pi$. Then
+\begin{equation}\label{eq:disp}
+ y=2\sinh\kappa\sin\theta,\qquad E=2\cosh\kappa\cos\theta.
+\end{equation}
+On $y=\eta$, $\kappa\ge a\ge.24/T$, and on $y=7\eta/4$, $\kappa\ge\operatorname{arsinh}(7/(16T))\ge.42/T$. Both lower estimates follow by concavity of the inverse hyperbolic sine. For any $y\ne0$,
+\[
+ \int_{\mathbb R}|q(E+\mathrm i y)|^2\,dE\le9
+\]
+because $|q|\le1/(|E|-1)$ for $|E|>4$.
+
+On an isolated $m$-site unit segment, the off-diagonal and diagonal endpoint resolvent entries are respectively
+\[
+ A_m(z)=\frac{q^m(1-q^2)}{1-q^{2m+2}},\qquad q-q^{m+1}A_m(z).
+\]
+Indeed the characteristic determinants $d_m=zd_{m-1}-d_{m-2}$, $d_0=1,d_1=z$, equal $q^{-m}(1-q^{2m+2})/(1-q^2)$, and the entries are $1/d_m,d_{m-1}/d_m$ by cofactors.
+
+\begin{lemma}\label{lem:amplitude}
+For $t=m/T\ge100$,
+\[
+ .04\,t^{-3/2}e^{-2ma}
+ \le I_m:=\int_{\mathbb R}r(E)|A_m(E+\mathrm i\eta)|^2\,dE
+ \le 10^4 t^{-3/2}e^{-2ma}.
+\]
+\end{lemma}
+
+\begin{proof}
+The denominator in $A_m$ has modulus between $.99$ and $1.01$. Restrict first to
+$1/(2\sqrt t)\le |E|\le1/\sqrt t$, of total length $t^{-1/2}$. Here $r(E)\ge.06/t$, $|1-q^2|\ge1$ since $\cos(2\theta)\le0$, and $\sin\theta\ge\sqrt{1-1/(4t)}$. The inverse hyperbolic sine is $1$-Lipschitz, so \eqref{eq:disp} and $(1-1/(4t))^{-1/2}\le1+1/(4t)$ give $\kappa-a\le1/(16Tt)$. The resulting lower constant $.06 e^{-1/8}/1.01^2$ exceeds $.04$.
+
+For $|E|\le4$ one has $\kappa-a\ge E^2/(128T)$. This is immediate if $\kappa>1$. Otherwise
+\[
+ \sinh\kappa-\sinh a
+ =\frac{1}{4T}\left(\frac1{\sin\theta}-1\right)
+ \ge\frac{E^2}{32T\cosh^2(1)}
+\]
+by $1/\sin\theta-1\ge\cos^2\theta/2$. Apply the mean value theorem and $32\cosh^3(1)<128$. The integral on this interval is at most
+$3e^{-2ma}\int_{\mathbb R}E^2 e^{-tE^2/64}\,dE
+=768\sqrt\pi\,t^{-3/2}e^{-2ma}$.
+Outside it, $|q|\le1/3$ and the integral of $|q|^2$ is at most $2/3$. The tail is bounded by $(8000/.99^2)(2/3)3^{-2m+2}$. Dividing this bound by $t^{-3/2}e^{-2ma}$ gives less than one, using $m\ge t\ge100$ and $2ma\le t/2$.
+\end{proof}
+
+\subsection{Reconnecting the weak bonds}
+
+Group the $2M$ endpoints into pairs joined by weak bonds and let $P$ exchange the two members of each pair. At $z=E+\mathrm i\eta$ write $B$ for the compressed resolvent with these bonds removed. The preceding formulas give
+\[
+ B=qI+U+V .
+\]
+For a segment of length $m$, $U$ has two symmetric entries $A_m$ connecting its endpoints. The diagonal $V$ equals $-q^{m+1}A_m$ there. All remaining entries vanish. In particular $U$ connects different weak-bond pairs and $SUS=-U$.
+
+By the resolvent identity
+\begin{align*}
+ L_0&=(I-\lambda BP)^{-1},\qquad R_0=(I-\lambda qP)^{-1},\\
+ G&=L_0 B,\qquad H=R_0 qI,\qquad
+ \Delta=G-H=L_0(U+V)R_0.
+\end{align*}
+Here $H$ is an endpoint matrix. Each pair has the same block of $H$ up to ordering. Hence $Q(H)/M$ is independent of all lengths and their order.
+
+In the entire strip $\eta\le\operatorname{Im}z\le7\eta/4$ we have $|q|^n\le e^{-24}$ and $|A_m|\le3|q|^m$ for every segment. Each row of $U$ or $V$ contains at most one nonzero entry. Therefore
+\[
+ \|B\|\le2,\quad \|L_0\|,\|R_0\|\le2,\quad
+ \|L_0-I\|\le3\lambda,\quad \|R_0-I\|\le2\lambda .
+\]
+The inverses are analytic there by their convergent series. On the original integration line $\|V\|_{\rm HS}\le e^{-24}\|U\|_{\rm HS}$. For either $Y=U,V$, expanding $(L_0-I)YR_0+Y(R_0-I)$ bounds $\|L_0YR_0-Y\|_{\rm HS}$ by $8\lambda\|Y\|_{\rm HS}$. Thus
+\[
+ \|\Delta-U\|_{\rm HS}\le\alpha\|U\|_{\rm HS},
+ \qquad\alpha=10\lambda+e^{-24}.
+\]
+Since $Q(U)=-\|U\|_{\rm HS}^2$ and $2\alpha+\alpha^2<.01$, Hilbert--Schmidt Cauchy--Schwarz gives
+\begin{equation}\label{eq:sign}
+ .99\|U\|_{\rm HS}^2\le -Q(\Delta)\le1.01\|U\|_{\rm HS}^2 .
+\end{equation}
+
+We next show that the mixed term in $Q(G)$ satisfies
+\begin{equation}\label{eq:cross}
+ \left|\int_{\mathbb R} r(E)\operatorname{Tr}
+ (S\Delta(E+\mathrm i\eta)S H(E+\mathrm i\eta)^*)\,dE\right|
+ \le 2.3\cdot10^6 M e^{-.84s}.
+\end{equation}
+Write $Z$ for the complex integral inside the modulus. Replace $H(E+\mathrm i\eta)^*$ on the real line by $H(E-\mathrm i\eta)$ using the real symmetric $P$. Move the $E$ contour up by $3\mathrm i\eta/4$ before taking any real part. The two resolvent arguments stay in opposite half-planes. The lower one has $|q|<1$ and $\|H\|\le2$, and the upper one stays in the strip just treated. Vertical integrals vanish at infinity since $q(z)=O(1/|z|)$ and $r$ is bounded there.
+
+For the upper argument use $L_0-R_0=L_0\lambda(U+V)PR_0$ to write
+\[
+ \Delta=R_0UR_0+R_0VR_0+
+ L_0\lambda(U+V)P R_0(U+V)R_0 .
+\]
+The first term contributes exactly zero to the trace. Indeed $R_0,S,H$ preserve every weak-bond pair and $U$ has no entry within one pair. The other two terms together have operator norm at most $(12+288\lambda)|q|^{2n}\le13|q|^{2n}$, using $\|U\|\le3|q|^n$ and $\|V\|\le3|q|^{2n}$. On the shifted line $\kappa\ge.42/T$ for this root. Leaving two factors of $|q|$ for integration, the trace bound in dimension $2M$ gives
+\[
+ |Z|/M\le 52\cdot2000\cdot9\, e^{.84}e^{-.84s},
+\]
+proving \eqref{eq:cross}. The deformation was used only on the mixed term. The signed square in \eqref{eq:sign} was estimated on the real integration line.
+
+\subsection{Comparison and inversion of the gap}
+
+\begin{proof}[Proof of Proposition~\ref{prop:gap}]
+Write $\mathcal J_i^\infty=\lim\mathcal J/M$ for the two laws. In $\mathcal J$ the integral of $Q(H)$ cancels per segment, the mixed term is $2\operatorname{Re}Z$, and \eqref{eq:sign} controls the rest through
+\[
+ \int_{\mathbb R} r(E)\|U(E+\mathrm i\eta)\|_{\rm HS}^2\,dE
+ =2\sum_{\text{segments}} I_m .
+\]
+Set $b=s^{-3/2}e^{-2na}$. In the second law the proportion of segments of length $n$ tends to $.45$, so the negative square contributes in magnitude at least $.99\cdot .9\cdot .04 b$ per segment in the limit inferior. The upper bound on this magnitude is $2.02\cdot10^4 b$ by Lemma~\ref{lem:amplitude}. In the first law all lengths are at least $2n$. The first law's square and both mixed terms together, per segment and divided by $b$, have limiting upper bound
+\[
+ 2.02\cdot10^4\,2^{-3/2} e^{-.48s}
+ +9.2\cdot10^6 s^{3/2} e^{-.34s}<.001 .
+\]
+We used $.48s\le2na\le .5s$ and both terms decrease for $s\ge100$. Thus
+\[
+ .03 b\le\mathcal J_1^\infty-\mathcal J_2^\infty\le 2.1\cdot10^4 b .
+\]
+The prefactor in the per-site difference in \eqref{eq:endpoint} is $2c^2 T/(\pi\bar m)$, with $2n\le\bar m\le2.01n$. The local error \eqref{eq:localerror} divided by $b/s$ is at most
+$8\cdot10^5s^{5/2}e^{-(\log4-.5)s}<.001$,
+using $n4^{-n}\le s4^{-s}$. Substitution proves both bounds in \eqref{eq:gap}.
+\end{proof}
+
+For any two strictly positive responses $x<y$, the least possible worst relative error of a common answer is $(y-x)/(y+x)$, attained at $2xy/(x+y)$ by equating the opposite relative errors. In our construction $S_1+S_2\le1$. It therefore suffices to prove $S_2-S_1>\delta$.
+
+Take $L\ge100$, $A=L-\frac52\log L-10$ and $n=1+\lfloor A/(2a)\rfloor$. Then $100<2A<s\le A/.48+1\le2.1L$ and $2na\le A+.5$. Proposition~\ref{prop:gap} gives
+\[
+ S_2-S_1\ge .0025\,e^{9.5}\delta/2.1^{5/2}>\delta .
+\]
+The laws agree through $n-1$ labels. Hence $W_*\ge n$, proving \eqref{eq:main}. This also gives the coarser lower bound of Theorem~\ref{thm:windows} for $L\ge100$.
+
+\section{Moderate accuracy}
+
+To complete the theorem, assume $\log 10\le L<100$. Here a uniform perturbation estimate suffices. We record its details to keep the lower alphabet fixed across all time scales.
+
+\begin{lemma}\label{lem:short}
+For an isolated unit segment of length $m$ let $F_m$ be its response as in \eqref{eq:response}. Then
+\[
+ \frac{F_m}{m}\le\frac{m^2-1}{12T^2},\qquad
+ \frac{F_3}{3}\le\frac1{6(1+2T^2)},\qquad
+ \frac{F_m}{m}>.30\quad(m\ge66,\ m\ge16T).
+\]
+\end{lemma}
+\begin{proof}
+In \eqref{eq:one} use $w\le1$ and
+$v_{pq}=\mathrm i(x_p-x_q)(X-(m+1)I/2)_{pq}$.
+The centered position matrix has squared Hilbert--Schmidt norm $m(m^2-1)/12$. For $m=3$, $u$ only couples the antisymmetric zero mode to the symmetric modes at $\pm\sqrt2$, and $\|u\|_{\rm HS}^2=2$.
+
+For the last bound put $d=m-1$ and $\phi_j=\min(j,d-j)/d$ for $0\le j\le d$. Multiply the entries of $u$ on each pair $(j,j+2)$ and its reverse by $\phi_j$ to obtain $V$. Summation gives
+\[
+ \operatorname{Tr}(uV)=2\lfloor d^2/4\rfloor/d\ge.49m,\qquad
+ \|V\|_{\rm HS}^2\le(d^2+2)/(6d)\le.17m .
+\]
+The entries of $[h,V]$ occur at distances one and three and have moduli equal to absolute neighboring differences of $\phi$, at most $1/d$. There are at most $4d$ such entries. By weighted Cauchy--Schwarz in the eigenbasis,
+\[
+ F_m\ge .24\frac{|\operatorname{Tr}(uV)|^2}
+ {\|V\|_{\rm HS}^2+T^2\|[h,V]\|_{\rm HS}^2}
+ \ge m\frac{.24\cdot.49^2}{.17+5/16^2}>.30m .
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:perturb}
+For a stationary segment process as above with lengths at least two, replacing all separating zero bonds by $\lambda$ changes the response per site by at most $84T\lambda/\bar m$.
+\end{lemma}
+\begin{proof}
+On an auxiliary ring let $\Delta$ denote the change and $\|\cdot\|_1$ the trace norm. Each changed edge contributes at most $2\lambda$ to either trace norm for $h,v$. By $u=(hv+vh)/2$ and $\|h\|,\|v\|,\|u\|\le2$,
+\[
+ \|\Delta h\|_1,\|\Delta v\|_1\le2M\lambda,\qquad
+ \|\Delta u\|_1\le8M\lambda .
+\]
+Define $\mathcal W_h$ and $\mathcal K_h$ by entrywise multiplication in mode coordinates with $W_\beta(x_p,x_q)$ and $k(x_p-x_q)$ respectively. Then $F=\operatorname{Tr}((\mathcal W_hu)(\mathcal K_hu))$. Expanding $W_\beta$ on the bidisc of radius $16$ gives monomials $h^j u h^{d-j}$ with coefficients at most $16^{-d}$ in modulus. Telescoping the $d+1$ factors bounds the change of each monomial in trace norm by $(8+2d)2^d M\lambda$. Therefore
+\[
+ \|\mathcal W_hu\|\le 2\sum_{d\ge0}(d+1)8^{-d}<3,\quad
+ \|\Delta(\mathcal W_hu)\|_1
+ \le M\lambda\sum_{d\ge0}(8+2d)(d+1)8^{-d}<18M\lambda .
+\]
+Also
+$\mathcal K_hu=\tfrac12\int_{\mathbb R}e^{-|t|}e^{\mathrm itTh}u e^{-\mathrm itTh}\,dt$.
+Duhamel's formula bounds the change of each exponential in trace norm by $|t|T\|\Delta h\|_1$. Consequently $\|\mathcal K_hu\|\le2$ and $\|\Delta(\mathcal K_hu)\|_1\le8(1+T)M\lambda$. Trace duality yields
+$|\Delta F|\le(36+24(1+T))M\lambda\le84TM\lambda$.
+Divide by $N$ and pass to the limit.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:windows}]
+Let $n=1+\max\{1,\lfloor T/3\rfloor\}$, $p=2n-1$ and $m'=p+96(n-1)$. Start with length laws
+$\delta_p$ and $(96\delta_n+\delta_{m'})/97$, both of mean $p$. For zero separating bonds the per-site limit is $\mathbb E_\nu F_m/\bar m$ by direct sums in \eqref{eq:one}. The first value is at most $25/432$. Indeed, for $n=2$ the three-site estimate gives $1/18$, and otherwise $T\ge6$ and $p/T\le5/6$. In the second law $m'\ge99$ and $m'\ge16T$ since $T<3n\le6(n-1)$. The share of sites in the long segments is $m'/(97p)>(n-1)/p\ge1/3$. Lemma~\ref{lem:short} makes the second response greater than $.10$.
+
+Replace each law by a mixture of $.99$ of itself and $.01$ of $(\delta_p+\delta_{p+1})/2$. The two means are now $p+.005$, the supports have greatest common divisor one, and the share of sites from the common component is $.01(p+.5)/(p+.005)<.012$. As all responses per site are in $[0,1/2]$, the first is now below $.065$ and the second above $.098$. Restoring $\lambda$ changes either by at most $252\lambda=.00252$ by Lemma~\ref{lem:perturb} and $\bar m\ge T/3$. Thus the common relative error is at least
+\[
+ \frac{.098-.065-2\cdot .00252}{.098+.065}>.1 .
+\]
+The laws agree on $n-1\ge\max\{1,\lfloor TL/300\rfloor\}$ labels, as needed. The uniform limit follows directly by scaling \eqref{eq:main}, since $2a\le1/2$.
+\end{proof}
+
+\section{Conclusions and scope}
+
+The exponent in the sufficient window length comes from the nearest poles of the Lorentzian kernel and the fact that a closed walk crosses each edge of its span at least twice. The same exponent in the necessary length comes from the modulus of the endpoint resolvent at the center of the band. The quadratic zero of $r(E)$ there contributes a factor $(n/T)^{-3/2}$ after integration, and the density of weak bonds contributes one more inverse power after multiplication by $T$. This explains the power $5/2$ in the constructed gap. A sharper general estimator or a different pair of laws would be needed to decide the second term in the minimax length.
+
+The estimator assumes exact expectations in \eqref{eq:boxes}. Statistical error, the cost of averaging over bond configurations and numerical cancellation in the difference are separate issues. The lower pair can depend on both parameters. The construction leaves the case of a prescribed uniform mixing rate open. For a known bound $d$ on the number of hidden states, $2d-1$ consecutive bonds suffice for exact identification of the output law. We recall the linear span argument used in equivalence tests for labeled Markov chains \cite{doyen}.
+
+For each of two stationary hidden chains, probabilities of words $a_1\cdots a_j$ have the form $\pi M_{a_1}\cdots M_{a_j}\mathbf 1$, where $\pi$ is the stationary row vector and $M_a$ is the transition matrix with rows masked by the output $a$. Take block diagonal sums of the two matrix families and concatenate the initial rows with opposite signs. Acting on the combined all-ones vector, products of length at most $k$ span an increasing sequence of subspaces. Equality of successive spaces implies invariance under all the matrices. The dimension starts at one and is at most $2d$, so stabilization occurs by $k=2d-1$. If the signed initial row annihilates all words through that length, it annihilates every word. Thus a growing hidden dimension is essential for the particular lower-bound class.
+
+Finally, the response in \eqref{eq:response} is an equilibrium quantity at fixed broadening. The result does not determine a dc thermal conductivity, a diffusion law or a current imposed by external baths.
+
+\section{A certified example at 23 labels}
+For a small instance one can dispense with asymptotics and numerical quadrature. Take $T=8$, weak bond $\lambda=10^{-5}$, and periods of 80 bonds. The two distances between successive weak bonds are $(40,40)$ in one medium and $(24,56)$ in the other. Every other bond is one. Choose the origin uniformly. These stationary ergodic media are periodic. They need not mix. Any string of 24 bonds sees at most one weak bond, with two origins for each possible position in either period. Thus the 23-label laws agree exactly. One more label distinguishes the laws.
+
+\begin{proposition}
+At inverse temperature $1/32$, any common prediction from these 23-label laws has worst relative error greater than $0.02552$.
+\end{proposition}
+\begin{proof}
+The per-site quadratic form can be computed in twisted period cells, averaged over the boundary phase. For a polynomial in the two energy arguments this follows by expanding the trace. The phase average kills precisely the walks with nonzero winding. Uniform polynomial approximation passes to the continuous kernel since the squared Hilbert--Schmidt norm of the current per site is at most two.
+
+First set the weak bonds to zero and use thermal weight $1/4$. For each open segment of length $n=24,40,56$, let $h$ be its adjacency matrix and $J$ the real antisymmetric matrix with ones on the second upper diagonal and zeros above it elsewhere. The current is $iJ$ up to orientation. Set $M=I+64\,[h,[h,\cdot]]$. This operator dominates the identity in Frobenius inner product. For any integer matrix $Y$ and $s=10^{12}$ one has
+\[
+\left|\langle J,M^{-1}J\rangle-\langle J,Y\rangle/s\right|
+\le \|J\|_F\,\|MY-sJ\|_F/s.
+\]
+The accompanying program rounds a proposed solution and recomputes the residual with integers. The maximum absolute entries of $MY-sJ$ in increasing order of $n$ are $217,242,325$ in the recorded run. Add the two segment estimates and divide by $4\cdot80$.
+
+Restoring the weak bonds perturbs $h$ by at most $\lambda$ in operator norm at every phase since the weakened edges form a matching. Writing the inverse as the mean of $(I\pm iT[h,\cdot])^{-1}$ bounds its change by $2T\lambda$. The current norm divided by $\sqrt{80}$ is at most $\sqrt2$ and its change at most $\sqrt2\lambda$. Thus the per-site error at constant thermal weight is at most $(1+T)\lambda$. Since the spectrum lies in $[-2,2]$, the thermal factor divided by $1/4$ is between $1-1/1024$ and one by the bound on $\tanh^2$. All spectral contributions are nonnegative. Outward rounding gives the respective enclosures
+\[
+[0.25283618,0.25326334],\qquad [0.26652873,0.26696927].
+\]
+For responses $a_1<a_2$ the least possible common relative error is $(a_2-a_1)/(a_2+a_1)$. The displayed endpoints already imply the claim.
+\end{proof}
+
+\paragraph{A separate inverse problem.}
+Equality at a prescribed finite window width leaves open how the low-frequency class changes if one also fixes finitely many equilibrium averages. The example above imposes no such constraints. Equality of the window laws for \emph{all} finite widths would fix the entire process by its cylinder sets.
+
+
+\section*{Materials and contributions}
+The \href{https://github.com/Wangzhonghan311/thermal-transport-notes/tree/v1.0.0/window-laws}{versioned supplementary materials} include the source and checks. The checks address the indicated identities or examples. They do not certify the entire argument.
+Zhonghan Wang directed the research project and set its objectives. OpenAI Codex contributed substantially to the mathematical development, proofs, literature searches, calculations, drafting and internal checks. Review by an independent specialist remains open.
+
+\begin{thebibliography}{9}
+\bibitem{hm}
+F.~Heidrich-Meisner,
+\emph{Thermal transport properties of disordered spin-$1/2$ systems},
+\href{https://arxiv.org/abs/cond-mat/0603081}{preprint arXiv:cond-mat/0603081} (2006).
+
+\bibitem{etter}
+S.~Etter, D.~Massatt, M.~Luskin and C.~Ortner,
+\emph{Modeling and computation of Kubo conductivity for 2D incommensurate bilayers},
+\href{https://arxiv.org/abs/1907.01314v2}{arXiv:1907.01314v2} (2020).
+
+\bibitem{heitmann}
+T.~Heitmann, J.~Richter, D.~Schubert and R.~Steinigeweg,
+\emph{Selected applications of typicality to real-time dynamics of quantum many-body systems},
+\href{https://doi.org/10.1515/zna-2020-0010}{Z.~Naturforsch.~A (2020)}, Eq.~(33).
+
+\bibitem{vlm}
+A.~van Lomwel and F.~Mintert,
+\emph{Accurate and bounded approximation of quantum correlation functions},
+\href{https://arxiv.org/abs/2609.35114}{arXiv:2609.35114} (2026).
+
+\bibitem{goel}
+D.~Goel,
+\emph{Static correlators complete Mazur's (1969) inequality and cap superfluidity},
+\href{https://hexagonmath.org/pdf/2612.07023v1}{Hexagon 2612.07023v1} (2026).
+\bibitem{doyen}
+L.~Doyen, T.~A.~Henzinger and J.-F.~Raskin,
+\emph{Equivalence of labeled Markov chains},
+\href{https://doi.org/10.1142/S0129054108005814}{Int.~J.~Found.~Comput.~Sci.~\textbf{19} (2008), 549--563}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,23 @@
+{
+ "T": 1,
+ "N": 2,
+ "pinning": 1,
+ "quartic": false,
+ "delta": "1/2",
+ "potential": "r^2/2 + (1-cos r)/2",
+ "gamma0": "1/5",
+ "source": "design.json",
+ "extent": 10,
+ "m": 5,
+ "heldout_t": [
+  "1",
+  "13/10",
+  "2",
+  "11/4",
+  "9/2",
+  "7",
+  "10"
+ ],
+ "candidate": "polynomial in center and relative position/velocity, equilibrium Gram matrix only; certify rational coefficients by pair of exact estimates before using any held-out values",
+ "created": "2026-12-29 15:03:23 UTC"
+}

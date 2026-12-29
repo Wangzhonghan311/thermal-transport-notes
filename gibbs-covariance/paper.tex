@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,microtype}
+\usepackage{xcolor,fancyhdr}
+\usepackage[unicode,breaklinks=true,colorlinks=true]{hyperref}
+\definecolor{deep}{HTML}{173F50}
+\definecolor{accent}{HTML}{00676D}
+\hypersetup{linkcolor=deep,urlcolor=accent,citecolor=accent,pdfauthor={Zhonghan Wang},pdfsubject={Research preprint, v1.0.0. Not peer reviewed.}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep} Zhonghan Wang}
+\fancyhead[R]{\small\sffamily\color{deep} TRANSPORT AND EQUILIBRIUM\quad / \quad COVARIANCE}
+\fancyfoot[L]{\footnotesize\sffamily\color{deep} Preprint v1.0.0\enspace$\cdot$\enspace 30 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\papertitle}[1]{%
+\hypersetup{pdftitle={#1}}%
+\thispagestyle{plain}\noindent{\sffamily\small\bfseries\color{accent} TRANSPORT AND EQUILIBRIUM\hfill RESEARCH PREPRINT}\par
+\vspace{4pt}\hrule\vspace{15pt}
+\noindent{\LARGE\bfseries\color{deep}\raggedright #1\par}
+\vspace{12pt}\noindent{\large Zhonghan Wang}\hfill{\small 30 December 2026\quad v1.0.0}\par
+\vspace{5pt}\noindent{\small\itshape AI-assisted manuscript. The results are provisional and have not been peer reviewed.}\par
+\vspace{4pt}}
+\begin{document}
+\papertitle{Thermal covariance bounds for sparse observables on arbitrary quantum spin graphs}
+\begin{abstract}
+We give a volume-independent lower bound on the Bogoliubov--Kubo--Mori covariance of local observables in quantum spin systems. The Hamiltonian may contain interactions of unbounded size and range, provided the sum of their norms weighted by support size is bounded at each site. For tensor strings of bounded size and bounded overlap, the covariance matrix dominates $e^{-C(1+\beta)}I$ at every inverse temperature $\beta>0$. This extends a finite-range lattice result of Ji and Wang. We filter the left factor of a local commutator test while retaining exact support restrictions on its coefficient matrix. A weighted sum over interaction paths then controls the modularly shifted tests without any assumption on spatial growth or decay of correlations. Independent spins show why the overlap condition on the observables matters even for a Hamiltonian with only one-site terms.
+\end{abstract}
+
+\section{Statement and scope}
+
+A perturbation of a spin Hamiltonian can involve many local terms. The smallest eigenvalue of the thermal covariance matrix measures how weakly the system can respond to any normalized linear combination of them. Lower bounds for individual terms alone leave open the possibility of cancellations. We treat the interactions in the Hamiltonian and the directions of perturbation as two separate families.
+
+Let $\mathcal L$ be a finite set of sites, with Hilbert space
+$\bigotimes_{i\in\mathcal L}\mathbb C^{d_i}$, $d_i\le q$. We write $\operatorname{Tr}$ for the trace and $\operatorname{tr}$ for the normalized trace. Assume
+\begin{equation}\label{g:strength}
+ H=\sum_{\varnothing\ne Z\subseteq\mathcal L}h_Z,\qquad
+ h_Z=h_Z^\dagger,\qquad
+ \max_i\sum_{Z\ni i}|Z|\,\|h_Z\|\le J,
+\end{equation}
+where $h_Z$ acts on $Z$ and $\|\cdot\|$ is the operator norm. Write
+$\rho=e^{-\beta H}/\operatorname{Tr}(e^{-\beta H})$,
+$\omega(X)=\operatorname{Tr}(\rho X)$ and $\widetilde X=X-\omega(X)I$.
+Our convention for the Bogoliubov--Kubo--Mori (BKM) inner product is
+\[
+ (X,Y)_\beta=\int_0^1\operatorname{Tr}
+  (\rho^{1-x}X^\dagger\rho^xY)\,dx,\qquad
+ \|X\|_\beta^2=(X,X)_\beta .
+\]
+At each site choose a Hermitian basis containing the identity, orthonormal for the normalized trace inner product. A string is a tensor product of these basis elements, with support the sites carrying a nonidentity factor.
+
+\begin{theorem}\label{g:thm}
+Let $\mathcal P$ consist of distinct nonidentity strings with supports $S_P$ satisfying
+\[
+ |S_P|\le s,\qquad
+ \max_i\#\{P\in\mathcal P:i\in S_P\}\le m .
+\]
+Under \eqref{g:strength} there is $C=C(q,J,s,m)$ such that, for every $\beta>0$ and every $O=\sum_{P\in\mathcal P}a_P P$ with complex coefficients,
+\begin{equation}\label{g:main}
+ \tfrac12\omega(\widetilde O^\dagger\widetilde O+
+                  \widetilde O\widetilde O^\dagger)
+ \ \ge\ \|\widetilde O\|_\beta^2
+ \ \ge\ e^{-C(1+\beta)}\sum_{P\in\mathcal P}|a_P|^2 .
+\end{equation}
+\end{theorem}
+For self-adjoint $O$ the first quantity is the variance. All three quantities use the full system with no division by the number of sites.
+
+\begin{corollary}\label{g:gram}
+Let $E_1,\dots,E_r$ be Hermitian observables on at most $s$ sites each, with at most $m$ supports per site. Put $E_j^0=E_j-\operatorname{tr}(E_j)I$ and $G_{jk}=\operatorname{tr}(E_j^0 E_k^0)$. Then
+\[
+ \left.\nabla_\theta^2\log\operatorname{Tr}
+    e^{-\beta(H+\sum_j\theta_j E_j)}\right|_{\theta=0}
+ \ \succeq\ \beta^2 e^{-C'(1+\beta)}G ,
+\]
+where $C'$ depends only on $q,J,s,m$.
+\end{corollary}
+\begin{proof}
+Each $E_j^0$ expands in at most $q^{2s}$ nonidentity strings supported within its original support. After merging equal strings the overlap is at most $mq^{2s}$. For $O=\sum_j v_j E_j$ with real $v$, the sum of squared nonconstant coefficients is $v^\top Gv$ by orthonormality. The scalar part drops out on centering. Differentiating twice along $v$ gives $\beta^2\|\widetilde O\|_\beta^2$ by the identity
+$\frac{d}{dt}e^{M+tN}|_{t=0}=\int_0^1 e^{(1-x)M}Ne^{xM}\,dx$.
+Apply Theorem~\ref{g:thm}.
+\end{proof}
+
+\paragraph{Relation to earlier bounds.}
+Anshu et al.~\cite{g:aaks} used strong convexity in quantum Hamiltonian learning. Haah, Kothari and Tang~\cite{g:hkt} proved a volume-independent bound at high temperature. At all positive temperatures Kim and Garc\'ia-Pintos~\cite[Theorem S5]{g:kim} obtained the exponential dependence on $\beta$ for finite-range Pauli chains. Ji and Wang~\cite[Theorem 1.1 and Section 2.1]{g:ji} proved the corresponding bound for finite-range interactions of bounded overlap on fixed-dimensional lattices under a uniform Gram lower bound. Their Section~6 discusses bounded-degree graphs and long-range interactions.
+
+Corollary~\ref{g:gram} recovers the latter lattice bound when $G\succeq c_0 I$ and extends it to arbitrary interaction graphs under \eqref{g:strength}. For example, all two-site interactions on $n$ sites can have norm up to $J/(2(n-1))$ if there are no other terms. The conclusion then covers perturbations along any bounded-degree subgraph. It does not give a uniform bound for the entire list of edges. Algorithms for learning bounded-degree Hamiltonians, including the known-support setting of Chen, Anshu and Nguyen~\cite{g:can} and the unknown-support problem studied in~\cite{g:liston}, address a different question from a spectral lower bound for a specified covariance matrix.
+
+Ji and Wang use filtered commutator gradients and spatial truncation of a Gibbs-weighted Laplacian. Here we place a filter on a multiplier outside a commutator. This keeps a matrix of local coefficient tests sparse at every filtering scale. We estimate their combined action by real-time commutator sums, including the cost of a modular shift. The argument requires no metric on $\mathcal L$.
+
+\section{Local coefficient tests}
+
+Throughout, $C$ may change from line to line and depends only on $q,J,s,m$ and a fixed universal test function. Write $b=1+\beta$ and $\tau_t(X)=e^{\mathrm i tH}Xe^{-\mathrm i tH}$. For each $P$ set
+\[
+ I_P=\bigcup_{Q:S_Q\cap S_P\ne\varnothing}S_Q,\qquad
+ |I_P|\le L:=ms^2,\qquad
+ \#\{P:i\in I_P\}\le M:=m^2s .
+\]
+The last count follows by choosing a $Q$ containing $i$ and then a $P$ meeting $Q$. In expressions indexed by $P$, let $U$ have Haar probability measure on the unitaries on $I_P$, extended by identity outside. Then
+\begin{equation}\label{g:haar}
+ \mathbb E_U\, UP[Q,U^\dagger]=\delta_{PQ} I .
+\end{equation}
+Indeed, averaging $U(PQ)U^\dagger$ takes the normalized partial trace over $I_P$ and restores the identity there. If $Q$ meets $P$, both strings lie in $I_P$ and orthonormality applies. Otherwise a traceless factor of $P$ survives in the product before tracing. The second term vanishes since $\mathbb E_U UPU^\dagger=0$.
+
+Choose a real even Schwartz function $f$ of integral one with smooth Fourier transform supported in $[-1,1]$, by inverse transforming a smooth even real cutoff equal to one at zero. Use the convention $\widehat f(\xi)=\int f(t)e^{-\mathrm i t\xi}\,dt$. For a parameter $\lambda\ge1$ put
+\[
+ g(t)=\lambda f(\lambda t)e^{-t^2/b},\qquad
+ R=R_{P,U}=\int_{\mathbb R} g(t)\tau_t(UP)\,dt,\qquad
+ F_P(Y)=\mathbb E_U\,\omega(R[Y,U^\dagger]).
+\]
+Since $\|P\|\le q^{s/2}$ and $\|[H,UP]\|\le 2JL\|P\|$,
+\[
+ \|R-UP\|
+ \le 2JL\|P\|\int_{\mathbb R}|t|\lambda |f(\lambda t)|\,dt
+   +\|P\|\int_{\mathbb R}(t^2/b)\lambda |f(\lambda t)|\,dt
+ \le C/\lambda .
+\]
+By \eqref{g:haar}, $T_{PQ}=F_P(Q)$ differs from $\delta_{PQ}$ by at most $C/\lambda$. The difference is exactly zero if $S_Q\cap I_P=\varnothing$ because $[Q,U^\dagger]=0$. Thus the error has at most $Lm$ entries per row and $sM$ per column. The Schur test gives $\|T-I\|_{2\to2}\le1/2$ upon fixing $\lambda$ sufficiently large, independently of $\beta$ and the volume. Henceforth $\lambda$ is fixed. If $D:=\sum_P|a_P|^2>0$, taking $c_P=\overline{(Ta)_P}/\|Ta\|_2$ gives
+\begin{equation}\label{g:test}
+ F=\sum_P c_P F_P,\qquad \sum_P|c_P|^2=1,\qquad
+ |F(O)|\ge\tfrac12\sqrt D .
+\end{equation}
+
+\begin{lemma}\label{g:shift}
+The modular transform $R^\flat=\rho R\rho^{-1}$ satisfies
+\[
+ R^\flat=\int_{\mathbb R}g(t-\mathrm i\beta)\tau_t(UP)\,dt,\qquad
+ \int_{\mathbb R} e^{2J|t|} w(t)\,dt\le e^{Cb},
+ \qquad w(t)=|g(t)|+|g(t-\mathrm i\beta)|.
+\]
+\end{lemma}
+\begin{proof}
+Fourier inversion gives an entire extension with
+$|f(\lambda(t-\mathrm i z))|\le C e^{\lambda z}$ for $0\le z\le\beta$. Hence
+$|g(t-\mathrm i z)|\le C e^{\lambda z+z^2/b-t^2/b}$.
+Use $\beta^2/b\le b$ and $2J|t|\le t^2/(2b)+2J^2 b$ for the integral bound. For any energy difference $\Delta$ the Gaussian also makes the vertical sides of a contour shift vanish, giving
+\[
+ \int_{\mathbb R}g(t-\mathrm i\beta)e^{\mathrm i t\Delta}\,dt
+   =e^{-\beta\Delta}\int_{\mathbb R}g(t)e^{\mathrm i t\Delta}\,dt .
+\]
+Applying this to every matrix entry with $\Delta=E_i-E_j$ proves the formula.
+\end{proof}
+
+\section{Summing commutators over the interaction graph}
+
+We use a path expansion of Lieb--Robinson type, as in the graph approach to operator growth in~\cite{g:cl}. Define the symmetric nonnegative matrix
+\[
+ K_{ij}=\sum_{Z\ni i,j}\|h_Z\|,\qquad \max_i\sum_j K_{ij}\le J .
+\]
+The diagonal is included. All row and column sums of $e^{2rK}$ are bounded by $e^{2rJ}$ for $r\ge0$.
+
+\begin{lemma}\label{g:path}
+For operators $X,Y$ supported on $S,T$, respectively,
+\[
+ \|[\tau_t(X),\tau_u(Y)]\|
+ \le 2\|X\|\|Y\|\sum_{i\in S,\,j\in T}
+       (e^{2|t-u|K})_{ij}.
+\]
+\end{lemma}
+\begin{proof}
+By unitary invariance take $u=0$. For fixed $Y$ let $C_Y(S,t)$ be the supremum of the left side over $X$ supported on $S$ with $\|X\|\le1$. Put $H_S=\sum_{Z:Z\cap S\ne\varnothing}h_Z$. For $D_t=[\tau_t(X),Y]$, Jacobi's identity gives
+\[
+ D'_t=\mathrm i[\tau_t(H_S),D_t]
+       -\mathrm i[\tau_t(X),[\tau_t(H_S),Y]] .
+\]
+The homogeneous part generates unitary conjugations. Variation of constants for $t\ge0$ yields
+\[
+ C_Y(S,t)\le 2\|Y\|\mathbf 1_{S\cap T\ne\varnothing}
+ +2\sum_{Z:Z\cap S\ne\varnothing}\|h_Z\|
+       \int_0^t C_Y(Z,r)\,dr .
+\]
+Iterating gives chains $S,Z_1,\ldots,Z_k,T$ with consecutive sets intersecting and weight $\prod_{\ell=1}^k\|h_{Z_\ell}\|$. Choosing one site in each consecutive intersection counts each chain at least once in $\sum_{i\in S,j\in T}(K^k)_{ij}$. This also works for $k=0$. The ordered time integrals give $t^k/k!$, and the remainder vanishes since it is bounded by $2\|Y\|(2t\sum_Z\|h_Z\|)^k/k!$ in each finite system. Replacing $H$ by $-H$ handles negative times.
+\end{proof}
+
+Define
+\[
+ A_P=-\mathbb E_U(RU^\dagger),\qquad
+ B_P=\mathbb E_U(U^\dagger R^\flat),\qquad V_P=A_P+B_P .
+\]
+Write $A,B,V$ for their respective sums with coefficients $c_P$ from \eqref{g:test}. Cyclicity of trace gives, for every $Y$,
+\begin{equation}\label{g:cyclic}
+ F(Y)=\omega(AY+YB)=\omega(VY)+\omega([Y,B]).
+\end{equation}
+Indeed $\operatorname{Tr}(\rho RYU^\dagger)=
+\operatorname{Tr}(\rho YU^\dagger\rho R\rho^{-1})$.
+In particular $\omega(V)=F(I)=0$.
+
+\begin{lemma}\label{g:sum}
+Uniformly in the volume, we have
+\begin{align}
+ |F(V^\dagger)|+\|[B,V^\dagger]\|
+      +\|[B^\dagger,[H,B]]\|&\le e^{Cb},\label{g:three}\\
+ \|[O^\dagger,[H,O]]\|&\le CD .\label{g:four}
+\end{align}
+\end{lemma}
+\begin{proof}
+For a nonnegative matrix $N$, let $\sigma(N)$ denote the larger of its maximum row and column sums. This quantity is submultiplicative, is unchanged by transposition, and bounds the Euclidean operator norm. Define
+\[
+ W_{Pi}=\mathbf 1_{i\in I_P}
+   +\sum_{Z:Z\cap I_P\ne\varnothing}\|h_Z\|\,
+          \mathbf 1_{i\in Z\cup I_P}.
+\]
+A row sum is at most $L+(1+L)LJ$ by \eqref{g:strength}. A column sum is at most $M+MLJ+MJ$. Indeed the contribution from $i\in I_P$ in the second term is at most $MLJ$, and at most $M|Z|$ sets $I_P$ meet any given $Z$. Thus $\sigma(W)\le C$.
+
+For fixed $U,t$, the products giving $A_P$ and $B_P$ are
+$\tau_t(UP)U^\dagger$ and $U^\dagger\tau_t(UP)$,
+with scalar weights bounded by $w(t)$ from Lemma~\ref{g:shift}. Each factor has norm at most $q^{s/2}$ and initial support in $I_P$. The same statements apply to their adjoints. In $[H,B_P]$ the commutator acts on the product according to
+\[
+ [H,U^\dagger\tau_t(UP)]
+   =\sum_{Z:Z\cap I_P\ne\varnothing}
+     \big([h_Z,U^\dagger]\tau_t(UP)
+          +U^\dagger\tau_t([h_Z,UP])\big).
+\]
+Here we used $[H,\tau_t(X)]=\tau_t([H,X])$. For each summand both initial supports are contained in $I_P\cup Z$ and the product of the norms is at most $C\|h_Z\|$. This accounts for the second term of $W$, even when $|Z|$ is large.
+
+Consider the commutators of the products for $B_P,V_Q^\dagger$ or for $B_P^\dagger,[H,B_Q]$ at fixed integration times $t,u$. Expand by the product rule, estimating one pair of factors by Lemma~\ref{g:path} and all other factors in norm. After summing the interaction weights, the resulting matrix of bounds, before the scalar time weights, is bounded entrywise by
+\[
+ C\sum_{\epsilon,\eta\in\{0,1\}}
+      W e^{2|\epsilon t-\eta u|K} W^\top .
+\]
+The choices of zero account for unevolved factors. The displayed matrix has $\sigma$ at most $Ce^{2J(|t|+|u|)}$. This bound is uniform in the Haar variables. Integrating against $w(t)w(u)$ gives at most $e^{Cb}$ for the $\sigma$ of each matrix of commutator norms. For $|F_P(V_Q^\dagger)|$ the commutator is with $U^\dagger$ at time zero and the left multiplier $R_{P,U}$ has uniformly bounded norm. The same estimate therefore applies with just the $u$ integral. Contracting each matrix against $(|c_P|)_P$ on both sides proves \eqref{g:three}.
+
+For \eqref{g:four}, the entry $\|[P^\dagger,[H,Q]]\|$ is at most
+\[
+ 4q^s\sum_{Z: Z\cap S_Q\ne\varnothing}
+         \|h_Z\|\mathbf 1_{S_P\cap(Z\cup S_Q)\ne\varnothing}
+ \le 4q^s(WW^\top)_{PQ}.
+\]
+Contracting against $(|a_P|)_P$ proves the claim.
+\end{proof}
+
+\section{From the tests to thermal fluctuations}
+
+\begin{proof}[Proof of Theorem~\ref{g:thm}]
+Assume $D>0$. Applying \eqref{g:cyclic} at $Y=V^\dagger$ and then Lemma~\ref{g:sum} gives
+\begin{equation}\label{g:self}
+ 0\le\omega(VV^\dagger)
+ =F(V^\dagger)+\omega([B,V^\dagger])
+ \le |F(V^\dagger)|+\|[B,V^\dagger]\|\le e^{Cb}.
+\end{equation}
+In particular this bound never requires uniform operator norms for $A$ and $B$ separately.
+
+In an energy eigenbasis let $p_i$ be the eigenvalues of $\rho$ and
+$\ell_{ij}=\int_0^1p_i^{1-x}p_j^x\,dx$.
+Then $(X,Y)_\beta=\sum_{ij}\ell_{ij}\overline{X_{ij}}Y_{ij}$ and
+$\beta(E_i-E_j)\ell_{ij}=p_j-p_i$. Consequently
+\begin{equation}\label{g:bog}
+ \omega([X^\dagger,Y])=\beta(X,[H,Y])_\beta,\qquad
+ \omega([Y^\dagger,[H,Y]])=\beta\|[H,Y]\|_\beta^2 .
+\end{equation}
+For the second identity, apply the first to $Y$ and $[H,Y]$ and use $(Y,[H,[H,Y]])_\beta=\sum_{ij}\ell_{ij}(E_i-E_j)^2|Y_{ij}|^2$. Also $\|X^\dagger\|_\beta=\|X\|_\beta$ by symmetry of $\ell_{ij}$.
+
+Let $u=\|\widetilde O\|_\beta$ and let $v$ be the square root of the symmetrized moment on the left of \eqref{g:main}. The arithmetic mean dominates the logarithmic mean, so $u\le v$. Equations \eqref{g:test}, \eqref{g:cyclic} and \eqref{g:bog} give by Cauchy--Schwarz
+\begin{align*}
+ \tfrac12\sqrt D
+ &\le |F(\widetilde O)|\\
+ &\le \omega(VV^\dagger)^{1/2}
+          \omega(\widetilde O^\dagger\widetilde O)^{1/2}
+       +\sqrt\beta\, u\,\omega([B^\dagger,[H,B]])^{1/2}\\
+ &\le e^{Cb}(\sqrt2\,v+\sqrt\beta\,u).
+\end{align*}
+Here the last step uses \eqref{g:self} and \eqref{g:three}. Thus $v^2\ge e^{-Cb}D$, increasing $C$.
+
+For the reverse comparison we give a short fluctuation estimate of Falk--Bruch type~\cite{g:fb}. With $x=\beta(E_i-E_j)/2$,
+\[
+ \frac{p_i+p_j}{2\ell_{ij}}=x\coth x\le 1+|x|,
+\]
+where the ratio at zero is one and the inequality follows from $e^{2|x|}-1\ge 2|x|$. Multiplication by $\ell_{ij}|\widetilde O_{ij}|^2$ and Cauchy--Schwarz yield
+\[
+ v^2\le u^2+\tfrac{\beta}{2}u\,\|[H,O]\|_\beta
+     \le u^2+\tfrac12\sqrt{C\beta D}\,u
+\]
+by \eqref{g:bog} and \eqref{g:four}. If $u\ge\sqrt D$ we are done. Otherwise $u^2\le u\sqrt D$, so
+$e^{-Cb}\sqrt D\le (1+\tfrac12\sqrt{C\beta})u$.
+Squaring and absorbing the prefactor in the exponential proves \eqref{g:main}.
+\end{proof}
+
+\paragraph{Temperature and overlap.}
+On one qubit take the Pauli matrix $Z$ and set $H=-Z$, $O=Z$. Both moments in \eqref{g:main} equal $\operatorname{sech}^2\beta$, so a uniform bound with exponent $o(\beta)$ at low temperature is impossible.
+
+Even at fixed $\beta>0$, the overlap of the probes cannot be dropped in general. On $n+1$ independent qubits let $H=-\sum_{j=0}^n Z_j$, $p=\tanh\beta$ and
+\[
+ O=Z_0\left(I-\frac1{np}\sum_{j=1}^n Z_j\right).
+\]
+The strings have size at most two and $D=1+1/(np^2)$. All terms commute, $\omega(O)=0$, and the product state gives
+$\|O\|_\beta^2=(1-p^2)/(np^2)\to0$. Here $J=1$ while all the measured strings contain site zero.
+
+\section*{Materials and contributions}
+The \href{https://github.com/Wangzhonghan311/thermal-transport-notes/tree/v1.0.0/gibbs-covariance}{versioned supplementary materials} include the source and checks. The checks address the indicated identities or examples. They do not certify the entire argument.
+Zhonghan Wang directed the research project and set its objectives. OpenAI Codex contributed substantially to the mathematical development, proofs, literature searches, calculations, drafting and internal checks. Review by an independent specialist remains open.
+
+\begin{thebibliography}{9}
+\bibitem{g:aaks} A. Anshu, S. Arunachalam, T. Kuwahara and M. Soleimanifar.
+Sample-efficient learning of quantum many-body systems.
+\href{https://arxiv.org/abs/2004.07266}{arXiv:2004.07266} (2020).
+
+\bibitem{g:hkt} J. Haah, R. Kothari and E. Tang.
+Optimal learning of quantum Hamiltonians from high-temperature Gibbs states.
+\href{https://arxiv.org/abs/2108.04842v3}{arXiv:2108.04842v3} (2023).
+
+\bibitem{g:kim} L. Kim and L. P. Garc\'ia-Pintos.
+Optimal learning of quantum spin chains at any temperature.
+\href{https://arxiv.org/abs/2612.29316v1}{arXiv:2612.29316v1} (2026).
+
+\bibitem{g:ji} Z. Ji and W. Wang.
+Volume-independent strong convexity of quantum log-partition functions.
+\href{https://arxiv.org/abs/2612.44463v1}{arXiv:2612.44463v1} (2026).
+
+\bibitem{g:can} C.-F. Chen, A. Anshu and Q. T. Nguyen.
+Learning quantum Gibbs states locally and efficiently.
+\href{https://arxiv.org/abs/2504.02706}{arXiv:2504.02706} (2025).
+
+\bibitem{g:liston} M. Liston (research director and curator).
+Learning an unknown bounded-degree quantum Hamiltonian from one thermal state.
+\href{https://zenodo.org/records/23579855}{Zenodo record 23579855}, manuscript revision of 22 October 2026.
+
+\bibitem{g:cl} C.-F. Chen and A. Lucas.
+Operator growth bounds from graph theory.
+\href{https://doi.org/10.1007/s00220-021-04151-6}{Commun. Math. Phys. \textbf{385}, 1273--1323 (2021)}.
+
+\bibitem{g:fb} H. Falk and L. W. Bruch.
+Susceptibility and fluctuation.
+\href{https://doi.org/10.1103/PhysRev.180.442}{Phys. Rev. \textbf{180}, 442--444 (1969)}.
+\end{thebibliography}
+
+\end{document}

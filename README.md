@@ -1,0 +1,50 @@
+# Transport and equilibrium
+
+**Zhonghan Wang · 30 December 2026 · Preprints v1.0.0**
+
+How much can a local observation tell us about heat transport? The papers study the statistics needed to predict a response, the behavior of specific chains, and bounds on quantum equilibrium fluctuations.
+
+[Read the collection](https://wangzhonghan311.github.io/research/thermal-transport/) · [Download all seven papers](https://github.com/Wangzhonghan311/thermal-transport-notes/releases/download/v1.0.0/Transport-and-equilibrium.pdf) · [Versioned files and checksums](https://github.com/Wangzhonghan311/thermal-transport-notes/releases/tag/v1.0.0)
+
+| Paper | Manuscript | Companion calculations |
+| --- | --- | --- |
+| [Sharp window lengths for the energy-current response of disordered XX chains](https://wangzhonghan311.github.io/research/window-laws/) | [PDF](window-laws/window-laws.pdf) · [Source](window-laws/paper.tex) | [Finite-window estimator and a rational lower bound above 2.552% for 23 labels](window-laws/checks/) |
+| [Thermal covariance bounds for sparse observables on arbitrary quantum spin graphs](https://wangzhonghan311.github.io/research/gibbs-covariance/) | [PDF](gibbs-covariance/gibbs-covariance.pdf) · [Source](gibbs-covariance/paper.tex) | [Small-system covariance and comparison with the symmetrized variance](gibbs-covariance/checks/) |
+| [Optimal bath friction for an anharmonic oscillator pair at every positive temperature](https://wangzhonghan311.github.io/research/bath-friction/) | [PDF](bath-friction/bath-friction.pdf) · [Source](bath-friction/paper.tex) | [Rational design, Hermite witnesses, peak enclosures and a quadrature check](bath-friction/checks/) |
+| [Exact thresholds and onset densities for phonon number change in a pinned chain](https://wangzhonghan311.github.io/research/phonon-thresholds/) | [PDF](phonon-thresholds/phonon-thresholds.pdf) · [Source](phonon-thresholds/paper.tex) | [Critical couplings, onset coefficients and separate numerical tests of a sextic model](phonon-thresholds/checks/) |
+| [Sharp dimension-free powers for correlations between ordered regions of long-range Gibbs chains](https://wangzhonghan311.github.io/research/gibbs-tails/) | [PDF](gibbs-tails/gibbs-tails.pdf) · [Source](gibbs-tails/paper.tex) | [Asymptotic sharpness example for trace norm and relative entropy in both directions](gibbs-tails/checks/) |
+| [Linear second moments without a diffusive heat profile in a connected anharmonic chain](https://wangzhonghan311.github.io/research/renewal-chain/) | [PDF](renewal-chain/renewal-chain.pdf) · [Source](renewal-chain/paper.tex) | [Local charge identities and the coefficient of a separate pinned-model prediction](renewal-chain/checks/) |
+| [Binary harmonic chains with identical three-site laws and different low-frequency scattering orders](https://wangzhonghan311.github.io/research/binary-masses/) | [PDF](binary-masses/binary-masses.pdf) · [Source](binary-masses/paper.tex) | [Parity classes, mass correlations, modular polynomial certificate and a series network](binary-masses/checks/) |
+
+## Scope
+
+These manuscripts are provisional and have not been peer reviewed. The papers give their own hypotheses. In particular, the window result uses a known distribution of consecutive bonds. The single-peak conductance guarantee is for a specified pair of oscillators. The phonon resonance calculation does not derive a fractional heat equation. The pinned-chain coefficient is a prediction for a different model from the unpinned example.
+
+Zhonghan Wang directed the research project and set its objectives. OpenAI Codex contributed substantially to the mathematical development, proofs, literature searches, calculations, writing and internal checks. External specialist review remains open.
+
+## Run the checks
+
+The recorded environment used CPython 3.14.10, NumPy 2.6.0 and SciPy 1.18.1. From the repository root, in a fresh checkout or an extracted release, run
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python reproduce.py
+```
+
+To run one paper, pass its directory name, for example `.venv/bin/python reproduce.py window-laws`. The launcher first verifies the SHA-256 manifest. It reads each `checks/run.json`, runs the listed programs with assertions enabled and compares their output with the saved `.out` files. It saves differences under `rerun/`. Floating-point digits may vary between platforms. The rational checks and numerical illustrations test particular steps. They do not verify a proof in full.
+
+## Build an individual paper
+
+Each folder contains a self-contained `paper.tex` with an inline bibliography. For example, with Tectonic 0.17.0 installed, run
+
+```sh
+cd window-laws
+SOURCE_DATE_EPOCH=1798560000 tectonic paper.tex
+```
+
+This writes `paper.pdf`. The distributed PDF in the same folder is named after the paper directory. The build may download standard TeX packages on first use.
+
+## Citation
+
+Use the individual manuscript title, Zhonghan Wang, 2026, version 1.0.0, and the paper page linked in the table. The citation file identifies the computational supplement.

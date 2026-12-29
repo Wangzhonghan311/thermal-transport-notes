@@ -1,0 +1,6 @@
+p=1 q=5 270 max normalized residual 2.9287783e-14
+p=2 q=4 270 max normalized residual 2.6216224e-14
+root 2->6 108 max normalized residual 6.3667449e-15
+p=3 q=3 225 max normalized residual 1.9368276e-14
+p=4 q=2 225 max normalized residual 3.4213975e-14
+p=5 q=1 225 max normalized residual 2.1588839e-14

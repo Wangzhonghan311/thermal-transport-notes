@@ -1,0 +1,15 @@
+width 0.4, time quadrature [0,96]  45.148941405424
+  direct three angles + pair  18  46.030468069960  difference 0.882
+  direct three angles + pair  36  45.213215623973  difference 0.0643
+  direct three angles + pair  72  45.149711039537  difference 0.00077
+  direct three angles + pair 144  45.148941664786  difference 2.59e-07
+  direct three angles + pair 216  45.148941405546  difference 1.21e-10
+zero width cutoff     8.0   partial d 54.7600020907   implied a 0.0477774843
+zero width cutoff    16.0   partial d 56.3900889230   implied a 0.0470818606
+zero width cutoff    32.0   partial d 57.6745387773   implied a 0.0465546367
+zero width cutoff    64.0   partial d 58.6938149665   implied a 0.0461486326
+zero width cutoff   128.0   partial d 59.5019073413   implied a 0.0458341902
+zero width cutoff   256.0   partial d 60.1418606367   implied a 0.0455896834
+zero width cutoff   512.0   partial d 60.6489694316   implied a 0.0453986871
+zero width cutoff  1024.0   partial d 61.0510159126   implied a 0.0452489555
+zero width cutoff  2048.0   partial d 61.3698882699   implied a 0.0451312477

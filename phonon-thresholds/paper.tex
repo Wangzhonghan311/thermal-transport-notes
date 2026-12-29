@@ -1,0 +1,372 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,microtype}
+\usepackage{xcolor,fancyhdr}
+\usepackage[unicode,breaklinks=true,colorlinks=true]{hyperref}
+\definecolor{deep}{HTML}{173F50}
+\definecolor{accent}{HTML}{00676D}
+\hypersetup{linkcolor=deep,urlcolor=accent,citecolor=accent,pdfauthor={Zhonghan Wang},pdfsubject={Research preprint, v1.0.0. Not peer reviewed.}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep} Zhonghan Wang}
+\fancyhead[R]{\small\sffamily\color{deep} TRANSPORT AND EQUILIBRIUM\quad / \quad RESONANCE}
+\fancyfoot[L]{\footnotesize\sffamily\color{deep} Preprint v1.0.0\enspace$\cdot$\enspace 30 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\papertitle}[1]{%
+\hypersetup{pdftitle={#1}}%
+\thispagestyle{plain}\noindent{\sffamily\small\bfseries\color{accent} TRANSPORT AND EQUILIBRIUM\hfill RESEARCH PREPRINT}\par
+\vspace{4pt}\hrule\vspace{15pt}
+\noindent{\LARGE\bfseries\color{deep}\raggedright #1\par}
+\vspace{12pt}\noindent{\large Zhonghan Wang}\hfill{\small 30 December 2026\quad v1.0.0}\par
+\vspace{5pt}\noindent{\small\itshape AI-assisted manuscript. The results are provisional and have not been peer reviewed.}\par
+\vspace{4pt}}
+\begin{document}
+\papertitle{Exact thresholds and onset densities for phonon number change in a pinned chain}
+\begin{abstract}
+For the dispersion $b_r(k)=|e^{ik}-r|$, $0<r<1$, we determine when a momentum-conserving resonance among $2\ell$ waves can change the phonon number. For odd $\ell\ge3$ the band edges give the known threshold $1/\ell$. For even $\ell\ge4$ a momentum mismatch displaces both groups of waves from the edges. A single strictly monotone equation determines the threshold, giving $r_4=\sqrt{2/27}$ at eight waves. At first contact the resonances are isolated definite extrema. We compute the leading coefficient of their total density, of order $(r-r_\ell)^{\ell-3/2}$, and the profile with one wave number fixed. The results concern continuum phase space. A separate conjecture describes an iterated kinetic and fractional heat limit for an unpinned sextic chain.
+\end{abstract}
+
+\section{Resonances and the band parameter}
+
+Let $\mathbb T=\mathbb R/(2\pi\mathbb Z)$, with probability measure $\mu(dk)=dk/(2\pi)$. The harmonic potential
+$\frac12\sum_j (x_{j+1}-r x_j)^2$
+at unit mass gives the frequency
+\[
+ b_r(k)=\sqrt{(1-r)^2+4r\sin^2(k/2)}.
+\]
+The gap is $1-r$. For $n=2\ell$ labelled waves choose signs $\sigma_j\in\{-1,1\}$ and use signed momentum coordinates $k_j$ so that the physical wave numbers are $\sigma_j k_j$. The momentum torus and the energy mismatch are
+\begin{equation}\label{eq:phase}
+ M_n=\left\{k\in\mathbb T^n:\ \sum_{j=1}^n k_j=0\right\},
+ \qquad \Phi_{r,\sigma}(k)=\sum_{j=1}^n\sigma_j b_r(k_j).
+\end{equation}
+A number-changing resonance is a zero on $M_n$ with $\sum_j\sigma_j\ne0$. Regularity means that the differential restricted to $M_n$ is nonzero. We ask first when a zero exists and then how much measure it carries. The second question matters because a zero at the edge of the range can have zero density.
+
+Huveneers and Lukkarinen \cite[Eq.~(5) and supplement, pp.~7--8]{hl} considered these constraints in connection with slow relaxation. With their wave number $k/(2\pi)$, the parameter and frequency conversions are
+\[
+ \delta=\frac{r}{1+r^2},\qquad
+ \omega=\frac{\omega_0}{\sqrt{1+r^2}}\,b_r .
+\]
+They obtained the lower bound $\delta_-(n)=2n/(n^2+4)$, equality for odd $\ell$ including $\delta_c(6)=0.3$, and, for even $\ell\ge4$, the upper bound $\delta_-(n)/\cos(\pi/n)$. Their numerical estimate for eight waves was about $0.25$. We determine the threshold in the latter parity class and calculate the density for both classes. Frequencies in all density formulas below are in units of $b_r$. Multiplication of the dispersion by a positive constant divides the density by that constant.
+
+\begin{theorem}[Threshold]\label{thm:threshold}
+There are no number-changing resonances at orders two and four for $0<r<1$. For $\ell\ge3$ they exist exactly for $r\ge r_\ell$, where
+\begin{equation}\label{eq:threshold}
+ r_\ell=
+ \begin{cases}
+ 1/\ell,&\ell\ \text{odd},\\[2pt]
+ (\ell^2\cos^2 u_\ell+\sin^2u_\ell)^{-1/2},&\ell\ \text{even}.
+ \end{cases}
+\end{equation}
+For odd $\ell$ put $u_\ell=0$. For even $\ell$ take the unique root in $(0,\pi/2)$ of
+\begin{equation}\label{eq:root}
+ \ell u-\arctan\bigl(\tan(u)/\ell\bigr)=\pi/2.
+\end{equation}
+The thresholds decrease strictly with $\ell$. Above threshold there is a regular resonance. At equality, up to reversing every sign, there are $p=\ell-1$ positive and $q=\ell+1$ negative signs. Put $\alpha_\ell=\arcsin(r_\ell\sin u_\ell)$. All zeros, up to simultaneous inversion of wave numbers, are given by
+\begin{equation}\label{eq:point}
+ k_j^*=
+ \begin{cases}
+ \pi-u_\ell-\alpha_\ell,&\sigma_j=1,\\
+ -u_\ell+\alpha_\ell,&\sigma_j=-1.
+ \end{cases}
+\end{equation}
+They are nondegenerate maxima for this choice of signs and minima for the reversed signs.
+\end{theorem}
+
+\section{Constrained extrema}
+
+At order two the allowed signs have the same sign. At order four only a one-against-three process could work. Write $g(k)=|e^{ik}-1|$ and $a=1-r>0$. The chord inequality $g(\sum k_j)\le\sum g(k_j)$ and the triangle inequality applied to the vectors $(a,\sqrt r\,g(k_j))$ give
+\[
+ \sum_{j=1}^3 b_r(k_j)
+ \ge \sqrt{9a^2+r\big(\textstyle\sum_{j=1}^3g(k_j)\big)^2}
+ >b_r(k_1+k_2+k_3).
+\]
+This excludes the remaining process.
+
+For higher orders reverse the signs if necessary so that the numbers $p,q$ of positive and negative signs satisfy $p<q$. At the origin $\Phi_{r,\sigma}=(p-q)(1-r)<0$. Existence of a zero is equivalent to a nonnegative maximum by compactness and connectedness.
+
+\begin{lemma}\label{lem:branches}
+At a critical point all $\sigma_j b'_r(k_j)$ have a common value $c$ with $|c|\le r$. After simultaneous inversion take $c\ge0$ and write
+\[
+ A=\sqrt{1-c^2},\quad B=\sqrt{r^2-c^2},\quad
+ u=\arcsin(c/r),\quad \alpha=\arcsin(c).
+\]
+Each angle $\sigma_j k_j$ has one of the following two values modulo $2\pi$:
+\[
+ \begin{array}{c|c|c|c}
+ &\sigma_j k_j & b_r(k_j)& b''_r(k_j)\\ \hline
+ \text{low}&u-\alpha&A-B& AB/(A-B)\\
+ \text{high}&\pi-u-\alpha&A+B&-AB/(A+B).
+ \end{array}
+\]
+For any fixed unequal sign counts the set of critical points is finite.
+\end{lemma}
+
+\begin{proof}
+A tangent vector increasing one angle and decreasing another gives the common derivative condition. Since $b'_r=r\sin k/b_r$ and $b_r^2-\sin^2 k=(r-\cos k)^2$, its modulus is at most $r$. Solving for $\cos k$ gives $(c^2\pm AB)/r$. The nonnegative sine of $\sigma_j k_j$ fixes the angle. Substitution in $b_r$ and in $b''_r=(r\cos k-(b'_r)^2)/b_r$ gives the table, including the common endpoint.
+
+For each assignment of branches, let $L,H$ be the sums of signs on the low and high branches. The momentum is congruent to
+\[
+ H\pi+(L-H)u-(L+H)\arcsin(r\sin u).
+\]
+Its derivative is $(L-H)-(L+H)R_r(u)$, where
+\[
+ R_r(u)=\frac{B}{A}=\frac{r\cos u}{\sqrt{1-r^2\sin^2u}}.
+\]
+This function $R_r$ decreases strictly from $r$ to zero, and $L+H=p-q\ne0$. Hence the momentum has at most two monotone pieces with bounded range. Only finitely many points can have momentum in $2\pi\mathbb Z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold} for $\ell\ge3$]
+The critical energy is $-(q-p)A+jB$ with $j=H-L$ even and at most $2\ell$. Nonnegativity requires $B>0$. Since $B/A\le r$, an imbalance $q-p\ge4$ requires $r\ge2/\ell$, and $j\le2\ell-2$ requires $r\ge1/(\ell-1)$. Below the latter bound the only possible nonnegative maximum therefore has $p=\ell-1$, $q=\ell+1$, all positives high and all negatives low.
+
+For this assignment the energy is $2A(\ell R_r(u)-1)$. The remaining constraint is
+\begin{equation}\label{eq:mom}
+ F_r(u):=\ell u-\arcsin(r\sin u)\equiv p\pi/2\pmod\pi.
+\end{equation}
+As $F'_r=\ell-R_r>0$ and $R_r$ decreases, the smallest admissible $u$ gives the first possibility of nonnegative energy. For odd $\ell$ it is zero, giving $r_\ell=1/\ell$. For even $\ell$ it is the unique solution $u(r)$ of $F_r(u)=\pi/2$, with
+\[
+ 0<u(r)\le\frac{\pi}{2(\ell-1)}.
+\]
+Indeed $0\le\alpha\le u$, so the target is attained. As $r$ increases from zero to one, $R_r(u(r))$ varies continuously with endpoint limits zero and one. Equality to $1/\ell$ entails $\tan\alpha=\tan u/\ell$, giving \eqref{eq:root}. The derivative of its left side is
+\[
+ \ell-\frac{\ell}{\ell^2\cos^2u+\sin^2u}>0
+ \qquad(0<u<\pi/2).
+\]
+The endpoint limits are $0$ and $(\ell-1)\pi/2$. Conversely the unique root with $r$ from \eqref{eq:threshold} satisfies both \eqref{eq:mom} and $R_r=1/\ell$, by direct substitution. Thus the crossing is unique and has the asserted direction.
+
+For even $\ell\ge4$, $\cos u_\ell\ge 1-\pi^2/(8(\ell-1)^2)>1-1/\ell$. Consequently
+\[
+ \frac1\ell<r_\ell\le \frac{1}{\ell\cos u_\ell}<\frac1{\ell-1}.
+\]
+This verifies the range used to exclude all other branches and gives strict decrease across parities. At equality the maximum is zero, so all zeros must be the maximizing points just classified. The signed second derivatives in Lemma~\ref{lem:branches} are strictly negative there, even before restriction to the tangent space.
+
+For every $r>r_\ell$ the smallest target in \eqref{eq:mom} produces positive energy. Nearby one can choose a noncritical point of positive energy and likewise a noncritical negative point near the origin. Removing finitely many points from the torus of dimension $2\ell-1\ge 2$ leaves it path connected, since a path through each deleted point can be diverted inside a small ball. A path in this complement between the two points gives a regular zero.
+\end{proof}
+
+\begin{corollary}[Eight waves]
+The threshold in the two parametrizations is
+\[
+ r_4=\sqrt{2/27},\qquad
+ \delta_c(8)=\frac{\sqrt{54}}{29}=0.2533954906\ldots .
+\]
+\end{corollary}
+\begin{proof}
+Taking the cosine of \eqref{eq:root} at $\ell=4$ and clearing positive factors yields
+$4\cos(4u)\cos u+\sin(4u)\sin u=0$.
+Twice the left side equals $3\cos(5u)+5\cos(3u)=8\cos^3u(6\cos^2u-5)$. The interior root has $\cos^2u=5/6$.
+\end{proof}
+
+\section{The density at first contact}
+
+Use Haar probability $dX$ on $M_n$, obtained by eliminating any one angle and taking $\mu$ on the remaining $m=n-1$ coordinates. The linear changes between these charts have determinant of absolute value one. Write $\delta_0$ for the real Dirac delta. With a sum over labelled signs, define
+\begin{equation}\label{eq:weight}
+ W_\ell(r)=\sum_{\sigma:\,\sum_j\sigma_j\ne0}
+    \int_{M_n}\delta_0(\Phi_{r,\sigma})\,dX .
+\end{equation}
+We use this definition below threshold and in its neighborhood. The integral is the density at zero of the image of $dX$ under $\Phi_{r,\sigma}$. At regular values it equals the integral of $(2\pi)^{-m}/|\nabla\Phi_{r,\sigma}|$ against surface area in the free coordinates. At an exceptional value we use the limit of
+$(2\eta)^{-1}\int\mathbf 1_{\{|\Phi_{r,\sigma}|<\eta\}}\,dX$ as $\eta\downarrow0$. The proof below gives existence at first contact.
+
+Fix $\ell\ge3$, let $p=\ell-1$, $q=\ell+1$, and evaluate $A,B$ in Lemma~\ref{lem:branches} at $c=r_\ell\sin u_\ell$ and $r=r_\ell$. Thus $B=A/\ell$. Define
+\begin{align}
+ h_+&=\frac{AB}{A+B},\qquad h_-=\frac{AB}{A-B},\qquad
+ \gamma_\ell=\frac{2\ell B}{r_\ell}, \label{eq:h}\\
+ \mathcal H_\ell&=h_+^p h_-^q\left(\frac{p}{h_+}+\frac{q}{h_-}\right),
+ \qquad d_\ell=\frac m2-1=\ell-\frac32 .\notag
+\end{align}
+Let $s_\ell=1$ for odd $\ell$ and $s_\ell=2$ for even $\ell$.
+
+\begin{theorem}[Onset density]\label{thm:density}
+For $r\le r_\ell$ the density $W_\ell(r)$ vanishes. For $\tau=r-r_\ell\downarrow0$,
+\begin{equation}\label{eq:density}
+ W_\ell(r)=C_\ell\tau^{d_\ell}(1+o(1)),\qquad
+ C_\ell=2\binom{2\ell}{p}s_\ell
+ \frac{|\mathbb S^{m-1}|(2\gamma_\ell)^{d_\ell}}
+ {(2\pi)^m\sqrt{\mathcal H_\ell}},
+\end{equation}
+where $|\mathbb S^{m-1}|=2\pi^{m/2}/\Gamma(m/2)$. For any unequal-count sign pattern and any $i$, let $J_{\sigma,i}(k,r)$ denote the corresponding integral in \eqref{eq:weight} with $k_i=k$ and Haar probability on the remaining $m-1$ free coordinates. Uniformly near $r_\ell$,
+\begin{equation}\label{eq:slice}
+ \sup_{k\in\mathbb T}J_{\sigma,i}(k,r)
+       \le C(\ell)(r-r_\ell)_+^{d_\ell-1/2},
+       \qquad x_+=\max\{x,0\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use the orientation $p<q$ and replace the phase by its negative for the opposite orientation. Choose $p$ labels in $\binom{2\ell}{p}$ ways. For odd $\ell$ inversion fixes every threshold configuration, whereas for even $\ell$ the two inverted configurations are distinct. Including both orientations gives the factor $2\binom{2\ell}{p}s_\ell$. By compactness all zeros for $r$ near threshold lie in arbitrarily small disjoint neighborhoods of these points, considered separately for each sign pattern.
+
+At a threshold point put $h_j=h_+$ for the high branch and $h_j=h_-$ for the low branch. Eliminating angle $a$, the negative Hessian in the free coordinates is
+\[
+ H=\operatorname{diag}(h_j:j\ne a)+h_a\mathbf 1\mathbf 1^{\mathsf T}.
+\]
+Its determinant by the rank-one determinant formula is
+$(\prod_j h_j)\sum_j h_j^{-1}=\mathcal H_\ell$. In particular there is no extra factor from the inclination of the constraint plane. The maximum continues smoothly to a nearby point $k^*(r)$ by the implicit function theorem. The derivative of its value $E(r)$ is obtained by differentiating the phase with the angles fixed, since the displacement is tangent to $M_n$. On the high and low branches respectively,
+\[
+ \partial_r b_r(k)=\frac{r-\cos k}{b_r(k)}=\pm\frac{B}{r}.
+\]
+The signs in the phase make all contributions positive, giving
+$E(r)=\gamma_\ell\tau+O(\tau^2)$.
+
+In centered coordinates $y$ write the phase as $E(r)-y^{\mathsf T}G(y,r)y/2$, where $G$ is the negative Hessian averaged along the segment from $0$ to $y$ with weight $2(1-t)$, $0\le t\le1$. It is smooth and positive definite locally. The change $z=G(y,r)^{1/2}y$ is locally invertible and its inverse Jacobian at $(0,r_\ell)$ has absolute value $\mathcal H_\ell^{-1/2}$. The entire small zero surface lies in the chart. For $E>0$, radial integration gives
+\[
+ \int_{\mathbb R^m}\delta_0(E-|z|^2/2)\,dz
+   =|\mathbb S^{m-1}|(2E)^{m/2-1}.
+\]
+The Jacobian converges uniformly on this shrinking sphere. At $E=0$ the volume of the strip is $O(\eta^{m/2})$, hence the density vanishes. Multiplying by the Haar normalization and the count proves \eqref{eq:density}.
+
+For the marginal choose $a\ne i$, regard $k_i$ as a parameter, and restrict the same quadratic construction to the other $m-1$ variables. The restricted Hessian stays uniformly definite. The local maximum on each nearby slice is smooth in the parameters and bounded above by $E(r)$. The radial formula now has exponent $(m-1)/2-1>0$, giving \eqref{eq:slice}. Slices away from the finitely many neighborhoods contribute zero.
+\end{proof}
+
+\paragraph{Shape of the marginal.}
+In fact the preceding bound is sharp for each pattern attaining the threshold. For one neighborhood write $J^*_{\sigma,i}$ for its contribution and set
+\[
+ \mathcal H_{\ell,i}=\left(\prod_{j\ne i}h_j\right)
+                         \sum_{j\ne i}h_j^{-1},
+ \qquad \kappa_i=\mathcal H_\ell/\mathcal H_{\ell,i}.
+\]
+The first number is the determinant on the slice. Differentiating the stationarity equations for the other coordinates gives the negative second derivative of the optimized phase in $k_i$ as the Schur complement of the slice block, namely $\kappa_i$ at threshold. With $k_i^*=k_i^*(r_\ell)$, the slice maximum at $k_i^*+\sqrt\tau\,x$ is therefore
+$\tau(\gamma_\ell-\kappa_i x^2/2)+O(\tau^{3/2})$ uniformly on bounded $x$ sets. The same radial integral yields
+\[
+ \lim_{\tau\downarrow0}
+ \frac{J^*_{\sigma,i}(k_i^*+\sqrt\tau\,x,r_\ell+\tau)}
+      {\tau^{d_\ell-1/2}}
+ =
+ \frac{|\mathbb S^{m-2}|(2\gamma_\ell-\kappa_i x^2)_+^{d_\ell-1/2}}
+ {(2\pi)^{m-1}\sqrt{\mathcal H_{\ell,i}}}.
+\]
+The support in the fixed angle thus has width of order $\sqrt\tau$. Integrating it against $\mu$ restores the missing half power.
+
+\begin{corollary}[A quadratic form]
+In \eqref{eq:weight} insert the factor
+$\big|\sum_j\sigma_j b_r(k_j)h(\sigma_j k_j)\big|^2$ and denote the resulting form by $\mathcal Q_r(h)$. Near threshold it defines a bounded positive operator on $L^2(\mu)$ with norm $O((r-r_\ell)_+^{d_\ell-1/2})$. Moreover $\mathcal Q_r(1/b_r)=4W_\ell(r)$.
+\end{corollary}
+\begin{proof}
+Cauchy--Schwarz bounds the factor by $n\sum_j b_r(k_j)^2|h(\sigma_j k_j)|^2$. Apply \eqref{eq:slice} termwise and use $b_r\le2$. The identity follows because the only contributing sign imbalances near threshold are $\pm2$.
+\end{proof}
+
+The identity measures one trial direction. Determining a relaxation rate would require a dynamical model and control of the other directions.
+
+\paragraph{Numerical check.}
+For even $\ell$ one can solve in the original angles $\pi-a$ and $-b$ by enforcing $pa+qb=\pi$, then matching $b'_r(\pi-a)=b'_r(b)$ and $p b_r(\pi-a)=q b_r(b)$. For odd $\ell$ take $a=b=0$. The resulting values, with the Hessian evaluated in free angles, are shown below. The coefficient refers to powers of $r-r_\ell$ and to the labelled sign sum.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $r_\ell$ & $\delta_c(n)$ & $d_\ell$ & $C_\ell$\\
+\midrule
+6&0.3333333333&0.3000000000&1.5&13.40671\\
+8&0.2721655270&0.2533954906&2.5&508.07696\\
+10&0.2000000000&0.1923076923&3.5&9719.80352\\
+12&0.1727234029&0.1677197567&4.5&653949.8984\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $\ell=3,\ldots,23,30,43,64,91$ the largest absolute discrepancy in $\log\det H$ against a Cholesky computation was below $1.2\times10^{-12}$, and the two computed values of $r_\ell$ differed by less than $1.4\times10^{-16}$. These floating-point comparisons test the formulas at the critical points.
+
+\section{A separate conjecture for an acoustic sextic chain}
+
+The preceding theorems concern $0<r<1$. We now describe an open dynamical question in a different model. The frequency vanishes at zero, and a local expansion around the isolated pinned extrema cannot justify the proposed limit.
+
+\paragraph{Microscopic observable.}
+Take a deterministic chain with stretches $R_j$, momenta $P_j$, unit masses and equations
+\[
+ \dot R_j=P_{j+1}-P_j,\qquad
+ \dot P_j=V_\lambda'(R_j)-V_\lambda'(R_{j-1}),\qquad
+ V_\lambda(R)=\frac{R^2}{2}+\frac{\lambda}{6}
+ (R^6-15R^4+45R^2-15).
+\]
+There are no baths or random forces. The polynomial is the probabilists' $H_6$, so the perturbation of the force is proportional to $H_5$. At temperature one and zero tension use the product Gibbs law with cell density proportional to $\exp(-e_j)$, where $e_j=P_j^2/2+V_\lambda(R_j)$. Take the thermodynamic limit first. With $D=\lambda^2$ and $\chi_\lambda=\operatorname{Var}_\lambda(e_0)$, write
+\[
+ S_\lambda(q,t)=\chi_\lambda^{-1}
+ \sum_{j\in\mathbb Z}e^{-iqj}\operatorname{Cov}_\lambda(e_j(t),e_0(0)).
+\]
+In particular $S_\lambda(q,0)=1$. The acoustic dispersion and group velocity on $0<k<2\pi$ are $b(k)=2\sin(k/2)$ and $v(k)=\cos(k/2)$.
+
+\paragraph{Proposed collision operator.}
+Let $\nu_j=\sigma_j b(k_j)$ and $\Omega=\sum_j\nu_j$. Write $dX_{s,K}$ for the product of $s-1$ Haar probabilities with the last wave number fixed by $\sum_j k_j=K$, together with a sum over all $2^s$ signs. In particular the collision form includes equal sign counts. The proposed normalization on $L^2(\mu)$ is
+\begin{align}
+ \langle h,K_6 h\rangle_\mu
+ &=\frac{5\pi}{16}\int
+ \left|\sum_{j=1}^6\nu_j h(\sigma_j k_j)\right|^2
+             \delta_0(\Omega)\,dX_{6,0},\label{eq:k6}\\
+ \rho_5(K,e)&=\frac1{32}\int\delta_0(\Omega-e)\,dX_{5,K},
+ \qquad d_*=120\pi\rho_5(0,0).\notag
+\end{align}
+Here $\Omega$ has the number of terms specified by the measure. Deltas may be interpreted through limits of $\eta/[\pi(\eta^2+x^2)]$. The candidate symmetrized six-wave amplitude is $-i\sum_j\nu_jh(\sigma_j k_j)/48$. Squaring with the Gaussian factorial weight and the resonant factor gives $6!\pi/48^2=5\pi/16$. The six diagonal terms, the two external signs and the five internal sign sums give $6\cdot2\cdot32\cdot5\pi/16=120\pi$. Thus the predicted diagonal multiplier is $120\pi b(k)^2\rho_5(k,b(k))$. The cross terms are essential for the cancellation at $h=1$.
+
+\paragraph{Conjecture.}
+For each fixed $t\ge0$ and $q/D\to\xi$, the proposed kinetic limit is
+\begin{equation}\label{eq:kin}
+ \lim_{\lambda\downarrow0}S_\lambda(q,t/D)
+  =\langle 1,\exp[t(i\xi v-K_6)]1\rangle_\mu .
+\end{equation}
+At zero spatial frequency the accompanying prediction concerns arbitrary mode weights. In a periodic box of $N$ cells take unitary spatial Fourier transforms of $X_j=R_j/(\mathbb E_\lambda R_j^2)^{1/2}$ and $P_j$, and put
+\[
+ Z(k)=\frac{\widehat X(k)+e^{ik/2}\widehat P(k)}{\sqrt2},
+ \qquad Q_{h,N}=N^{-1/2}\sum_{k}h(k)(|Z(k)|^2-1).
+\]
+The sum is over $k=2\pi j/N$, $0\le j<N$. For continuous real weights the conjectured limit of
+$\operatorname{Cov}_\lambda(Q_{h,N}(0),Q_{g,N}(t/D))$, first as $N\to\infty$ and then as $\lambda\downarrow0$, is $\langle h,e^{-|t|K_6}g\rangle_\mu$. General $L^2$ weights would be understood by completion.
+
+The further prediction, for $t,\xi\in\mathbb R$, is
+\begin{equation}\label{eq:heat}
+ \lim_{\epsilon\downarrow0}\lim_{\lambda\downarrow0}
+ S_\lambda\left(D\epsilon\xi,\frac{t}{D\epsilon^{3/2}}\right)
+ =\exp\left(-\frac{|t|\,|\xi|^{3/2}}{2\sqrt{2d_*}}\right).
+\end{equation}
+For positive time this is the Fourier transform of the fundamental solution of $\partial_t S=-(2\sqrt{2d_*})^{-1}(-\partial_x^2)^{3/4}S$. The limits are ordered. No assertion is made about infinite time at fixed coupling.
+
+\paragraph{What remains to be justified.}
+A derivation of \eqref{eq:kin} would require estimates for the true Gibbs resolvent that control the remainder after arbitrarily many scattering events. Overlapping histories can be resonant without an additional independent constraint. The distinction between the integrals of $(D-ix)^{-2}$ and $|D-ix|^{-2}$ on $[-1,1]$ illustrates the risk. Their values are $2/(1+D^2)$ and $2\arctan(1/D)/D$, respectively. An absolute bound can lose a cancellation. At $q$ of order $D$ the two external waves also cease to be exact conjugates, so a zero-momentum argument alone cannot identify \eqref{eq:kin}.
+
+For \eqref{eq:heat} one would need to isolate the conserved mode and control the cross terms in \eqref{eq:k6} down to zero frequency. If the leading contribution then comes from the quadratic loss $d_* k^2$ at the two acoustic endpoints, the proposed coefficient is consistent with
+\[
+ \frac{1}{2\pi}\int_0^\infty
+ \left(\frac1{d_* x^2-i}+\frac1{d_* x^2+i}\right)dx
+ =\frac1{2\sqrt{2d_*}} .
+\]
+This integral checks the normalization only. In numerical Fourier quadrature for $d_*$, increasing the time cutoff from $1024$ to $2048$ moved the partial value from $61.0510$ to $61.3699$. No tail bound certifies these decimals. With Cauchy width $0.4$, direct angular and time quadratures agreed within $1.3\times10^{-10}$, a test at positive width.
+
+Related results include fractional diffusion for a harmonic chain with conservative noise \cite{jko}, spectral analysis of the quartic kinetic operator \cite{ls}, and a fractional limit starting from the linearized phonon equation \cite{mm}. The deterministic Gibbs evolution in \eqref{eq:kin} is a separate step. Both \eqref{eq:kin} and \eqref{eq:heat} remain conjectural here.
+
+\section*{Materials and contributions}
+The \href{https://github.com/Wangzhonghan311/thermal-transport-notes/tree/v1.0.0/phonon-thresholds}{versioned supplementary materials} include the source and checks. The checks address the indicated identities or examples. They do not certify the entire argument.
+Zhonghan Wang directed the research project and set its objectives. OpenAI Codex contributed substantially to the mathematical development, proofs, literature searches, calculations, drafting and internal checks. Review by an independent specialist remains open.
+
+\begin{thebibliography}{9}
+\bibitem{hl}
+F.~Huveneers and J.~Lukkarinen,
+\emph{Pre-thermalization in a classical phonon field: slow relaxation of the number of phonons},
+\href{https://arxiv.org/abs/2002.10868}{arXiv:2002.10868} (2020),
+including \href{https://arxiv.org/pdf/2002.10868\#page=8}{supplementary material}.
+
+\bibitem{jko}
+M.~Jara, T.~Komorowski and S.~Olla,
+\emph{Superdiffusion of energy in a chain of harmonic oscillators with noise},
+Commun. Math. Phys. \textbf{339} (2015), 407--453.
+\href{https://arxiv.org/abs/1402.2988}{arXiv:1402.2988}.
+
+\bibitem{ls}
+J.~Lukkarinen and H.~Spohn,
+\emph{Anomalous energy transport in the FPU-$\beta$ chain},
+Comm. Pure Appl. Math. \textbf{61} (2008), 1753--1786.
+\href{https://arxiv.org/abs/0704.1607}{arXiv:0704.1607}.
+
+\bibitem{mm}
+A.~Mellet and S.~Merino-Aceituno,
+\emph{Anomalous energy transport in FPU-$\beta$ chain},
+J. Stat. Phys. (2015).
+\href{https://arxiv.org/abs/1411.5246}{arXiv:1411.5246}.
+\end{thebibliography}
+
+\end{document}
