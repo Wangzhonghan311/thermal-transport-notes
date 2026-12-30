@@ -1,0 +1,468 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,microtype}
+\usepackage{xcolor,fancyhdr}
+\usepackage[unicode,breaklinks=true,colorlinks=true]{hyperref}
+\definecolor{deep}{HTML}{173F50}
+\definecolor{accent}{HTML}{00676D}
+\hypersetup{linkcolor=deep,urlcolor=accent,citecolor=accent,pdfauthor={Zhonghan Wang},pdfsubject={Low-temperature Abel conductivity of the deterministic beta-FPUT chain}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep} Zhonghan Wang}
+\fancyhead[R]{\small\sffamily\color{deep} TRANSPORT AND EQUILIBRIUM}
+\fancyfoot[L]{\footnotesize\sffamily\color{deep} Zhonghan Wang\enspace$\cdot$\enspace 30 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\papertitle}[2]{%
+\hypersetup{pdftitle={#1}}%
+\thispagestyle{plain}\noindent{\sffamily\small\bfseries\color{accent} TRANSPORT AND EQUILIBRIUM\hfill PREPRINT}\par
+\vspace{5pt}\hrule\vspace{14pt}
+\noindent{\LARGE\bfseries\color{deep}\raggedright #2\par}
+\vspace{12pt}\noindent{\large Zhonghan Wang}\hfill{\small 30 December 2026}\par
+\vspace{4pt}}
+\begin{document}
+\papertitle{A low-temperature lower bound on the Abel conductivity of the deterministic beta-FPUT chain}{A low-temperature lower bound on the Abel conductivity of the deterministic $\beta$-FPUT chain}
+\begin{abstract}
+For the homogeneous unpinned chain with interaction $kr^2/2+br^4/4$ at zero tension, write $\epsilon=bT/k^2$. We obtain a lower bound of order $\sqrt{k}\,\epsilon^{-2}\log^{-4/3}(2/\epsilon)$ on the lower limit of the equilibrium Abel conductivity at zero frequency. The thermodynamic limit and the frequency limit are taken at each fixed positive temperature before comparison across temperatures. We reduce the problem to approximating a stress by derivatives of local polynomials. The argument uses a degree-dependent regularization and a signed integral at the first return from degree five to degree three. A localized family gives an obstruction to uniform contraction even after grouping two steps. The bound permits finite conductivity at every positive temperature.
+\end{abstract}
+
+\section{Statement and context}
+In an almost harmonic chain a large current response over a long but finite interval need not persist at lower frequencies. Our question is whether a quantitative lower bound can be retained after taking the zero-frequency lower limit. We work directly with a deterministic chain. There are no collisions, thermal reservoirs or on-site potentials.
+
+Take unit masses on a periodic lattice with stretches $r_i=q_{i+1}-q_i$ and momenta $p_i$. Write $V(r)=kr^2/2+br^4/4$, $F=V'$, and fix $k,b,T>0$. The equilibrium product measure has one-site density proportional to $\exp[-(V(r)+p^2/2)/T]$. In particular the total stretch on the ring is random and conserved. Stretches and momenta are periodic, with $q_{i+N}=q_i+\sum_{j=1}^N r_j$. With $F_i=F(r_i)$, the Hamiltonian generator and current satisfy
+\[
+ Ar_i=p_{i+1}-p_i,\qquad Ap_i=F_i-F_{i-1},\qquad
+ A(p_i^2/2+V(r_i))=J_{i-1}-J_i,\quad J_i=-p_{i+1}F_i.
+\]
+Put $\mathcal J=\sum_{i=1}^N J_i$ and
+\[
+ \kappa(s;T)=\lim_{N\to\infty}\frac1{NT^2}
+ \int_0^\infty e^{-st}\E[\mathcal J(t)\mathcal J(0)]\dd t .
+\]
+\begin{theorem}\label{target}
+For $\epsilon=bT/k^2\in(0,1/4)$ and $L=\log(2/\epsilon)$ there is an absolute constant $c_*>0$ such that
+\[
+ \liminf_{s\downarrow0}\kappa(s;T)\ \ge\
+ c_*\sqrt{k}\,\epsilon^{-2}L^{-4/3}.
+\]
+\end{theorem}
+Each frequency limit is taken at fixed $\epsilon$. The power of $\epsilon$ is unrelated to a proposed power of $1/s$. We obtain neither a matching upper bound nor a value of the anomalous transport exponent.
+
+\paragraph{Relation to earlier work.}
+The pressure contribution in the momentum projection of Prosen and Campbell \cite{pc} vanishes at zero tension. Lukkarinen and Spohn \cite{ls} analyze a phonon collision equation. Nonlinear fluctuating hydrodynamics \cite{sp} predicts a different long-time scaling for an even potential at zero pressure. The wave kinetic derivation of Vassilev and Wu \cite{vw} concerns a coupled size and weak-interaction limit in a controlled time window. None of these limit exchanges is required here. We use a variational test at fixed frequency, with its support allowed to grow after the volume limit.
+
+\subsection{The order of limits}
+On the ring we sum a density over all translates and take the covariance of the sums divided by $N$. Write this pairing as $(\cdot,\cdot)_N$. Its static limit on local functions is
+\[
+ (u,v)_*=\sum_{j\in\Z}\Cov(u,\tau_j v).
+\]
+We identify densities of zero seminorm, in particular spatial differences. All changes of origin below apply to a whole product inside this quotient.
+
+Here are details justifying the dynamic limit used below. Couple two periodic systems to have identical initial coordinates on a common interval. Each marginal preserves its product Gibbs law at all times. Iterate the integral equation for an interior coordinate difference $m$ times, staying inside the common interval. Initial differences vanish. Each of at most $C^m$ paths has strictly ordered times. One step costs at most $C(1+r^2+\tilde r^2)$ for the two coupled stretches. By the quartic tail, the ordinary $L^{2pm}$ norm of a drift coefficient is at most $C_p m^{1/2}$. The final coordinate difference has bounded ordinary $L^{2p}$ norm. H\"older's inequality and the time simplex volume bound the ordinary $L^p$ norm by
+\[
+ C_p (C_{p}t)^m m^{m/2}/m! .
+\]
+This bound is summable in $m$ on compact time intervals. It passes to local polynomial observables by another H\"older estimate. Comparing the evolved current at distance $j$ with one on a smaller ring using only data disjoint from the initial current gives a summable spatial covariance tail, by taking $m$ proportional to the ring distance. Finally stationarity bounds the per-site total-current covariance uniformly by its static variance. Dominated convergence at each $s>0$ therefore gives the thermodynamic limit before the Abel limit.
+\section{A static approximation problem}
+Set $\chi=\E r^2$, $w_{\rm st}=F-(T/\chi)r$ and
+\[
+ d(T)=\inf_{f}\|w_{\rm st}-Af\|_* ,
+\]
+where $f$ ranges over real local polynomials. Only approximation of this one density is needed.
+\begin{proposition}\label{bridge}
+With $1/0=+\infty$ one has
+\[
+ \liminf_{s\downarrow0}\kappa(s;T)\ge \frac{T^{3/2}}{2\chi\,d(T)} .
+\]
+\end{proposition}
+\begin{proof}
+For a fixed local test $u$, antisymmetry of $A$ gives
+\[
+ \kappa(s;T)\ge\frac{|(J_0,u)_*|^2}
+ {T^2(s\|u\|_*^2+s^{-1}\|Au\|_*^2)} .
+\]
+Indeed on rings pair $(s-A)^{-1}J_0$ with $(s+A)u$ and use Cauchy--Schwarz. The real resolvent pairing equals $s$ times the squared resolvent norm. Energy preservation permits the calculation first on bounded energies, then by Gibbs integrability. Take the volume limit for this test.
+
+Choose a smooth, compactly supported even profile $\phi$ constant one near zero. Set $g_j=\phi((j+1/2)/R)$, $d_j=g_j-g_{j-1}$ and $\mathcal B(a,g,b)=a_0\sum_jg_j b_j$ in the translation quotient. For fixed centered local $a,b$, oddness of $d_j$ gives
+\[
+ R\|\mathcal B(a,d,b)\|_*^2\longrightarrow
+ \left(\|a\|_*^2\|b\|_*^2-(a,b)_*^2\right)\int|\phi'|^2.
+\]
+The endpoints are separated by order $R$. A centered factor without a neighbor from the other translated product gives zero. The two possible matchings give $R\sum_j d_jd_{j+v}$ and $R\sum_jd_jd_{v-j}$ for finitely many fixed offsets $v$, tending respectively to plus and minus $\int|\phi'|^2$. The same expansion for a second difference gives squared norm $O(R^{-3})$.
+
+Take a centered $f$ and use $u=\mathcal B(p,g,r)-\mathcal B(f,d,r)$. Then
+\[
+ Au=\mathcal B(w_{\rm st}-Af,d,r)-\mathcal B(f,d,Ar).
+\]
+Indeed $\mathcal B(a,d,a)=0$ and the last term contains a second difference after summation by parts. The correction is orthogonal to $J_0$ for large $R$. Independence and $\E rF=T$ give $(J_0,u)_*=-T^2$ and $R^{-1}\|u\|_*^2\to T\chi\|\phi\|_2^2$. With $R=\ell/s$, the lower limit is at least
+\[
+ \frac{T^2}{\ell T\chi\|\phi\|_2^2+
+       \ell^{-1}\chi\|w_{\rm st}-Af\|_*^2\|\phi'\|_2^2}.
+\]
+Optimize over $\ell>0$. The infimum of $\|\phi\|_2\|\phi'\|_2$ is one, by integration on the two half-lines and approximation of $e^{-|x|}$ by flattened smooth truncations. Finally take the infimum over $f$ in the denominator.
+\end{proof}
+
+\section{The polynomial coordinates}
+Use $x=\sqrt{k/T}\,r$, $y=p/\sqrt T$. The $y$ law is standard Gaussian and the $x$ law is proportional to $e^{-x^2/2-\epsilon x^4/4}$. Write $P_n$ for its monic orthogonal polynomials, $h_n=\E P_n^2$, $\rho_n=h_n/h_{n-1}$, $\rho_0=0$. Evenness gives $xP_n=P_{n+1}+\rho_nP_{n-1}$. With $D_x=\partial_x$ and $D_x^*=x+\epsilon x^3-D_x$,
+\begin{equation}\label{freud}
+\begin{aligned}
+ D_xP_n&=nP_{n-1}+\epsilon(h_n/h_{n-3})P_{n-3},\\
+ D_x^*P_n&=\epsilon P_{n+3}+\alpha_nP_{n+1},\\
+ \alpha_n&=(n+1)/\rho_{n+1}=1+\epsilon(\rho_n+\rho_{n+1}+\rho_{n+2}).
+\end{aligned}
+\end{equation}
+Omit negative indices. Integration by parts excludes all lower degrees in the derivative. Leading terms and the coefficient of $P_{n+1}$ in $(x+\epsilon x^3)P_n$ give the remaining identities. Thus $\rho_n\le n$ and $c^2=\alpha_0=1/\rho_1\in[1,1+3\epsilon]$.
+
+On reference independent standard Gaussians $X,Y$ use probabilists' Hermite polynomials. Define the sitewise tensor map $U$ by $\mathrm{He}_n(X)\mapsto c^nP_n(x)$, leaving momentum unchanged. A nonempty finite occupation pattern has no nontrivial translation stabilizer. Distinct translation orbits are orthogonal and their squared norms are products of one-site squared norms. Hence $\|U\|\le c^M$ up to total degree $M$, since $h_n\le n!$. The inverse is bounded at each fixed degree. For $G=\mathrm{He}_3(X_0)$,
+\begin{equation}\label{source}
+ w_{\rm st}=\sqrt{kT}\,\epsilon P_3(x_0)=\sqrt{kT}\,\epsilon c^{-3}UG .
+\end{equation}
+This follows by subtracting the stretch projection of $x+\epsilon x^3$.
+
+Write $A=\sqrt k\,L_\epsilon$ and $\nabla D_{y_i}=D_{y_{i+1}}-D_{y_i}$. Cancellation of the mixed partials gives
+\[
+ L_\epsilon=\sum_i[(\nabla D_{y_i}^*)D_{x_i}-D_{x_i}^*(\nabla D_{y_i})],
+ \qquad U^{-1}L_\epsilon U=cL_0+\epsilon R .
+\]
+Here $L_0$ is the corresponding Gaussian harmonic generator. Write $D=D_X$ and $D^*=X-D_X$ at the same site. The rows below give $R$ summed over sites. A replacement $a\to b'$ removes $a$ tensor factors and creates $b'$ factors.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Operator with coefficient & Replacement & Difference\\
+\midrule
+$-c^{-3}(D^*)^3\nabla D_Y$ &$1\to3$ & input\\
+$A_j(D^*)^{j+1}D^j\nabla D_Y$, $j\ge1$ &$j+1\to j+1$ & input\\
+$B_j(\nabla D_Y^*)(D^*)^jD^{j+3}$, $j\ge0$ &$j+3\to j+1$ & output\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only finitely many terms act at each degree. The degree-one output from odd degrees at least three can only come from annihilating three $X$ factors at degree three. The resulting sum of $\nabla D_Y^*1$ is identically zero in the translation quotient. No projection of a nonzero linear stretch is needed.
+
+\begin{lemma}\label{coeff}
+Uniformly for the parameter range of Theorem~\ref{target},
+$|A_j|\le C^{j+1}\epsilon^{j-1}$ and $|B_j|\le C^{j+1}\epsilon^j$.
+\end{lemma}
+\begin{proof}
+Let $d_n=\rho_n/n$ for $n\ge1$ in this calculation. From \eqref{freud},
+\[
+ d_n=1-\epsilon d_n\sum_{v=-1}^1(n+v)d_{n+v},
+\]
+where an index zero contributes zero. With $\Delta$ the forward difference in $n$, the falling factorial expansion gives
+\[
+ A_j=-\frac{\Delta^j(\rho_n+\rho_{n+1}+\rho_{n+2})|_{n=0}}{c j!},
+ \quad B_j=\frac{c^3}{j!}\Delta^j(d_{n+1}d_{n+2}d_{n+3})|_{n=0}.
+\]
+Indeed the one-step lowering coefficient is exactly $cn$, and the lowering by three has already supplied $n(n-1)(n-2)$.
+
+Expand a product of one or three $d$'s with shifts between 0 and 3 by repeatedly replacing the first remaining factor. Stop each branch after $a$ nonconstant choices. The terms of order $l<a$ are polynomials in $n$ of degree at most $l$, and the remainder is bounded by $C^a\epsilon^a(n+a+3)^a$. Each branch takes at most $2a+3$ choices of at most four types, all residual $d$'s are at most one, and a first step to index zero has a zero multiplier. For $\rho$ there is one extra linear factor. Use $a=j-1$ for $A_j$ and $a=j$ for $B_j$, handling $A_1,B_0$ directly. The $j$th difference annihilates the retained polynomials. The remainder costs at most another $2^j/j!$, and $j^j/j!\le e^j$ completes the estimate.
+\end{proof}
+
+
+\section{A weighted estimate for the generator}
+Use a symmetric Wick tensor for each homogeneous Gaussian degree $n$. Its symbol has $n$ angles on $\mathbb T=\R/(2\pi\Z)$ with $\sum q_i=0$, and a choice of two components per factor. The squared norm is $n!$ times the squared $L^2$ norm with normalized Haar measure in $n-1$ free angles and counting measure on components. This follows from Wick isometry by fixing a common translation and applying Parseval to relative positions. Symmetric trigonometric polynomials are dense.
+
+With $X(q)=\sum_j e^{-iqj}X_j$ in Fourier notation, $L_0X(q)=(e^{iq}-1)Y(q)$ and $L_0Y(q)=h(q)X(q)$, $h(q)=1-e^{-iq}$. Use the orthonormal factors
+\[
+ 2^{-1/2}\big(X(q)+i\sigma\omega(q)Y(q)/h(q)\big),\quad
+ \sigma=\pm1,\qquad \omega(q)=2|\sin(q/2)|.
+\]
+The basis at zero can be chosen arbitrarily. The multiplier for $L_0$ is $i\lambda$, $\lambda=\sum_j\sigma_j\omega(q_j)$. For $0<\delta<1/4$ put
+\[
+ w=\max_j |q_j|_{\mathbb T},\quad D_\delta=|\lambda|+\delta w,\quad
+ \Gamma=\log(2/\delta),\qquad B_\delta=(ic\lambda+\delta w)^{-1}.
+\]
+Use the norms
+\[
+ \|f\|_{i,\delta}=\|\sqrt{wD_\delta}\,f\|,\qquad
+ \|g\|_{o,\delta}=\|\sqrt{w/D_\delta}\,g\|.
+\]
+Unadorned norms on tensors use the Gaussian per-site pairing. The regularization $\delta$ is independent of the measured frequency $s$.
+\begin{proposition}\label{norm}
+For odd degrees from 3 through $M$, if $C_1M\epsilon\Gamma\le1$, then
+\[
+ \|Rf\|_{o,\delta}\le CM^2\Gamma\delta^{-1/2}\|f\|_{i,\delta}.
+\]
+For each fixed $M$ the same bound with a constant depending on $M$ holds without the smallness assumption.
+\end{proposition}
+
+\subsection{Conditional integrals}
+Fix the unchanged factors $u$ with total frequency $\Omega$, maximal angle distance $z$, and negative angle sum $Q$. These three numbers are zero for an empty list. For $m$ factors with total angle $Q$ and frequency sum $S$, use $w=\max(z,\max_j|q_j|_{\mathbb T})$ and $D=|\Omega+S|+\delta w$. Integrals below fix a sign branch and use $m-1$ free angles. Write
+\[
+ O_m=\int w/D,\quad O'_m=\int wS^2/D,\quad I_m=\int 1/(wD),\quad
+ I'_m=\int S^2/(wD),\quad J_m=\int 1/D .
+\]
+For $m=1$ these are pointwise expressions. If $p$ unchanged factors remain, $n=p+a$ and the replacement is $a\to b'$, the symbol apart from its row coefficient is
+\[
+ \frac{n!}{p!}2^{-(a+b')/2}\operatorname{Sym}_{p+b'}
+ \int K(t,v) f(u,t)\dd\mu_{a,Q}(t),\qquad
+ K=\begin{cases}-i S(t)/a &\text{input difference},\\
+                   i S(v)/b' &\text{output difference}.\end{cases}
+\]
+Here $t,v$ are the removed and created factors, and $\mu_{a,Q}$ includes counting over signs. The derivative difference on an eigenfactor gives $-i\sigma\omega/\sqrt2$. Average over the differentiated position before taking absolute values. This is the source of the signed sum $S$. The output uses the conjugate factor. Symmetrization contracts both weighted norms. Thus conditional Cauchy--Schwarz bounds the norm by
+\begin{equation}\label{fiber}
+ \frac{n!}{p!}\sqrt{\frac{(p+b')!}{n!}}\,
+ \begin{cases}
+ (\max O_{b'}\max I'_a)^{1/2}/a,\\
+ (\max O'_{b'}\max I_a)^{1/2}/b'.
+ \end{cases}
+\end{equation}
+The maxima may choose different branches at fixed $u$. Summation over changed signs is paid for by $2^{-(a+b')/2}$. Unchanged factors are a common direct integral, with no exponential cost in $p$.
+
+\subsection{Three or more angles}
+Let $h=|Q|_{\mathbb T}$ and restrict three angles to $r_*=\max_j|q_j|_{\mathbb T}\asymp r$ on a dyadic scale. Necessarily $h\le C r$. We first establish
+\begin{equation}\label{area}
+ |\{|\Omega+S|\le u,\ r_*\asymp r\}|
+ \le C r^2\min\{1,(u/r^3)(1+\log^+(r^3/u))\}.
+\end{equation}
+For small $r$ with $h/r$ sufficiently small the logarithm may be omitted.
+
+On representatives set $\tau_j=\sigma_j\operatorname{sgn}q_j$, so $S=2\sum\tau_j\sin(q_j/2)$. Split into smooth pieces up to their one-sided boundaries. At a critical point the three cosines of $\theta_j=q_j/2+\pi\one_{\{\tau_j=-1\}}$ coincide. Four times the Hessian determinant equals $\sum_{i<j}\sin\theta_i\sin\theta_j$. Equal absolute sines make this either $3a^2$ or $-a^2$ with $a=|\sin\theta_i|$. Away from small scales $a$ is bounded below. At small scales mixed $\tau$ give a gradient bounded away from zero. For equal $\tau$ scale $q_j=r a_j$, remove the constant linear sum and divide by $r^3$. The phases converge with three derivatives to a nonzero multiple of $\sum a_j^3$. Their limiting critical points have equal absolute $a_j$ bounded away from zero, again with nonsingular Hessian. Such a triple cannot have a sum much smaller than its largest absolute entry. This gives the improvement when $h/r$ is small.
+
+For the normalized threshold $\eta=u/r^3<1$, cover by finitely many patches with either a large derivative or a locally bi-Lipschitz gradient, uniformly by compactness. Slice directly in the first case. In the second, the part with gradient at most $\sqrt\eta$ has area $O(\eta)$. At gradient size $v\ge\sqrt\eta$ a dyadic piece has diameter $O(v)$ and splits into boundedly many patches where a derivative is bounded below by a constant times $v$. Each contributes $O(v\eta/v)$. Summation proves \eqref{area}.
+
+Write $H_r=1+\log^+(r^2/\delta)$. Integration in level sets gives
+\[
+ J_3(r)\le C\min\{r/\delta,H_r^2/r\}.
+\]
+Indeed use the area bound at $\delta r$, double the threshold to $r^3$ and bound the remaining tail by total area. In small shells with $r\gg h$ use $H_r/r$ for the second term. At $r\asymp 2^l\sqrt\delta$ for $l\ge0$ the bound is $C(1+l)^2 2^{-l}/\sqrt\delta$. Hence
+\begin{equation}\label{tri}
+ J_m\le C/\sqrt\delta\ (m\ge3),\quad I_3\le C\Gamma^2/h^2,\quad
+ O_3\le C\Gamma^2(1+z/h)\quad(h>0).
+\end{equation}
+For $J_m$ condition on the other angles. For $I_3$ sum $J_3(r)/r$ from $r\gtrsim h$. For $O_3$ use $Cr^2/\delta$ below $\sqrt\delta$, and multiply $J_3(r)$ by $C(r+z)$ above it. Only boundedly many shells lie at $r\asymp h$ or at macroscopic scales. Pair these bounds with $I'_1\le h^2/(\delta\max(z,h)^2)$ and $O'_1\le h^2/\delta$. Single-angle replacements under consideration have retained factors, and $h=0$ is null in their integral.
+
+For $m\ge4$ choose three angles including one of maximal size and condition on the others. Their available volume is at most $C^m r^{m-3}$. Summing $C^m r^{m-4}J_3(r)$ yields $I_m\le C^m/\sqrt\delta$. Also $O_m+O'_m+I'_m\le Cm^2/\sqrt\delta$ for $m\ge3$ since $|S|\le mw$ and $w\le\pi$.
+
+\subsection{The two-angle estimate}
+For $q_{1,2}=Q/2\pm x$ with $Q,x\in[-\pi,\pi]$ and $W=\max(h,z)$, $w\asymp W+|x|$. The possibilities for $S$ on the sign pieces are
+\[
+ \pm A\cos(x/2),\quad \pm B\sin(x/2),\qquad
+ A=4|\sin(Q/4)|,\quad B=4\cos(Q/4)\ge2\sqrt2.
+\]
+We need
+\begin{equation}\label{pair}
+ O'_2\le C/\sqrt\delta,\qquad
+ (\max O_2)(\max I'_2)\le C\Gamma/\delta.
+\end{equation}
+For amplitude $a>0$ the length at threshold $u$ is at most $C\min(1,\sqrt{u/a})$ by quadratic behavior at extrema. For $|\Omega|\le a/2$ the small-threshold bound improves to $Cu/a$. Use
+\[
+ \frac{w}{D}\le\frac{\pi}{|\Omega+S|+\pi\delta},\qquad
+ \frac{S^2}{wD}\le 2+2|\Omega|/D,\quad
+ D\gtrsim |\Omega+S|+\delta|\Omega| .
+\]
+For $a\ge1/4$ these length bounds give $O_2,I'_2\le C/\sqrt\delta$, improved to $C\Gamma$ for $|\Omega|\le a/2$ by integrating $u/a$ down to the regularizing scale. In the latter estimate use $(|\Omega|/a)\log(2+a/(\delta|\Omega|))\le C\Gamma$ and take $\Omega=0$ directly.
+
+For $0<A<1/4$ and $|\Omega|\le2A$ the low branch satisfies
+\[
+ O_2\le C\left(\sqrt{\frac W{\delta A}}+\frac\Gamma A\right),\quad
+ I'_2\le C\min\left(\frac{(A/W)^{3/2}}{\sqrt\delta},\frac{A^2}{\delta W}\right).
+\]
+Indeed use the quadratic length estimate with cutoff $\delta W$ for the $W$ part of $w$. For the $|x|$ part change variable using $|S'|\gtrsim A|x|$. For $I'_2$ bound the numerator after division by $w$ by $C A^2/W$, or integrate $C A^2/(\delta w^2)$ directly. Pair the two summands with the two bounds respectively, using $A\lesssim W$. For cross terms the high branch costs $C\Gamma$ and the low branch also satisfies $O_2\le C/\delta$. When $|\Omega|>2A$, the low branch has $I'_2\le C$ and $O_2\le C\min(1/\delta,1/|\Omega|)$. Use the high-branch logarithmic bound for $|\Omega|\le1$, and the bounded low-branch estimate above 1. At $A=0$ the low-branch derivative vanishes. Finally $O'_2\le\pi^2 I'_2$. This proves \eqref{pair}.
+
+\paragraph{Proof of Proposition~\ref{norm}.}
+The factorial costs in \eqref{fiber} are bounded respectively by $Cn^2,n^{j+1},Cn^{j+2}$. The three lowest replacements $1\to3,2\to2,3\to1$ cost at most $C\Gamma/\sqrt\delta$ before factorials. The remaining integral factors are at most $C^{j+1}/\sqrt\delta$. By Lemma~\ref{coeff} the total on degree $n$ is bounded by
+\[
+ \frac{Cn^2}{\sqrt\delta}\left(\Gamma+\sum_{j\ge1}(Cn\epsilon)^j\right)
+\]
+times the input norm, with the series truncated at the available degree. Each output degree has at most three input degrees. This proves both assertions. \hfill$\square$
+
+
+\section{The first return to degree three}
+The uniform estimate loses a logarithm that is avoidable on the initial cubic source. We need two more integral bounds. Use the notation of \eqref{area}, with angles $(t,u,Q-t-u)$, and put $B=(ic(\Omega+S)+\delta w)^{-1}$.
+\begin{lemma}\label{saddle}
+Uniformly in the offset and the fixed signs,
+\begin{align}
+ \int r_*^2/D^2\dd t\dd u&\le C\Gamma/\delta,\qquad
+ \int w^2/D^2\dd t\dd u\le C(\Gamma/\delta)(1+z/h)\quad(h>0),\label{squares}\\
+ h\int\left|\int B(t,u)\dd u\right|\dd t&\le C\Gamma\quad(h>0). \label{signed}
+\end{align}
+\end{lemma}
+\begin{proof}
+On a shell of radius $r$, $m=\max(z,r)$, integration of \eqref{area} gives for the second integral in \eqref{squares} the bound
+\[
+ C\min\left\{r^2/\delta^2,\ \frac m{r\delta}
+ \left(1+\log^+\frac{r^3}{\delta m}\right)\right\}.
+\]
+The logarithm drops out on small shells with $r\gg h$. Sum the first estimate below $\sqrt\delta$ and the second above it. There are $O(\Gamma)$ upper shells, only boundedly many requiring the logarithm. Use $m/r\le C(1+z/h)$. For the first integral decrease the denominator by setting $z=0$. When $h=0$ all small shells have the gradient improvement.
+
+For \eqref{signed} decompose smoothly in the scale of $(\sum_j\omega(q_j)^2)^{1/2}$. Patches with a uniform normalized gradient bound cost at most $C\Gamma/r$ in absolute integral, summable after multiplication by $h$. Near critical points all three angles have distances comparable to $r$, away from cusps, with local charts through the circle seam. Scale by $r$, subtract the constant linear sum in the small equal-$\tau$ case and divide the phase by $r^3$. Denote the resulting phase by $F$ and the constant offset by $\beta$. Outside the integral the factor is $1/(cr)$. Inside, the real part of the denominator is $a W_*$ with $a=\delta m/(cr^3)\gtrsim\delta$ and $W_*\asymp1$. Replace $W_*$ by one. The absolute integral of the error is bounded by
+\[
+ \iint\frac{Ca}{(a+|F+\beta|)^2}\dd t\dd u\le C(1+\log^+(1/a))
+\]
+by the normalized area estimate. This step does not differentiate the maximum defining $w$.
+
+For smooth amplitudes $\psi$ supported in a common bounded interval with uniformly bounded $C^1$ norms, we use
+\begin{align*}
+ \left|\int\frac{\psi(v)\dd v}{a+i(\beta+\ell v)}\right|&\le C/(a+|\ell|),\\
+ \left|\int\frac{\psi(v)\dd v}{a+i(\beta\pm v^2)}\right|&\le C/\sqrt{a+|\beta|}.
+\end{align*}
+For the first inequality, when $|\ell|>a$ subtract the value at the real root in a symmetric neighborhood. The constant has odd imaginary part and bounded real integral after division by $|\ell|$. For a distant root use absolute values. For the second set $l=\sqrt{a+|\beta|}$. The tail $|v|>2l$ costs $C/l$. Rescale the rest by $l$ with a smooth cutoff. If $a/l^2<1/2$ any roots are simple and separated from zero, so a change of variable gives the first inequality. Large $l$ is immediate by the common support bound.
+
+When $F_{uu}\ne0$ at a critical point, expand at the critical curve in $u$ and absorb the square root of the quadratic coefficient into the coordinate. The phase becomes $g(t)\pm v^2$ with $|g''|=|\det F''/F_{uu}|$ bounded below locally. Integrating $(a+|g+\beta|)^{-1/2}$ costs $C(1+\log^+(1/a))$ by the quadratic length bound. When $F_{uu}=0$, $F_{tu}\ne0$. The two inner frequencies have opposite signs and equal first derivatives there. Their angles are negatives on the circle. At the scaled outer coordinate $t_0$ corresponding to $Q$, the inner frequencies cancel identically for all nearby $u$. Thus
+\[
+ F(t,u)=F(t_0,u)+(t-t_0)H(t,u),\qquad |H_u|\gtrsim1,
+\]
+where the first term is constant in $u$. Change variables to $H$ and use the first inequality to obtain $C/(a+|t-t_0|)$, with the same logarithmic integral. These charts can be chosen uniformly by compactness, including the smooth cubic limit at scale zero. Each critical shell costs $C\Gamma/r$. This proves \eqref{signed}. Taking absolute values before the inner integration would lose the cancellation.
+\end{proof}
+
+Write $R_+$ for the first row of the replacement table and $R_-$ for its third row with $j=0$. For any bounded cubic symbol $g$,
+\begin{equation}\label{return}
+ \|R_-B_\delta R_+B_\delta g\|_\infty
+ \le C\Gamma\delta^{-1}\|g\|_\infty .
+\end{equation}
+To see this, fix the two factors $x,y$ retained by the last replacement. Its differentiated angle $Q=-x-y$ has factor bounded by $h$. The intermediate angles are $x,y,t,u,Q-t-u$. If the two factors retained by the first replacement overlap $\{x,y\}$ in one or two positions, relabel the inner three so that the original input is independent of $u$. Its differentiated angle $q$ gives $|\omega(q)B_{\delta,3}g|\le C\|g\|_\infty/\delta$, where subscripts indicate degrees. The newly created and then removed stretch factors have constant basis coefficients. Only $B_{\delta,5}$ depends on $u$, so \eqref{signed} applies. For zero overlap the original retained pair is $t,u$ and $q=-t-u$. Apply Cauchy--Schwarz to $h/D_5$ and $|q|_{\mathbb T}/D_3$. The first bound of \eqref{squares} applies to each, since $h\le3r_*$ in the first triple. This proves \eqref{return}.
+
+\subsection{Source estimates}
+Let $f_0=B_\delta G$, $g_1=Rf_0$, $F_1=B_\delta g_1$. We claim
+\begin{align}
+ \|wf_0\|&\le C\sqrt{\Gamma/\delta},&
+ \|g_1\|_{o,\delta}&\le C\Gamma^{3/2}/\sqrt\delta,\label{one}\\
+ \|wF_1\|&\le C\Gamma/\delta,&
+ \|RF_1\|_{o,\delta}&\le C\Gamma^2/\delta .\label{two}
+\end{align}
+For three angles summing to zero, write $u\le v\le w$ for their ordered distances to zero. Then $|\lambda|\gtrsim uvw$ on every branch. Indeed apply
+$\sin a+\sin b-\sin(a+b)=4\sin(a/2)\sin(b/2)\sin((a+b)/2)$
+to half angles, shifting $a,b$ by multiples of $\pi$ and changing the overall sign. Each factor dominates a constant times the corresponding angle distance. The bounded cubic source therefore satisfies
+\[
+ \|G\|_{o,\delta}\le C\Gamma,\qquad
+ \|wf_0\|^2\le C\int_0^\pi\int_0^\pi
+ \frac{\dd u\dd v}{(uv+\delta)^2}
+ =\frac C\delta\log(1+\pi^2/\delta).
+\]
+For $R_+$, fixing the two retained factors gives $O_3 h^2\le C\Gamma^2 w_{\rm in}^2$ by \eqref{tri}. Here $w_{\rm in}=\max(h,z)$. Hence $\|R_+f_0\|_{o,\delta}\le C\Gamma\|wf_0\|$. The two-to-two replacement costs $C\sqrt{\Gamma/\delta}$ by \eqref{pair}, and the three-to-three one costs $C/\sqrt\delta$ by \eqref{tri}. Since $\|B_\delta\|_{o,\delta\to i,\delta}\le\sqrt2$, this proves \eqref{one}.
+
+For the cubic part of $g_1$ we have the stronger pointwise bound $C/\sqrt\delta$. The three-to-three integral has $|S|/D\le1$ with no retained factor. In the two-to-two integral of $|S|/D$ on a branch of amplitude $a$, use the trivial bound for $|\Omega|>2a$. Otherwise the quadratic length estimate and $D\gtrsim |\Omega+S|+\delta|\Omega|$ cost $C(1+\sqrt{|\Omega|/(a\delta)})$. Treat zero offset or amplitude directly. The preceding cubic integrals now give
+\[
+ \|g_1^{(3)}\|_{o,\delta}\le C\Gamma/\sqrt\delta,\qquad
+ \|wB_\delta g_1^{(3)}\|\le C\sqrt\Gamma/\delta.
+\]
+On this fixed degree the three replacements just estimated give an operator bound $C\Gamma/\sqrt\delta$ without any smallness condition. Thus the cubic contribution to the last bound of \eqref{two} is admissible.
+
+For the quintic part use the second bound of \eqref{squares} and $h^2(1+z/h)\le2w_{\rm in}^2$ to obtain $\|w B_\delta R_+ f_0\|\le C\sqrt{\Gamma/\delta}\|wf_0\|$. Another raising costs at most $C\Gamma\|wF_1^{(5)}\|$. Degree-preserving replacements cost at most $C\sqrt{\Gamma/\delta}\|g_1\|_{o,\delta}$ by \eqref{pair} and \eqref{tri}. Replacements removing at least four factors and lowering the degree cost at most $C\|g_1\|_{o,\delta}/\sqrt\delta$ by the $I_m$ and $O'_{m-2}$ bounds. The remaining three-to-one return uses \eqref{return} and the cubic bound from the supremum norm to the output norm, $C\Gamma$. This proves \eqref{two}.
+
+\section{A finite correction and the low-temperature bound}
+Take $\epsilon$ sufficiently small, $N_*=\lceil L\rceil$, and use
+\[
+ \delta_0=\delta_1=\delta=\epsilon^2 L^{5/3},\qquad
+ \delta_j=B\epsilon^2 L^2(j+1)^4\quad (2\le j<N_*),
+\]
+where $B$ is a sufficiently large absolute constant. These thresholds are nondecreasing, below $1/4$, and $\Gamma_j=\log(2/\delta_j)\le2L$. Starting with $f_0$ above, set
+\[
+ f_{j+1}=-\epsilon B_{\delta_{j+1}}Rf_j,\qquad
+ a_j=\|f_j\|_{i,\delta_j},\qquad f=\sum_{j=0}^{N_*-1} f_j .
+\]
+In particular $f_1=-\epsilon F_1$. By \eqref{one}--\eqref{two} and monotonicity of the output norm,
+\[
+ \|\delta_0 w f_0\|\le C\epsilon L^{4/3},\qquad
+ \|\delta_1 w f_1\|\le C\epsilon L,\qquad
+ a_2\le C\epsilon^2\Gamma^2/\delta\le C L^{1/3}.
+\]
+For $j\ge2$ the highest degree $M_j=3+2j$ satisfies $C_1M_j\epsilon\Gamma_j\le1$. Proposition~\ref{norm} gives
+\[
+ a_{j+1}\le\sqrt2\,\epsilon\|Rf_j\|_{o,\delta_j}
+ \le C\epsilon M_j^2\Gamma_j\delta_j^{-1/2}a_j\le e^{-3}a_j .
+\]
+We used only the decrease of the output norm as the threshold grows. The exact residual is
+\[
+ G-(cL_0+\epsilon R)f
+ =\sum_{j=0}^{N_*-1}\delta_jwf_j-\epsilon R f_{N_*-1}.
+\]
+From $j=2$ on, sum $\sqrt{\delta_j}a_j$ using the geometric bound to obtain $C\epsilon L^{4/3}$. The final term costs at most $C\sqrt L\,a_{N_*-1}$ since $D_{\delta_j}/w\le M_j+3$ on the output degrees. Thus the ordinary norm of the residual is at most $C\epsilon L^{4/3}$.
+
+\paragraph{Passage to actual local polynomials.}
+The multiplier $B_\delta$ need not map ordinary $L^2$ into itself. At each fixed threshold and degree the input norm is equivalent to $\|wf\|$, and the output norm controls the ordinary norm. First restrict to $w\ge1/j'$ and then approximate by symmetrized trigonometric polynomials. The weighted norms give convergence of the generator images in ordinary norm by Proposition~\ref{norm} and $|\lambda|\le D_\delta$. Take the real part and the momentum-odd part of the approximants. The generator reverses momentum parity, so the error against the even source cannot increase. This uses only finitely many approximations at each fixed $\epsilon$.
+
+Return to physical variables using the trial $\sqrt T\epsilon c^{-3}Uf$ on the approximants. Since $\|U\|\le c^{2N_*+5}\le\exp(3\epsilon(2N_*+5)/2)$, \eqref{source} gives
+\[
+ d(T)\le C\sqrt{kT}\,\epsilon^2 L^{4/3}.
+\]
+For $\epsilon$ bounded away from zero increase $C$ using $h_3\le6$. Since $\chi=T\rho_1/k\le T/k$, Proposition~\ref{bridge} now proves Theorem~\ref{target}. \hfill$\square$
+
+
+\section{Why the uniform iteration stops}
+The estimates above regularize selected iterates of one cubic source. We give two reasons why sending the regularization to zero at fixed coupling would require additional information.
+
+\subsection{A single raising step}
+For sufficiently small $\delta>0$, the degree-three to degree-five component satisfies
+\[
+ \|R_{3\to5}\|_{i,\delta\to o,\delta}\ge c_*\Gamma/\sqrt\delta .
+\]
+Set $a=\sqrt\delta$ and take the cubic symbol one on $q_1,q_2\in[a,1.1a]$, $q_3=-q_1-q_2$, $\sigma_i=\operatorname{sgn}q_i$, and its permutations, and zero elsewhere. Its input squared norm is $O(a^6)$ since $\lambda=O(a^3)$ and the area is $O(a^2)$. Keep the first two factors and use the new angles
+\[
+ v,\ t,\ -q_1-q_2-v-t,\qquad
+ 64a\le t\le1/4,\quad 8a\le v\le t/4
+\]
+with the same sign convention. Only the first two factors can be retained. The output modulus is $3c^{-3}\omega(q_3)/40$, by the symmetrization over ten possible pairs. On this region $w\asymp t$ and $|\lambda|\le Cvt^2$ by pairing the last two sines and subtracting the linear terms. Thus $w/D_\delta\ge c_*/(vt)$. The output squared norm is at least
+\[
+ c_* a^4\int_{64a}^{1/4}\frac{\dd t}{t}\int_{8a}^{t/4}\frac{\dd v}{v}
+ \ge c' a^4\Gamma^2 .
+\]
+Conjugate reflection and projection to odd momentum parity preserve the lower bound up to constants, since the added branches cannot match the two retained signed angles there.
+
+\subsection{A two-step obstruction}
+Let $\mathcal P_3$ project to total degree three and $E$ to even momentum parity. Define
+\[
+ H_0=\mathcal P_3R_-B_\delta R_+B_\delta\mathcal P_3,\qquad
+ H=\mathcal P_3R B_\delta R B_\delta\mathcal P_3 .
+\]
+\begin{proposition}
+For $H'=H_0,H$ and either the supremum norm on cubic symbols or the output norm, uniformly in $0<\epsilon<1/4$ and sufficiently small $\delta$,
+\[
+ \|EH'E\|\ge c_*\Gamma/\delta .
+\]
+\end{proposition}
+\begin{proof}
+Let $x=1/4$, $y=\delta^3$, $\eta=\delta^4$. Take the indicator $g$ of the total-angle-zero patch within $\eta$ in each coordinate of $(x,y,-x-y)$ with signs $(+,+,-)$. Include all permutations, conjugate reflections $(q,\sigma)\mapsto(-q,-\sigma)$ and momentum reversals $(q,\sigma)\mapsto(q,-\sigma)$. On the original patch $w_3\asymp1$ and $|\lambda_3|\le C\delta^3$, so the restricted inverse has $\Re B_{\delta,3}\gtrsim1/\delta$ and $|\Im B_{\delta,3}|\le C\delta$.
+
+When both replacements retain the same two factors, the removed angle and its input sign are fixed. With $d_n=\rho_n/n$ the sum of these terms is
+\begin{align*}
+ -\tfrac38 d_1d_2d_3 B_{\delta,3}(q,\sigma)g(q,\sigma)
+ \sum_{i=1}^3\omega(q_i)^2
+ \sum_{\sigma_t,\sigma_u,\sigma_v}
+ \int B_{\delta,5}(q_{\widehat i},t,u,q_i-t-u)\dd t\dd u .
+\end{align*}
+The notation $q_{\widehat i}$ retains the two other signed angles. The raising and lowering scalar factors, excluding signed frequencies, are $3ic^{-3}/40$ and $5ic^3d_1d_2d_3$, respectively. The latter uses $(5!/2!)2^{-2}/3=5$. Also $d_n^{-1}\le1+3n\epsilon$. All integrals have nonnegative real part and modulus at most $C/\delta$ since a retained angle is macroscopic.
+
+Take $i=3$, $t,u$ close to $q_3$ in a fixed square and the inner signs given by their angles. For $s_0(q)=2\sin(q/2)$,
+\[
+ |s_0(t)+s_0(u)+s_0(q_3-t-u)-s_0(q_3)|
+ \le C|t-q_3||u-q_3|.
+\]
+The expression vanishes on both central lines and has bounded mixed derivative. On the subset where the product is at most $\delta$, of area at least $c_*\delta\Gamma$, the real part of the inner inverse is at least $c_*/\delta$. The entire diagonal term thus has real part at most $-c_*\Gamma/\delta$ after adjusting constants. The two imaginary parts contribute only $O(1)$.
+
+If at most one original factor survives, one integrated angle must fall in a union of intervals of length $O(\eta)$. Its marginal Haar measure has this order even for the dependent angle. The differentiated input inverse costs at most $C/\delta$, and the intermediate quintic retains a macroscopic angle from the original pair. The total off-diagonal cost is $O(\eta/\delta^2)$, including the four-to-two and five-to-three replacements. In a pair of degree-preserving steps each differentiated inverse costs $C/\delta$ and an integrated input angle is again restricted to the small intervals. These exhaust the alternatives. Reversing all signs conjugates the multipliers, so taking the output even part retains the negative real part. The same bound holds on every copy of the patch. Taking either norm proves the assertion.
+\end{proof}
+
+A contraction based solely on $\epsilon^2\|EHE\|\ll1$ would therefore require $\delta\gtrsim\epsilon^2\log(2/\delta)$. The patch narrows with $\delta$. The result neither forces the fixed source to concentrate on it nor rules out cancellation in the inverse of the signed return operator. This is the remaining distinction between a low-temperature lower bound and divergence at one fixed temperature.
+
+\section*{Materials and contributions}
+The argument uses equilibrium identities, with no fitted scattering rate or measured time tail.
+
+\noindent Zhonghan Wang conceived and led the research, defined the objectives and verification standards, reviewed and verified the arguments and results, and takes full responsibility for the manuscript. AI assistance (OpenAI Codex) was used for mathematical derivation, literature checking, numerical and symbolic calculations, drafting, and internal verification. Independent cross-model verification and prior-art checking were conducted using Google Gemini.
+\begin{thebibliography}{9}
+\bibitem{pc} T. Prosen and D. K. Campbell. Momentum conservation implies anomalous energy transport in 1d classical lattices. \href{https://arxiv.org/abs/chao-dyn/9908021}{arXiv:chao-dyn/9908021}.
+\bibitem{ls} J. Lukkarinen and H. Spohn. Anomalous energy transport in the FPU-beta chain. \href{https://arxiv.org/abs/0704.1607}{arXiv:0704.1607}.
+\bibitem{sp} H. Spohn. Nonlinear fluctuating hydrodynamics for anharmonic chains. \href{https://arxiv.org/abs/1305.6412}{arXiv:1305.6412}.
+\bibitem{vw} K. Vassilev and B. Wu. Rigorous derivation of the wave kinetic equation for full $\beta$-FPUT system. \href{https://arxiv.org/abs/2605.19308}{arXiv:2605.19308}.
+\end{thebibliography}
+\end{document}

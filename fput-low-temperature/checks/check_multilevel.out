@@ -1,0 +1,6 @@
+Section 3 rational polynomial and falling-factorial identities pass (3 formal recurrences through order 10)
+Section 4 derivative sums on eigenvectors, max absolute discrepancy 1.8184e-15
+the two-angle bound sample delta=0.125; max delta*O2*I2prime/log=1.2296 at p,z,Omega=(2.5, 0, 2.340389091761849)
+the two-angle bound sample delta=0.03125; max delta*O2*I2prime/log=1.1139 at p,z,Omega=(2.5, 0, 2.340389091761849)
+the two-angle bound sample delta=0.0078125; max delta*O2*I2prime/log=0.89788 at p,z,Omega=(2.5, 0, 2.340389091761849)
+the two-angle bound sample delta=0.00195312; max delta*O2*I2prime/log=0.69416 at p,z,Omega=(2.5, 0, 2.340389091761849)

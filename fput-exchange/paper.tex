@@ -1,0 +1,370 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,microtype}
+\usepackage{xcolor,fancyhdr}
+\usepackage[unicode,breaklinks=true,colorlinks=true]{hyperref}
+\definecolor{deep}{HTML}{173F50}
+\definecolor{accent}{HTML}{00676D}
+\hypersetup{linkcolor=deep,urlcolor=accent,citecolor=accent,pdfauthor={Zhonghan Wang},pdfsubject={Anomalous heat transport in a quartic chain with momentum exchange}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep} Zhonghan Wang}
+\fancyhead[R]{\small\sffamily\color{deep} TRANSPORT AND EQUILIBRIUM}
+\fancyfoot[L]{\footnotesize\sffamily\color{deep} Zhonghan Wang\enspace$\cdot$\enspace 30 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\papertitle}[2]{%
+\hypersetup{pdftitle={#1}}%
+\thispagestyle{plain}\noindent{\sffamily\small\bfseries\color{accent} TRANSPORT AND EQUILIBRIUM\hfill PREPRINT}\par
+\vspace{5pt}\hrule\vspace{14pt}
+\noindent{\LARGE\bfseries\color{deep}\raggedright #2\par}
+\vspace{12pt}\noindent{\large Zhonghan Wang}\hfill{\small 30 December 2026}\par
+\vspace{4pt}}
+\begin{document}
+\papertitle{A five-twelfths lower bound for heat transport in a quartic chain with momentum exchange}{A five-twelfths lower bound for heat transport in a quartic chain with momentum exchange}
+\begin{abstract}
+We study a zero-tension quartic chain with independent exchanges of adjacent momenta at a fixed positive rate. For the Laplace transform of the equilibrium mechanical energy-current correlation per site, the thermodynamic limit satisfies $c s^{-5/12}\le K_\nu(s)\le C s^{-1/2}$ at small frequency. The lower bound excludes a $2/5$ power even with a slowly varying multiplier in this model. A local stress decomposition leaves a force coupled to the energy fluctuation. We cancel this term by solving a discrete equation in two relative positions and estimating the current produced at the energy site. On product rings, at times comparable to the circumference, the normalized integrated-current variance grows at least as $N^{13/34}$. No estimate here is uniform as the exchange rate vanishes.
+\end{abstract}
+\section{The chain and the result}
+The difficulty with a nonlinear force is visible already in a quadratic test of a current resolvent. A long average of stretch removes the linear force, but its derivative still multiplies a local nonlinear stress. Dividing the variance of this error by the frequency loses the gain from averaging. We show how to preserve the current overlap while reducing this cost. Two distances are needed because the energy factor produced by the first correction is itself transported.
+
+Let $r_i=q_{i+1}-q_i$ and $p_i$ denote stretch and momentum on a ring of $N$ sites. We use unit masses and fix $k,b,T,\nu>0$. Put
+\[
+ V(r)=kr^2/2+br^4/4,\quad F=V',\quad e_i=p_i^2/2+V(r_i),\quad \bar e_i=e_i-\E e_i.
+\]
+The equilibrium law is the product of $Z^{-1}\exp(-e_i/T)\dd r_i\dd p_i$. Total stretch is conserved and random. Periodicity applies to stretches and momenta, with $q_{i+N}=q_i+\sum_{j=1}^N r_j$. With indices taken modulo $N$, define
+\begin{align*}
+ Ar_i&=p_{i+1}-p_i,& Ap_i&=F_i-F_{i-1},& F_i&=F(r_i),\\
+ Ae_i&=J_{i-1}-J_i,& J_i&=-p_{i+1}F_i,&
+ \mathcal L&=A+\nu S,\\
+ S u&=\sum_i [u(r,p^{i,i+1})-u(r,p)] .
+\end{align*}
+Here $A$ is a derivation and $p^{i,i+1}$ interchanges two entries. The complete dynamics conserves stretch, momentum and energy. We study the mechanical part $J=J_0$. With $\mathcal J=\sum_i J_i$, set
+\[
+ K_{N,\nu}(s)=\frac1{NT^2}\int_0^\infty e^{-st}\E[\mathcal J(t)\mathcal J(0)]\dd t,\qquad
+ K_\nu(s)=\lim_{N\to\infty}K_{N,\nu}(s).
+\]
+\begin{theorem}\label{main}
+There are positive constants depending only on $k,b,T,\nu$ such that, for all sufficiently small $s>0$,
+\[
+ c_*s^{-5/12}\le K_\nu(s)\le
+ \frac{\E F^2}{T\sqrt{s(s+4\nu)}}.
+\]
+For $t/N$ in a fixed compact subinterval of $(0,\infty)$ the product rings satisfy
+\[
+ c_* N^{13/34}\le
+ \frac1{2NT^2t}\E\left(\int_0^t\mathcal J(v)\dd v\right)^2
+ \le C_* N^{1/2}
+\]
+for large $N$, with constants also depending on the subinterval.
+\end{theorem}
+The two exponents in the frequency estimate do not coincide. Nevertheless $5/12-2/5=1/60$, so any $s^{-2/5}$ times a slowly varying function of $1/s$ is too small. The finite-ring observable is a variance in equilibrium. No boundary reservoirs enter this statement.
+
+\paragraph{Comparison with earlier results.}
+Basile, Bernardin and Olla \cite{bbo} studied three-site momentum rotations. Their Theorem 3 gives a one-dimensional finite-size upper bound under two-sided bounds on $V''$. Here $V''=k+3br^2$ is unbounded. We obtain the upper estimate directly in the product state. Bernardin and Gon\c{c}alves \cite{bg} established a superdiffusive lower bound in a different exponential-interaction model with two conserved fields. Hayashi and Olla \cite{ho} consider sound fluctuations in a weakly anharmonic regime. We keep the quartic coefficient fixed. Comparisons with the phonon kinetic equation \cite{ls} and fluctuating hydrodynamics \cite{sp} motivate the question of exponents, but our result does not adjudicate between those descriptions of the deterministic chain.
+\subsection{The order of limits}
+On the ring we sum a density over all translates and take the covariance of the sums divided by $N$. Write this pairing as $(\cdot,\cdot)_N$. Its static limit on local functions is
+\[
+ (u,v)_*=\sum_{j\in\Z}\Cov(u,\tau_j v).
+\]
+We identify densities of zero seminorm, in particular spatial differences. All changes of origin below apply to a whole product inside this quotient.
+
+Here are details justifying the dynamic limit used below. Couple two periodic systems to have identical initial coordinates and identical internal exchange clocks on a common interval. Conditional on all clocks, each marginal preserves the product Gibbs law, also at left limits of jumps. Iterate the integral equation for an interior coordinate difference $m$ times, staying inside the common interval. Initial differences vanish. Each of at most $C^m$ paths has strictly ordered times. A drift step costs at most $C(1+r^2+\tilde r^2)$ for the two coupled stretches, and a jump step has bounded linear coefficients. By the quartic tail, the conditional $L^{2pm}$ norm of a drift coefficient is at most $C_p m^{1/2}$. The final coordinate difference has bounded conditional $L^{2p}$ norm. H\"older's inequality followed by integration over clocks bounds the expected conditional $L^p$ norm by
+\[
+ C_p (C_{p,\nu}t)^m m^{m/2}/m! .
+\]
+Indeed the Poisson factorial moment formula applies even for repeated edges since jump times are distinct. This bound is summable in $m$ on compact time intervals. It passes to local polynomial observables by another H\"older estimate. Comparing the evolved current at distance $j$ with one on a smaller ring using only data disjoint from the initial current gives a summable spatial covariance tail, by taking $m$ proportional to the ring distance. Finally stationarity bounds the per-site total-current covariance uniformly by its static variance. Dominated convergence at each $s>0$ therefore gives the thermodynamic limit before the Abel limit.
+\section{Resolvent estimates}
+Write $D=s-\nu S$ and $\|u\|_\pm^2=(u,D^{\pm1}u)_N$, suppressing $N$ in ordinary norms as well. For a smooth test density $u$,
+\begin{equation}\label{var}
+ \frac{|(J,u)_N|^2}{T^2(\|u\|_+^2+\|Au\|_-^2)}
+ \le K_{N,\nu}(s)\le T^{-2}\|J\|_-^2 .
+\end{equation}
+In fact $w=(D-A)^{-1}J$ satisfies $(J,w)_N=\|w\|_+^2$. Apply weighted Cauchy--Schwarz to $(w,Du+Au)_N$ and use $(u,Au)_N=0$. Pairing with $J$ gives the upper bound. These calculations may first be performed on bounded total energy, where the flow is complete and exchanges are bounded operators, then extended by the resolvent bound and Gibbs integrability. On linear momenta $S$ is the lattice Laplacian. Since the forces are centered and independent, the upper estimate is
+\begin{equation}\label{up}
+ \frac{\E F^2}{TN}\sum_{a=0}^{N-1}\frac1{s+4\nu\sin^2(\pi a/N)}
+ \le C\left(s^{-1/2}+(Ns)^{-1}\right).
+\end{equation}
+Integration in the limit gives the stated constant.
+
+\subsection{Counting and exchange estimates}
+We use $C$ for constants independent of the indicated lengths, $s$ and $N$. For products of centered independent coordinates, expand the translation sums in the covariance. A nonzero pairing requires the same occupied coordinates on both sides. Thus if a list of occupied positions determines the translate and the indices up to bounded multiplicity, the squared norm is bounded by $C$ times the sum of squared coefficients. Split $\bar e$ into centered potential and kinetic terms before using this rule. At a coincident site first subtract any mean of a product. Stretch and momentum are distinct coordinates even at one site.
+
+For a total sum $\sum_e Z_e$ with $Z_e$ odd under exchange on edge $e$, duality gives
+\begin{equation}\label{odd}
+ \left\|\sum_e Z_e\right\|_{-,\mathrm{tot}}^2\le
+ (2\nu N)^{-1}\sum_e\E Z_e^2.
+\end{equation}
+Here the norm uses the total variable with normalization $1/N$. In pairing against a test replace the test by half its difference across $e$ and apply Cauchy--Schwarz. We always collect all terms on one edge before squaring. On bounded total momentum degree, $\|\cdot\|_+^2\le C\|\cdot\|^2$ for $s\le1$. In a Hermite basis an exchange permutes the degrees, and each configuration has only boundedly many active edges.
+
+\begin{lemma}\label{two}
+In momentum space alone, with ordinary unnormalized $L^2$ pairing, for $i\ne j$ and fixed $l$ we have
+\[
+ \|p_i p_j\|_{-,p}^2\le C\log(2/s),\qquad
+ \left\|\sum_{i\ne l} z_i p_i p_l\right\|_{-,p}^2
+ \le C s^{-1/2}\sum_i|z_i|^2 .
+\]
+The first bound also holds for $p_0p_1(p_5^2-T)$. Take $N$ sufficiently large at each fixed $s>0$ as in the proof.
+\end{lemma}
+\begin{proof}
+In the orthonormal basis $p_i p_j/T$, $i<j$, exchange moves two particles subject to exclusion. Restrict the dual energy to an interval of length $R$ containing the two sites. The coordinates $(i,j-1)$ give a triangular lattice domain. Reflect across its diagonal and then across the outside faces into a torus of side comparable to $R$. This multiplies mass and gradient energies by bounded factors. The squared point evaluation costs at most
+\[
+ C R^{-2}\sum_{q}\left(s+\nu\sum_{a=1}^2|1-e^{iq_a}|^2\right)^{-1}
+ \le C\{\log(2/s)+(R^2s)^{-1}\}.
+\]
+Here $q$ runs over the dual torus. Group nonzero modes by the maximum of their two integer frequencies. For the extra quadratic factor, keep its degree-two occupation fixed at 5 and the moving pair to the left of 5, dropping all other edges in the dual estimate. The same reflections work. Take $R$ of order $N$ before passing to the limit at fixed $s$.
+
+For the second bound fix $i<l$ and keep the line $(i,l+j)$ for $0\le j\le\lceil s^{-1/2}\rceil$. Average the initial value over the line and telescope differences back to its start. The squared initial value costs at most $C s^{-1/2}$ times the mass and gradient energy there. For $i>l$ use lines to the left. Within either family the lines are disjoint. Summing and taking the dual proves the claim when the supports and lines fit on the ring.
+\end{proof}
+With stretch coefficients the bounds hold conditionally. In particular, a fixed centered near stretch factor times a separated linear stretch average of squared coefficient norm $O(1/L)$ costs $O(\log(2/s)/L)$ with the first bound. The sum of absolute translated stretch covariances is $O(1/L)$ by matching the near positions and using Cauchy--Schwarz on the outer coefficients. With two distinct stretch positions specifying the origin and one relative index, the line bound can instead be summed in squares over these positions.
+
+
+\section{Separating the energy contribution}
+Let $\chi=\E r^2$, $c^2=T/\chi$, $h=F-c^2r$. Then $\E rh=0$ by integration by parts. Take $f_j=\phi((j+1/2)/L)$ for a smooth even cutoff equal to one on $[-1,1]$ and zero outside $[-2,2]$. Put $d_j=f_j-f_{j-1}$, $R_d=\sum_jd_jr_j$, and use analogous notation for other linear forms. The sequence $d$ is odd, with $a$th differences bounded by $C_a L^{-1-a}$ and support at $L\le |j|\le2L+2$ for integral $L$. In the translation quotient,
+\[
+ (J,p_0R_f)_N=-T^2,\qquad A(p_0R_f)=h_0R_d,\qquad
+ \|p_0R_f\|_+^2\le C(sL+1/L).
+\]
+Indeed the terms $p_0\sum d_jp_j$ and $r_0R_d$ vanish separately by oddness. In the exchange difference the coefficients of the linear momentum field enter through their first differences.
+
+\subsection{Single-site equations}
+For centered $z$ let
+\[
+ \mathcal Tz(r)=T^{-1}e^{V(r)/T}\int_r^\infty z(y)e^{-V(y)/T}\dd y .
+\]
+Then $(F-T\partial_r)\mathcal Tz=z$ and $\E\mathcal Tz=\E(rz)/T$. Define
+\[
+ a=\mathcal T h,\quad B=\mathcal T a,\quad u_0=\E(ra')/T,\quad
+ \mathcal C=\mathcal T(a'-u_0F),\quad v=\mathcal T(V-\E V).
+\]
+In formulas with site subscripts write $C_i=\mathcal C(r_i)$ and similarly for the other functions. The functions $a,\mathcal C$ are even and centered and $B,v$ are odd. Integrating at the two tails shows polynomial growth for all functions and derivatives used below. Write $\beta_1=\E B'$, $\delta_1=\E v'=\Var(V)/T^2$, $K_i=p_i^2-T$, $q_i=K_{i+1}-p_ip_{i+1}$ and $q^-_0=K_0-p_0p_1$. The product rule gives
+\begin{equation}
+\begin{aligned}
+ h_0&=-A(a_0 p_1)+a_0 F_1+a'_0 q_0,\\
+ a_0 F_1&=-A(-B_0p_0 F_1)+B_0 F_{-1}F_1
+                +B'_0 q^-_0 F_1-B_0p_0 A F_1,\\
+ a'_0 K_5&=-A(C_0p_1 K_5)+u_0 F_0 K_5
+                +C_0 F_1 K_5+C'_0 q_0 K_5+C_0p_1 A K_5,\\
+ F_0(V_5-\mathbb E V)&=-A(F_0 v_5 p_6)
+         +(AF_0)v_5 p_6+F_0 v_5 F_6+F_0 v'_5 q_5 .
+\end{aligned}\label{eq49}
+\end{equation}
+Here $AK_5=2p_5(F_5-F_4)$. In the first line move $K_1$ to $K_5$ by exchange differences. In the second, split off $\beta_1 F_1 K_0$, move $K_0$ to $K_5$ and use
+\[
+ F_1K_5=F_0K_5+A(p_1K_5)-p_1AK_5 .
+\]
+In the last line move the mean-coefficient term $\delta_1 F_0 K_6$ to site 5. Consequently, modulo local derivatives, finitely many exchange differences and the distinct-momentum terms of Lemma~\ref{two},
+\begin{equation}\label{six}
+\begin{aligned}
+ h_0&\equiv \eta F_0\bar e_5+
+ B_0F_{-1}F_1+(B'_0-\beta_1)K_0F_1+C_0F_1K_5+C'_0K_1K_5\\
+ &\hspace{16mm}-\eta\big[v_5 F_0F_6+(v'_5-\delta_1)F_0K_6\big],
+ &\eta&=\frac{u_0+\beta_1}{1/2+\delta_1}.
+\end{aligned}
+\end{equation}
+In particular one must retain the centered energy. To check the coefficient use $\E(hrV)=T\E(aV)+T\E(arF)$, $\E(aV)=T^2\beta_1$ and $\E(arF)=T\E(ra')$. The three-site term $C'_0 p_0p_1 K_5$ uses the last assertion of Lemma~\ref{two}. For the other distinct-momentum products the accompanying stretch functions are centered by parity or independence. A single $K_i$ would not satisfy that lemma.
+
+\subsection{A multiscale estimate for the six products}
+Choose the three lengths, rounding $m$ to a power of two, as
+\begin{equation}\label{scales}
+ m\asymp s^{-1/2},\qquad L\asymp s^{-7/12},\qquad n\asymp s^{-5/6}.
+\end{equation}
+We claim that a near correction $G$ can be chosen so that
+\begin{align}
+ h_0R_d&=AG+\eta F_0\bar e_5 R_d+E_{\rm near},\notag\\
+ \|G\|_+^2+\|E_{\rm near}\|_-^2&\le
+ C\left(\frac{\ell^3}L+\frac{\ell^2}{sL^3}+\frac1{sm^2L}\right),\quad
+ \ell=1+\log(2/s). \label{near}
+\end{align}
+Each of the six products has a centered stretch factor $U$ and two factors of type $F$ or $K$. Average the latter in opposite directions. For width $b'$ use normalized triangular weights on $[3b',4b']$ and its reflection about the anchor, of height $O(1/b')$ and first difference $O(1/(b')^2)$. First pass to a fixed width larger than all original offsets, then double to $m$. Move $K$ before $F$. Two $K$ factors move away from each other. With one $K$, move it away from the path needed for $F$. This includes $(B'_0-\beta_1)K_0F_1$, where the two coordinates at 0 are independent.
+
+For clarity denote a doubling width by $w$. The difference between consecutive weights has zero sum, hence a primitive supported on $O(w)$ sites with entries bounded by a constant. The other average has squared coefficient sum $O(1/w)$. We list all costs with the outer factor $R_d$ included.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item For $K$, telescope using the primitive against $K_j-K_{j+1}$. At a fixed edge at most $Cw$ translated anchors contribute. The anchor, other average and outer stretch identify the coordinates up to bounded permutations. Thus \eqref{odd} costs $Cw(1/w)/L$. In particular neighboring translates with different unmatched centered anchors have zero inner product, even when the averaging intervals overlap.
+\item For $F$, the difference is $AP$ for a signed momentum sum with squared coefficients $O(w)$. Extract the derivative of $PUX R_d$ with $X$ the opposite average. Its positive cost is $C/L$. A derivative on $R_d$ replaces its coefficients by first differences and costs $C/L^3$ in ordinary squared norm. A derivative on $U$ gives a momentum difference on the anchor edge, disjoint from $P$ and $X$. The edge fixes the anchor even if $U'$ has a mean. For $X$ an average of forces, a derivative on $X$ gives the analogous edge difference. The squared weights sum to $O(1/w)$, canceling the $O(w)$ from $P$.
+\item For $X=\sum w_j K_j$, use
+\[
+ AX=-2\sum_j w_{j+1}F_j(p_{j+1}-p_j)
+       +2\sum_j(w_j-w_{j+1})F_jp_j .
+\]
+The first term has the preceding edge bound. In the second the two momenta after multiplication by $P$ are on opposite sides. The absolute coefficient sum is $O(w)\sum_j|w_j-w_{j+1}|=O(1)$. For fixed $j$, $U$ and $F_j$ are centered at distinct near sites and $R_d$ is separated. The near pair can match in at most two orders. Lemma~\ref{two} and the triangle inequality cost $C\ell/L$.
+\end{enumerate}
+The first, fixed-width move uses the same estimates with bounded lengths. For two forces the left and right paths start outside the anchor and avoid the other derivative edge. For $K_1K_5$ the paths never cross. The final product of two averages has squared norm $C/(m^2L)$ at most. Only here do we divide this residual by $s$. Collect the extracted derivatives with their signs in $AG$, including those from \eqref{eq49} multiplied by $R_d$. Their additional product-rule terms contain $AR_d=-\sum_j(d_j-d_{j-1})p_j$. Summing the norms over $O(\ell)$ widths proves \eqref{near}.
+
+\section{A discrete equation in two positions}
+Averaging only one force in $F_0\bar e_5R_d$ would leave a single small factor. Instead we move the two acoustic positions together relative to the energy site. For $\mathcal D_i W_{ij}=W_{ij}-W_{i+1,j}$ define
+\begin{equation}
+ \begin{split}
+ H(v)&=\sum_{l\ge0}d_{v-1-2l},\\
+ \Omega_{ij}&=\sum_{l\ge0}d_{i+j-1-2l}
+        \big(\mathbf 1_{\{i-l\le0\}}-\mathbf 1_{\{j-l\le0\}}\big),\\
+ W^0_{ij}&=\Omega_{ij}-\Omega_{i-1,j}.
+ \end{split}\label{eq57}
+\end{equation}
+The sums are pointwise finite. The parity sublattices each have zero sum of $d$, so $H$ is even, supported on $|v|\le2L+4$, with differences of order $a$ bounded by $C_a L^{-a}$. Summing the indicators gives $\Omega_{ij}=H(i-j)-H(i+j)$ for $i>0,j<0$. It vanishes on the axes and for equal signs and is antisymmetric. Consequently $W^0$ is supported in the two regions $i>0,j<0$ and $i\le0,j>0$ with $|i+j|\le2L+6$, $|i-j|\ge L-4$. Set $X^0=\mathcal D_iW^0$. Then
+\begin{equation}
+ \begin{split}
+ W^0_{i,j-1}-W^0_{ij}&=-(W^0_{j,i-1}-W^0_{ji}),\\
+ X^0_{ij}+X^0_{ji}&=\delta_{i0}d_j+\delta_{j0}d_i,\\
+ X^0_{0j}=d_j,\qquad &X^0_{i0}=0 .
+ \end{split}\label{eq58}
+\end{equation}
+The first identity takes the same difference in both variables of an antisymmetric array. For the second, the difference of the two discrete Laplacians on $\Omega$ is $B_{i,j+1}-B_{i+1,j}$ with $B_{ij}=\Omega_{ij}-\Omega_{i-1,j-1}$. Only the zeroth summand in \eqref{eq57} survives in $B$. The axis identity follows from $W^0_{i0}=0$.
+
+For an even smooth cutoff $\zeta$ equal to one on $[-1,1]$ and zero outside $[-2,2]$, put
+\[
+ Z_{ij}=\zeta(i/n)\zeta(j/n),\quad W=ZW^0,\quad
+ X_{ij}=Z_{ij}(X^0_{ij}-\delta_{i0}d_j),\quad
+ \partial_\parallel W_{ij}=W_{i-1,j-1}-W_{ij}.
+\]
+Products of arrays are entrywise. The array $X$ is antisymmetric and zero on the axes. The bounds needed below are
+\begin{equation}
+ \begin{array}{ll}
+ \sum W^2\le C n/L,&
+ \sum X^2\le C n/L^3,\quad |X_{ij}|\le C/L^2,\\
+ \sum|\mathcal D_i W|^2+\sum|\partial_\parallel W|^2
+            \le C(1/L+n/L^3),&
+ \sum_{i\ne 1,\,j\in\Z}|\partial_\parallel W|^2\le C n/L^3 .
+ \end{array}\label{eq59}
+\end{equation}
+Write $X^{\rm far}=X\one_{\{|i|>12,\,|j|>12\}}$ and split it by the sign of $i$ into $X^+$ and $X^-$. Then
+\begin{equation}
+ \sum |X-X^{\rm far}|^2\le C/L^3,\quad
+ \sum|\partial_\parallel X^\pm|^2\le C(n/L^5+1/L^3).
+ \label{eq60}
+\end{equation}
+Indeed there are $O(nL)$ entries. In the open quadrants difference the formula for $H$. The jump from $i=0$ to 1 in $W^0$ is $O(L^{-1})$, while the crossing at $j=0$ costs only $O(L^{-2})$ because the difference of the two $H$ terms vanishes there for every $i$. The subtraction in $X$ removes the entire large jump. Each fixed-width strip contains $O(L)$ entries. Cutting $X$ there costs $O(L\cdot L^{-4})$ in squared differences. Differentiating the outer cutoff costs an extra $O(1/n)$, and $n/L$ tends to infinity.
+
+
+\section{The energy site and the outer stress}
+Let $Q=\bar e_5\sum_{i,j} W_{ij}p_i r_j$. Counting occupied sites gives $\|Q\|^2\le Cn/L$. A coincidence with the energy preserves oddness in the coincident coordinate, while the other acoustic site stays at distance at least $L-4$. Moreover
+\[
+ \|Q\|_+^2\le C(sn/L+1/L+n/L^3).
+\]
+For a fixed exchange edge, first difference $p_i$, obtaining $\mathcal D_iW$. Next difference the energy factor. The contributions at the two endpoints of the edge combine by translation into $\partial_\parallel W$ multiplying the permuted momentum and stretch. Multiplication by a fixed momentum difference or a difference of kinetic energies costs a bounded factor on each bounded Gaussian degree, by Hermite recursion. Apply \eqref{eq59}.
+
+In differentiating $Q$ first hold $Z$ fixed. The momentum products cancel by the first identity of \eqref{eq58}, and the linear part of $F_i r_j$ against $X$ cancels by antisymmetry. Translating the $J_4$ term in $A\bar e_5$ one site gives
+\begin{equation}
+ A Q=F_0\bar e_5 R_d+
+    \bar e_5\sum_{i,j}X_{ij}h_i r_j+
+    J_5\sum_{i,j}(\partial_\parallel W)_{ij} p_i r_j+\mathcal R .
+ \label{eq61}
+\end{equation}
+The cutoff error $\mathcal R$ has $O(nL)$ coefficients of size $O(1/(nL))$ with both acoustic sites at distances of order $n$ on opposite sides. Hence $\|\mathcal R\|^2\le C/(nL)$.
+
+\paragraph{Contact terms.}
+Here $J_5=-p_6 F_5$. On the jump line $i=1$ the two momenta are distinct, and $j$ is far from 5. The point bound of Lemma~\ref{two} costs $C\log(2/s)/L$. On $i=6$ or $j=5$ there are $O(L)$ coefficients of size $O(L^{-2})$. If $p_6^2$ contributes its mean, the stretches at $5,j$ still differ. If $F_5r_5$ contributes its mean, the momenta still differ. Both contacts cannot occur together. This gives ordinary squared norm at most $C/L^3$. On the remaining lines the sites of $F_5$ and $r_j$ determine the translated origin and $j$ up to two choices. Apply the line bound of Lemma~\ref{two} before summing in those positions. The squared negative norm of the current term is at most
+\begin{equation}
+ C\left(\frac{\log(2/s)}L+\frac1{sL^3}+\frac{n}{\sqrt s L^3}\right).
+ \label{eq62}
+\end{equation}
+For the part of the stress term with $X-X^{\rm far}$ the ordinary squared norm is $O(L^{-3})$ by \eqref{eq60}, since multiplying $h_i$ or $r_j$ by a coincident centered energy preserves oddness.
+
+\subsection{Outward momentum sums}
+For $i>12$ and $i<-12$, respectively, take
+\[
+ P_i^+=\sum_{l=1}^m\frac{m+1-l}{m}p_{i+l},\qquad
+ P_i^-=-\sum_{l=1}^m\frac{m+1-l}{m}p_{i+1-l}.
+\]
+Thus $AP_i^\pm=\bar F_i^\pm-F_i$ where $\bar F_i^\pm=m^{-1}\sum_{l=1}^mF_{i\pm l}$. In each half write $P_i$ for the chosen sum. Put
+\[
+ U^\pm=\sum_{i,j}X^\pm_{ij}a_iP_i r_j\bar e_5,\qquad
+ A(a_iP_i)=-h_i+a_i\bar F_i+a'_i\{(p_{i+1}-p_i)P_i-T\}.
+\]
+Adding $U^++U^-$ to $Q$ cancels the far stress. Since $a_i,r_j,\bar e_5$ are centered at distinct sites and $P_i$ avoids site 5, the positive squared norm of $U^\pm$ is at most $Cm\sum|X^\pm|^2$. The averaged force costs at most $C\sum|X^\pm|^2/m$ in ordinary squared norm.
+
+For positive $i$ write $p[l]=p_{i+l}$, $K[l]=K_{i+l}$ and $w_l=(m+1-l)/m$. The identity
+\begin{equation}
+ \begin{split}
+ (p[1]-p[0])P_i-T={}&
+     m^{-1}\sum_{l=1}^m\{K[l]-p[0]p[l]\}\\
+  &+(p[1]-p[0])\sum_{l=2}^m w_l p[l]\\
+  &+\sum_{l=1}^{m-1}(1-l/m)
+       \{p[l]^2-p[l+1]^2-p[0](p[l]-p[l+1])\}.
+ \end{split}\label{eq63}
+\end{equation}
+has a reflected form for negative $i$, by interchanging the two endpoints and reversing the direction. The first line costs $C\sum |X^\pm|^2/m$ in ordinary squared norm, using $\E a'=0$. The other lines are exchange differences. On the second line the edge fixes the physical site $i$ relative to the translate, and the external momentum has at most $m$ positions. On the third line the edge allows at most $m$ offsets. The centered factors $a'_i,r_j,\bar e_5$ recover their physical sites up to bounded multiplicity and determine the offset once the edge is given. The kinetic part of $\bar e_5$ is separated from these momenta. Thus \eqref{odd} costs $Cm\sum|X^\pm|^2$.
+
+The derivative of $r_j$ is an exchange difference disjoint from $P_i$ and site 5, at the same cost. For $A\bar e_5$, translate $J_4$ to $J_5$, including the whole outward sum in the translation. The coefficient becomes $\partial_\parallel X^\pm$. Three distinct centered stretch factors $a_i,r_j,F_5$ recover the positions. The pair $P_i p_6$ contains no square and the line estimate costs $Cm s^{-1/2}(n/L^5+1/L^3)$. Combining with \eqref{eq60}, the total cost for the far stress is bounded by
+\begin{equation}
+ C\left[
+   \left(m+\frac1{s m}\right)\frac{n}{L^3}
+           +\frac m{\sqrt s}\left(\frac n{L^5}+\frac1{L^3}\right)
+    \right].
+ \label{eq64}
+\end{equation}
+
+\section{Proof of Theorem~\ref{main}}
+Use $u=p_0R_f-G-\eta(Q+U^++U^-)$. The near terms contain a separated outer stretch and a local momentum factor far from it, so have zero pairing with the current. In $Q$, even after a coincidence with the energy site the two odd factors are separated. In $U^\pm$ the centered factors are separated and the additional momentum avoids the energy. Thus $(J,u)_N=-T^2$. By \eqref{near}, \eqref{eq59}, \eqref{eq61}, \eqref{eq62} and \eqref{eq64}, the cost in \eqref{var} is at most a constant times
+\begin{equation}
+ \begin{aligned}
+ &sL+\frac{\ell_s^3}{L}+\frac{\ell_s^2}{s L^3}+\frac1{s m^2 L}
+      +\frac{s n}L+\frac1{s n L}+\frac{n}{\sqrt{s} L^3}\\
+ &\quad+\left(m+\frac1{s m}\right)\frac n{L^3}
+            +\frac m{\sqrt s}\left(\frac n{L^5}+\frac1{L^3}\right),
+       \qquad \ell_s=1+\log(2/s).
+ \end{aligned}\label{eq65}
+\end{equation}
+In order, the powers of $s$ after \eqref{scales}, omitting logarithms, are
+\[
+ (5,7,9,7,9,5,5,5,5,13,9)/12 .
+\]
+Both logarithmic terms have slack. The three costs $sL$, $1/(snL)$ and $n/(\sqrt{s}L^3)$ balance. The last two arise from truncating the two-position solution and transporting the energy site. This proves the frequency bound. The line estimate and the exchange differences in \eqref{eq63} both require positive exchange rate.
+
+\subsection{The finite ring}
+Let $\mu=1/t$ and $x=a\mu^{18/17}$ for fixed small $a>0$. The longest support is $O_a(N^{15/17})$, the lines in Lemma~\ref{two} need only $O(x^{-1/2})$ sites, and reflection on intervals of length $\lfloor N/3\rfloor$ costs at most $C(\log(2/x)+1/(N^2x))$. Thus $K_{N,\nu}(x)\ge c x^{-5/12}$ with no infinite-volume substitution.
+
+By stationarity the real total current has a nonnegative symmetric spectral measure $\rho_N$ with the factor $1/(NT^2)$ included. The Abel kernel is $x/(x^2+\omega^2)$ and the variance kernel is $(1-\cos(\omega t))/(t\omega^2)$. The latter is bounded above by a constant times the Abel kernel at $\mu$, giving the upper bound by \eqref{up}. The converse comparison fails at zeros of the cosine difference. Instead, the part of $K_{N,\nu}(x)$ on $|\omega|>\mu$ is bounded by
+\[
+ 2(x/\mu)K_{N,\nu}(\mu)\le Ca\mu^{-15/34}\le \tfrac12 c x^{-5/12}
+\]
+for $a$ small enough. Consequently $\rho_N([-\mu,\mu])\ge c' x^{7/12}$. On this interval the variance kernel is at least $c''/\mu$, proving the lower estimate since $x^{7/12}/\mu=a^{7/12}\mu^{-13/34}$. \hfill$\square$
+
+\section{Other conservative perturbations}
+\paragraph{Three-site rotations.}
+For $S_{\rm rot}=\frac16\sum Y_i^2$, where $Y_i$ rotates a consecutive triple about $(1,1,1)$ at angular speed $\sqrt3$, condition on the sum and sum of squares of the triple. The law is uniform on a circle. The squared difference under a transposition is bounded in mean by four times the conditional variance, hence by a constant times the angular Dirichlet form. Summing gives $-S_{\rm rot}\ge c(-S)$, enough for all inverse costs. For a positive cost on fixed momentum degree, the sum of the squared angle derivatives is bounded by a constant times the ordinary squared norm. Indeed each triple derivative annihilates the vacuum on that triple, has bounded norm on the fixed degrees, and each occupation pattern meets only boundedly many active triples. For $p_0R_f$ and $Q$, which also require gradient gains, use the rotation's product rule. The linear momentum part gives differences of its three coefficients. For the energy part use $\sum_{a=i}^{i+2}Y_i p_a^2=0$ and difference the translated coefficients, giving at most two consecutive diagonal differences of $W$. Multiplication by the local quadratic factors is bounded at fixed degree. Thus the same powers, with possibly different constants, hold for the product-ring variance and the thermodynamic lower and upper limits of the ring resolvents. This argument does not require constructing an infinite-volume rotational process.
+
+\paragraph{A rate comparison.}
+We record a restricted extension that needs no long-range paths. Let the rate on an adjacent pair be $c(\delta)+\gamma$, with $c$ measurable, even, bounded and nonnegative, $\delta=p_{i+1}-p_i$, and $0\le\gamma\le\gamma_0<\infty$. Denote the generator of these exchanges by $S_{c,\gamma}$. For $\delta\sim\mathcal N(0,2T)$ set
+\[
+ M=1+\E\frac{\delta^2(1+|\delta|)^{2d-2}}{s+\gamma+c(\delta)}.
+\]
+For inputs $Y$ of momentum degree at most $d\ge1$, with arbitrary stretch coefficients,
+\[
+ (Y,(s-S_{c,\gamma})^{-1}Y)_N
+ \le C_d M (Y,(sM-S)^{-1}Y)_N.
+\]
+To prove this, project a dual test $V_*$ to degree at most $d$, obtaining $W_*$. For $B_e=\nabla_e W_*$, the exchange difference, conditioning on the outside and the pair sum makes $B_e$ an odd polynomial in $\delta$. Equivalence of norms on this finite-dimensional Gaussian polynomial space gives $\E[B_e^2/(s+\gamma+c_e)]\le C_d M\E B_e^2$. In $\sum_e\E B_e\nabla_e V_*=\sum_e\E B_e^2$ project the other difference only in the outside momenta to degree at most $d$. This contraction commutes with the weight. The sum of its unweighted squared norms is bounded by $8(d+2)\E V_*^2$, since a surviving occupation pattern touches at most $2(d+2)$ active edges. Weighted Cauchy--Schwarz followed by duality gives the claim. If $M$ stays bounded for all degrees used above the same estimates follow on rings. We make no claim of a uniform bound for arbitrary degenerate rates.
+
+\section*{Materials and contributions}
+The proof uses equilibrium moments and finite-ring estimates. No measured current tail is an input.
+
+\noindent Zhonghan Wang conceived and led the research, defined the objectives and verification standards, reviewed and verified the arguments and results, and takes full responsibility for the manuscript. AI assistance (OpenAI Codex) was used for mathematical derivation, literature checking, numerical and symbolic calculations, drafting, and internal verification. Independent cross-model verification and prior-art checking were conducted using Google Gemini.
+\begin{thebibliography}{9}
+\bibitem{bbo} G. Basile, C. Bernardin and S. Olla. Thermal conductivity for a momentum conserving model. \href{https://arxiv.org/abs/cond-mat/0601544}{arXiv:cond-mat/0601544}.
+\bibitem{bg} C. Bernardin and P. Gon\c{c}alves. Anomalous fluctuations for a perturbed Hamiltonian system with exponential interactions. \href{https://arxiv.org/abs/1205.1879}{arXiv:1205.1879}.
+\bibitem{ho} K. Hayashi and S. Olla. Nonlinear fluctuations for a chain of weakly anharmonic oscillators with stochastic perturbation. \href{https://arxiv.org/abs/2510.12922}{arXiv:2510.12922}.
+\bibitem{ls} J. Lukkarinen and H. Spohn. Anomalous energy transport in the FPU-beta chain. \href{https://arxiv.org/abs/0704.1607}{arXiv:0704.1607}.
+\bibitem{sp} H. Spohn. Nonlinear fluctuating hydrodynamics for anharmonic chains. \href{https://arxiv.org/abs/1305.6412}{arXiv:1305.6412}.
+\end{thebibliography}
+\end{document}

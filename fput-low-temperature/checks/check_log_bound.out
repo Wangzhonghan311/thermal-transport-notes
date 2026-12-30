@@ -1,0 +1,5 @@
+Exact integer series cancel every lower-order term of the coefficient bound through j=14.
+a=2^-12  sample lower-region quotient *sqrt(delta)/Gamma = 0.008110937
+a=2^-16  sample lower-region quotient *sqrt(delta)/Gamma = 0.01142994
+a=2^-20  sample lower-region quotient *sqrt(delta)/Gamma = 0.01337681
+a=2^-24  sample lower-region quotient *sqrt(delta)/Gamma = 0.01492436
