@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,microtype}
+\usepackage{xcolor,fancyhdr}
+\usepackage[unicode,breaklinks=true,colorlinks=true]{hyperref}
+\definecolor{deep}{HTML}{173F50}
+\definecolor{accent}{HTML}{00676D}
+\hypersetup{linkcolor=deep,urlcolor=accent,citecolor=accent,pdfauthor={Zhonghan Wang},pdfsubject={Equilibrium density correlations for exclusion with fixed random rates}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep} Zhonghan Wang}
+\fancyhead[R]{\small\sffamily\color{deep} TRANSPORT AND EQUILIBRIUM}
+\fancyfoot[L]{\footnotesize\sffamily\color{deep} Zhonghan Wang\enspace$\cdot$\enspace 31 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\hypersetup{pdftitle={Which density-dependent diffusivities can a single exclusion medium realize?}}
+\begin{document}
+\thispagestyle{plain}\noindent{\sffamily\small\bfseries\color{accent} TRANSPORT AND EQUILIBRIUM\hfill RESEARCH NOTE 1.0}\par
+\vspace{5pt}\hrule\vspace{14pt}
+{\LARGE\bfseries\color{deep}\raggedright Which density-dependent diffusivities can a single exclusion medium realize?\par}
+\vspace{12pt}\noindent{\large Zhonghan Wang}\hfill{\small 31 December 2026}\par
+\begin{abstract}
+Consider a line of sites with at most one particle per site. Each bond exchanges its endpoints at a positive rate that depends on a fixed random table and a few nearby occupations. We characterize the diffusivities seen in equilibrium density correlations as the Bernoulli density varies. With rates bounded above but allowed to approach zero, the possible curves are exactly the bounded nonnegative upper semicontinuous functions. A single stationary, exponentially mixing law of tables realizes each entire curve, with observation radius three. The construction prices a rare group of bonds through two competing majority events. A correction in the orthogonal expansion of the current preserves the leading constant. The result concerns diffusive time and fixed-density quenched limits.
+\end{abstract}
+
+\section{Question and statement}
+One example gives the scope of the question. Can a fixed random medium have positive diffusivity at every rational density and zero diffusivity at every irrational density? The answer below is yes. Reversing the two sets is impossible. These are statements about limits at each prescribed density, with no test for rationality at finite precision.
+
+Write $E=E_p$ for Bernoulli product expectation (including the stationary dynamics in time correlations) at $0<p<1$, $\chi=p(1-p)$ and $Z_j=(\eta_j-p)/\sqrt\chi$. A stationary ergodic environment, with expectation $\EE$, assigns to each edge $i=(i-1,i)$ a table $0<c_i\le C$. The rate reads only occupations within a fixed distance of the edge and excludes its two endpoints. Each table is strictly positive on every pattern. The same environment law is used at every density. The exchange generator sums $c_i(\eta)[F(\eta^{i-1,i})-F(\eta)]$. Product equilibrium is reversible. Use sites $0,\ldots,n$ with reflecting ends, omitting exterior edges and averaging exterior occupations in remaining rates under the product law. This convention concerns only a bounded number of boundary tables. Put
+\[
+ Y_n(f)=n^{-1/2}\sum_{j=0}^n f(j/n)Z_j .
+\]
+\begin{theorem}\label{thm}
+For each fixed $p$, almost surely in the environment, for smooth $f,g$ and $t\ge0$,
+\begin{equation}\label{cov}
+ E[Y_n(f)(0)Y_n(g)(n^2t)]\longrightarrow
+ \langle f,e^{tD(p)\Delta_{\rm N}}g\rangle_{L^2(0,1)},
+\end{equation}
+where $\Delta_{\rm N}$ is the Neumann Laplacian and $0\le D\le C$ is upper semicontinuous. At $D=0$ the semigroup is the identity.
+
+Conversely, given any upper semicontinuous $d:(0,1)\to[0,1]$ and $C>1$, a single law of tables independent of $p$ gives $D=d$. Radius three suffices. The tables are an exponentially mixing function of independent site marks, with exponentially decaying coding-radius tail. One can also impose, for a prescribed countable family of nonnegative nondecreasing $\Phi=o(u)$ at infinity,
+\[
+ \EE\Phi(1/\min_\eta c_i)<\infty .
+\]
+\end{theorem}
+Time rescaling gives the claim for arbitrary bounded curves. The almost sure set in \eqref{cov} may depend on $p$. No statement about a tagged particle, a nonlinear hydrodynamic limit or the slower time scale at a zero is required.
+
+Related questions have different inputs. Faggionato, Jara and Landim \cite{FJL} study subdiffusive exclusion with random bond conductances. Funaki, Gu and Wang \cite{FGW} develop quantitative homogenization for nongradient exclusion. Nahum \cite{N} constructs gradient models associated with Bernstein polynomials. His subsequent Weierstrass-type result \cite[Theorem 2.8]{NW} realizes positive continuous bounded diffusion coefficients in a hydrodynamic limit. The questions differ in both the observable and the admissible curves. Here we classify equilibrium response in one frozen random medium, including zeros and discontinuities. We allow very small local rates and superpose positive peaks of \emph{resistance}. The construction keeps the range of the occupation dependence fixed even as the peaks narrow.
+
+\section{Two finite resistances}
+Write $D_iF=F(01)-F(10)$ at the two endpoints, with all spectators unchanged. For $a<b$ let $R^-(a,b)$ be defined by
+\begin{equation}\label{minus}
+ (R^-)^{-1}=\min_F\sum_{a<i\le b}E c_i(\ind_{i=a+1}+D_iF)^2 ,
+\end{equation}
+with $F$ depending only on sites strictly between $a,b$. Thus the table in this formula is automatically averaged over unread sites. The equivalent minimum flow cost is $\sum_i E q_i^2/\bar c_i$, where $\bar c_i$ is that average. Each $q_i$ reads only strict interior spectators, with $Eq_i=1$ and $\sum_i E q_i D_i F=0$ for all such $F$. Indeed Cauchy--Schwarz gives weak duality. Multiplying the minimizing residual by $\bar c_i$ gives a flow orthogonal to gradients by first variation. Its means agree by testing each interior occupation, and its first mean is the minimum energy by orthogonality. Normalizing gives equality. Constant unit flow is feasible, and positivity makes the minimum energy positive.
+
+Define
+\begin{equation}\label{plus}
+ R^+(a,b)=\min_q\left\{\sum_{a<i\le b}E(q_i^2/c_i):
+ \sum_{a<i\le b}q_i(Z_i-Z_{i-1})=Z_b-Z_a\right\},
+\end{equation}
+where $q_i$ may read all spectators in $[a,b]$, and the constraint holds configuration by configuration. Pairing the constraint with partial sums of $Z$ gives $E q_i=1$. Use
+\begin{equation}\label{parts}
+ E[F q_i(Z_i-Z_{i-1})]=\sqrt\chi E q_iD_iF .
+\end{equation}
+Projecting flows to interior spectators of a subinterval preserves its open constraints and lowers cost by conditional Cauchy--Schwarz. Consequently $R^-\le R^+$, $R^-$ is superadditive and $R^+$ is subadditive by concatenation. In particular $R^-\ge(b-a)/C$. Set
+\begin{equation}\label{rstar}
+ R_*=\sup_{h\ge1}\EE R^-(0,h)/h,\qquad D=1/R_*,
+\end{equation}
+with $1/\infty=0$. For fixed tables the finite minimum in \eqref{minus} depends continuously on $p$ in the open interval, since its quadratic part is positive definite modulo constants. Fatou's lemma gives lower semicontinuity of $R_*$ and hence the asserted upper semicontinuity of $D$.
+
+\subsection{A stationary flow}
+The superadditive ergodic theorem applied to $R^-$ gives $R^-(0,n)/n\to R_*$ almost surely if $R_*<\infty$. For infinite $R_*$ one obtains divergence by averaging disjoint length-$h$ block lower bounds over all $h$ shifts, truncating each resistance first and then taking the truncation and $h$ suprema.
+
+For finite $R_*$ there is a stationary covariant spectator flow with
+\begin{equation}\label{flow}
+ Eq_i=1,\qquad \sum_i E q_iD_iF=0\quad(F\text{ local}),\qquad
+ \EE E[q_i^2/c_i]=R_* .
+\end{equation}
+To see this, average the optimal open flows at edge $i$ over all length-$h$ windows where it lies more than the table range plus one from both ends. The cost of this average in $L^2(\mathrm d\mathbb P\,\mathrm d\mu_p/c_i)$, with $\mu_p$ the product law, is at most $\EE R^-(0,h)/(h-O(1))$ by Jensen and stationarity. Take a weak limit at a reference edge and translate it. For a fixed local test, all but a bounded number of window offsets cancel by the interior constraint, and each remaining term after averaging is $O(h^{-1/2})$ in environment mean by the total expected cost bound. The same applies after multiplying by a bounded environment function. A countable cylinder basis thus gives the constraints almost surely. Weak lower semicontinuity bounds the cost from above by $R_*$, and projection to every open interval gives the converse.
+
+\section{Identification by equilibrium correlations}\label{dynamics}
+Write $L_n$ for the nonnegative generator with time accelerated by $n^2$, so
+$\cE_n(F)=\langle F,L_nF\rangle=n^2\chi\sum_i E c_i(D_iF)^2$.
+We give the energy comparison explicitly since no uniform lower rate is available.
+
+\subsection{Lower bound}
+For bounded $\|F_n\|_2$ and $\cE_n(F_n)$ take a subsequence such that
+$E F_nY_n(g)\to\int Ug$ on smooth tests, using the bounded first-order coefficients. Suppose $R_*<\infty$. We show
+\begin{equation}\label{liminf}
+ \liminf\cE_n(F_n)\ge
+ \sup_{\psi\in C_c^\infty(0,1)}
+ \left(-2\int U\psi'-R_*\int\psi^2\right).
+\end{equation}
+A cut $a$ is good if every table within the range plus two of $a$ has minimum at least $e>0$. Choose $e$ small enough that its indicator $G_a$ has mean $p_0>0$. For $a/n$ in an interior interval containing the support of $\psi$ set
+\[
+ h_a=\frac{G_a}{np_0}\{\psi'(a/n)-d_n\theta(a/n)\},\qquad \sum_a h_a=0,
+\]
+with $\theta$ smooth of integral one supported there. Ergodicity gives $d_n\to0$. Take $k_b$ uniform on good cuts in another interior interval strictly to the right. Both weights are $O(1/n)$ with bounded absolute sums.
+
+For $a<i\le b$ project $q_i$ from \eqref{flow} onto the occupations strictly inside $(a,b)$ and call the result $q_i^{ab}$, zero off the segment. Put $p_i^n=\sum_{a,b}h_a k_b q_i^{ab}$. Then
+\begin{equation}\label{projection}
+ n^{-1}\sum_i E[(p_i^n-\psi(i/n)q_i)^2/c_i]\longrightarrow0 .
+\end{equation}
+Indeed the scalar cumulative weights converge uniformly to $\psi$ by the ergodic theorem and the mesh bound on the weights. At distance greater than $m$ from both cuts, with $m$ larger than the table range plus two, bound the projection error by the error of conditioning on the radius-$m$ neighborhood. The weight $1/c_i$ is measurable there. Its weighted mean square error tends to zero by conditional approximation and integrability in \eqref{flow}, after spatial averaging. Within $m$ of a cut, the absolute weight of involved pairs per edge is $O(m/n)$. Jensen controls their squared errors by a constant times the original local cost, using measurability away from the range and the good-cut bound $1/e$ inside it. Take $n$ large before increasing $m$.
+
+By \eqref{parts} and the interior constraint,
+\[
+ \sqrt\chi\sum_i E q_i^{ab}D_iF_n
+ =E F_n ( Z_b q_b^{ab}-Z_a q_{a+1}^{ab} ).
+\]
+We claim that after averaging and multiplying by $\sqrt n$ this tends to $-\int U\psi'$. Replace the left endpoint coefficient by $E[q_{a+1}\mid\eta_{a+1},\ldots,\eta_{a+m}]$ and similarly on the right. Errors with different left endpoints are orthogonal by the leftmost centered variable. Their squared norm after scaling is bounded by a constant times
+\[
+ n^{-1}\sum_a E\left|E[q_{a+1}\mid\eta_{>a}]-
+ E[q_{a+1}\mid\eta_{a+1},\ldots,\eta_{a+m}]\right|^2 .
+\]
+This follows by nested projection and Jensen. It vanishes in the iterated limit. Use the rightmost variable for the other end. The replaced right terms now cancel exactly.
+
+At the left end the mean-one part gives the desired test plus a first-order term with coefficient $G_a/p_0-1$. The remaining terms have degree at least two in the orthonormal products $Z_A=\prod_{j\in A}Z_j$. For fixed $m$ truncate the centered local coefficient by discarding sites where its conditional $L^2$ norm exceeds a large bound. The discarded sum is negligible by the same orthogonality and ergodicity. The retained functions are bounded since the local state space is finite at fixed $p$.
+
+Here are details of the replacement by zero in pairing with $F_n$. Divide into blocks of $H$ sites, omit terms crossing cuts at squared norm cost $O_m(1/H)$ after normalization, and project each block sum onto its particle number. In degree $j\ge2$ this averages the coefficients over all $j$-subsets. At most $O_m(H)$ bounded coefficients are present, so the projected squared norm per block before normalization is $O_m(H^2/\binom Hj)=O_m(1)$. In degree one the corresponding average is a smooth weight times the block average of $G/p_0-1$, up to $O(H/n)$. Average the bounds over the $H$ shifts. By ergodicity and the mean ergodic theorem the spatial mean square of these block averages tends to zero as $n\to\infty$ then $H\to\infty$.
+
+For fixed $H$ discard blocks with minimum rate below $e'>0$ on an internal edge. Their contribution in squared norm is controlled by their frequency times a fixed constant and vanishes as $e'\downarrow0$ after the spatial limit. On remaining blocks condition on the exterior and particle number. Adjacent exchanges connect each sector, hence the finite uniform sector measure has a Poincar\'e bound with constant depending only on $H,e',p$. Cauchy--Schwarz over disjoint blocks bounds the pairing of the normalized conditionally centered sum by $O_{H,m,e',p}(\sqrt{\cE_n(F_n)}/n)$. This proves the claim. All ergodic limits may first be taken for countably many cutoffs, rational intervals and a dense test family.
+
+Finally apply the square inequality
+$\cE_n(F_n)\ge2\sqrt{n\chi}\sum_i E p_i^nD_iF_n-
+ n^{-1}\sum_i E[(p_i^n)^2/c_i]$ and \eqref{projection}. This gives \eqref{liminf}, equal on its right to $D\int |U'|^2$, infinite outside $H^1$. If $R_*=\infty$ use only nonnegativity.
+
+\subsection{Upper bound and semigroup}
+For smooth $u$ split the line into blocks $[a,b]$ of $h$ edges sharing endpoints. Freeze the coefficient of $Z_j$ at $u(b/n)$ for $a<j\le b$, with value $u(a/n)$ at the left anchor. In the normalized sum add on this block
+\[
+ n^{-1/2}\sqrt\chi\,[u(b/n)-u(a/n)]F^{ab},
+\]
+where $F^{ab}$ is a centered minimizer in \eqref{minus}. Use zero instead if any edge table minimum in the block is below $e'$. For fixed $h,e'$ the correctors are bounded by finite-dimensional coercivity. Their supports are disjoint and their normalized sum has vanishing second moment. The frozen sum converges in norm difference to $Y_n(u)$. Constant extensions on the two incomplete end blocks cost zero. The energy per complete block is
+$n[u(b/n)-u(a/n)]^2$ times its chosen conductance. Average the functions over the $h$ shifts, using convexity of energy. Ergodicity bounds the limiting energy above by
+$h\,\EE[1/R^-(0,h)]\int |u'|^2$
+after $e'\downarrow0$, since the fallback costs at most $C$ before multiplication by the squared step. As $h\to\infty$, dominated convergence applies since $h/R^-\le C$. A diagonal choice gives the upper bound $D\int|u'|^2$.
+
+For $\lambda>0$ minimize
+$\cE_n(F)+\lambda E F^2-2E FY_n(g)$.
+Weak compactness of the first-order coefficients, the lower bound and recovery just proved imply convergence of minima to the continuum minimum with quadratic form $D\int|u'|^2$. Smooth functions are dense in the form domain ($L^2$ when $D=0$). Thus the resolvent quadratic forms converge on $Y_n(g)$ for all $\lambda>0$. Polarize. Products of distinct resolvents are linear combinations of resolvents, repeated factors are uniform limits of such products, and polynomials in $(1+x)^{-1}$ approximate $e^{-tx}$ uniformly on $[0,\infty)$ for $t>0$. This proves \eqref{cov}, with $t=0$ immediate.
+
+\section{Keeping the cost of the background}
+For a fixed uniformly elliptic background $\delta\le c_i\le C$ we need
+\begin{equation}\label{bracket}
+ h^{-1}\EE R^\pm(0,h)\longrightarrow R_*(p)
+ \quad\text{uniformly for }0<p<1.
+\end{equation}
+The issue is to remove random factors multiplying the endpoint variables of an open flow.
+
+Expand the flow \eqref{flow} in the products $Z_A$. A term of $q_i$ with spectator set $A$, $|A|=d-1$, contributes its coefficient times
+$Z_{A\cup\{i\}}-Z_{A\cup\{i-1\}}$ to the divergence. The graph at level $d$ has the $d$-element subsets of $\mathbb Z$ as vertices, with a move of one label by one step to a vacant site as an edge. Equation \eqref{flow} means zero divergence at each vertex. The $d=1$ flow is identically one in coefficient coordinates. At higher levels the squared norm is the sum over rightward edge orbits under translation of the expected squared coefficients, or equivalently the expected sum at one physical edge.
+
+\begin{lemma}
+At every fixed $d\ge2$ the covariant divergence-free flows of finite norm lie in the closed span of translates of finite cycles, summed over all translates with a bounded environment multiplier translated along with each cycle.
+\end{lemma}
+\begin{proof}
+Take a divergence-free $w$ orthogonal to these sums. Pairing with arbitrary bounded multipliers gives zero circulation in environment $L^2$ around each finite loop of the full graph. Let $U$ be the unitary environment shift representing translation by one. For a vertex $v$, let $g(v)$ be the integral along the $d$-step path moving all labels one step right, rightmost first. It is square summable on vertex orbits, since each edge orbit occurs at most $d$ times in these paths (the step number and current configuration recover the start). Zero circulation gives
+\[
+ g(v')-g(v)=(U-I)w(v,v').
+\]
+On orbit representatives the gradient and signed divergence are adjoints, since shift factors on reversed edges are inverse unitaries. Both are bounded by the degree bound $2d$. Thus this gradient is also divergence free and has zero norm. Now $g$ is constant on the full graph and zero by summability over infinitely many vertex orbits. The flow is invariant under $U$, hence deterministic by ergodicity.
+
+In the quotient graph any loop lifts to a path ending at a translate of its starting point, and therefore has integral zero by $g=0$. Thus $w$ is the gradient of a potential on the gap coordinates $\mathbb N_0^{d-1}$. Its energy is equivalent to ordinary nearest-neighbor energy there. Moves add or remove one unit at an end, or transfer one unit between adjacent gaps. Each ordinary increment can be realized by inserting at the first gap and transferring to the desired gap, and each transfer takes two ordinary steps. These bounded paths have bounded multiplicity for fixed $d$.
+
+A finite-energy gradient on this orthant is approximated in energy by gradients of finitely supported potentials. Subtract the mean on $L\le\|x\|_\infty\le2L$ and multiply by a cutoff falling from one to zero across this shell with slope at most $2/L$. The shell variance sum is bounded by $C_d L^2$ times its edge energy. Indeed cover it by the boxes specifying one coordinate in $[L,2L]$ and the others in $[0,2L]$, use the one-dimensional telescoping bound in each coordinate and compare box means on overlaps of fixed relative volume. For one gap a single interval suffices. The error is thus controlled by the energy tail. Since $w$ is orthogonal to all such finite gradients, it vanishes.
+\end{proof}
+
+Truncate the orthogonal expansion and apply the lemma. The costs converge because $1/c_i\le1/\delta$. Keep the constant flow and only whole cycles lying in $[0,h]$. They satisfy \eqref{plus} exactly. For a fixed finite approximation only a bounded number of edges near the ends differ from the stationary approximation and their costs are bounded. Taking expectations gives the pointwise upper bound in \eqref{bracket}.
+
+For uniformity use $p=\sin^2\theta$. In product coefficient coordinates the two flow constraint sets are independent of $p$, by \eqref{parts} and the displayed coefficient divergence. Multiplication by a local inverse rate is a diagonal matrix conjugated on its support by tensor products of the single-site orthogonal change of basis with entries $\pm\sin\theta,\pm\cos\theta$. The open version averages the rate before inversion, which adds only a bounded-degree polynomial in $p$ with denominator bounded away from zero upon inversion. Thus the cost operators are uniformly Lipschitz in $\theta$, independently of $h$. Minimizers have ordinary squared norm at most $Ch/\delta$ by the constant competitor. The normalized minima are equi-Lipschitz, proving \eqref{bracket} by a finite net.
+
+\section{A local device with a tunable resistance}
+Independently at every site put an anchor with probability $1/2$ and an independent uniform mark. The distance between successive anchors has probability $2^{-l}$ at $l\ge1$ and mean two. Begin with all rates $C>1$. In a new layer choose an positive integer $m$ larger than all previous choices, finitely many centers $c\in(0,1)$ with weights $a_c>0$, and large $M$ followed by large $S$. For gaps of length $4m+1$ mark type $c$ with conditional probability $2^{4m+1}2a_c e^{-S}$, using the left anchor's uniform mark. The sum is at most one for sufficiently large $S$. The number of type-$c$ starts per unit length has expectation $a_c e^{-S}$. Previously used lengths are untouched. Write $W=M e^S$.
+
+Inside a marked gap concatenate $m$ four-edge cells $(A,u,v,z,B)$ sharing end sites, followed by one terminal edge. Write the same letters for occupations. Let
+\[
+ T_j=\ind_{u+v+z\ge2},\qquad x=r(p)=3p^2-2p^3 .
+\]
+The two inner edges have rate $C$. The left contact is fast when $v=z$. The right contact is fast when $u=v$ and, except in the final cell, $u=T_{j+1}$. Fast means rate $C$, slow means $1/W$. The terminal edge reads only $T_m$, with rates
+\[
+ \lambda_1=e^{-S}c^{-m},\qquad \lambda_0=e^{-S}(1-c)^{-m}.
+\]
+These are between $1/W$ and $C$ for $M\ge1$ and large $S$. No test reads either endpoint of its own edge. Even the next majority test needs only three further sites.
+
+Let $I_b$ indicate that all $T_j=b$. Define
+\begin{equation}\label{peak}
+ H_{m,c}(x)=\frac1{(x/c)^m+((1-x)/(1-c))^m},\quad
+ B=e^S H_{m,c}(x),\quad G=B(\lambda_1 I_1+\lambda_0 I_0).
+\end{equation}
+Then $EG=1$, $0<H_{m,c}\le1$, and $G$ is uniformly bounded in $p,S$ at fixed centers and $m$. Below $K$ can depend on the finite layer data and old ellipticity bound, independently of $p,M,S$.
+
+\subsection{Lower bound on one mark}
+All fast exchanges preserve the majority vector. A disagreement between consecutive majorities closes the corresponding right contact to fast exchanges. Select the first such contact, or the terminal edge if there is no disagreement. In \eqref{minus} take the sum of the centered interior occupations from the first interior site through the left endpoint of the selected edge. When the selection does not change, its increment moves the unit drop to that edge. On slow exchanges the residual is bounded in magnitude by a constant depending on $m$. The terminal endpoints are independent of the majorities, and the terminal edge contributes exactly $1/B$ to the trial energy. Hence
+\begin{equation}\label{lower}
+ R^-_{\rm mark}\ge (B^{-1}+K/W)^{-1}\ge B(1-K/M).
+\end{equation}
+
+\subsection{Routing the flow}
+Let $P,Q$ be the two outer anchors. First construct a flow with divergence $G(Z_Q-Z_P)$. On the terminal edge use $G$, with cost $E[G^2/\lambda_{T_m}]=B$. Between consecutive cell ends send the same spectator flow $G$ by fast paths. When all majorities are zero there is at most one interior particle in a cell. For ends $10$, if the interior is empty, move the left particle through the cell. Otherwise move the interior particle to the right end, bring in the left particle and restore the original interior position. Permutations inside the three sites are free to use at rate $C$. Reverse paths and particle-hole symmetry cover the other cases. Throughout each move the fast conditions hold when the relevant contact is used.
+
+More explicitly, route each virtual endpoint exchange on a configuration with ends $10$ along its chosen path, with signed coefficient $G$ on the oriented physical swaps. The spectators of each physical exchange specify its $10$ configuration uniquely. The product probabilities of all configurations on a path agree by conservation of particle number, so pairing with $D_iF$ telescopes exactly, including at $p$ close to zero or one. Adding the paths and applying \eqref{parts} gives the stated divergence. Their lengths and multiplicities are bounded for fixed $m$. Thus the cost is at most $B+K$.
+
+\subsection{Restoring deterministic end currents}
+Reserve $L$ old edges on each side. Start them at flow one. Expand
+$G-1=\sum_{A\ne\varnothing} b_A Z_A$ on the interior majority sites. The coefficient absolute sum is bounded by fixed dimension and the uniform $L^2$ bound. For $t=1,\ldots,L$ put $l=P-t$, $r=Q+t$. Add $G-1$ along both exterior pieces $[l,P]$ and $[Q,r]$. The resulting excess divergence is $(G-1)(Z_r-Z_l)$. For each $A$ choose $y\in A$, let $V=b_A Z_{A\setminus\{y\}}$ and add
+\[
+ y\longrightarrow r:\ -V Z_l,\qquad
+ l\longrightarrow y:\ -V Z_r .
+\]
+The two divergences sum to $-V Z_y(Z_r-Z_l)$. To implement an arrow use the subset graph of Section 4, moving the initial label to the destination while restoring the spectators. Apply the adjacent transposition word that exchanges the two end labels of the path, skipping steps where the subset is unchanged. This gives precisely the difference of the two endpoint monomials. Each physical edge is traversed at most twice.
+
+Average these flows over $t$ before evaluating cost. Inside the mark, each correction of the first family retains $l$ as its unique label strictly left of $P$, so different $t$ are orthogonal. The other family retains $r$ on the right. Their combined ordinary squared norm there is at most $K/L$. Weighted cross terms with the main flow vanish because the tables and the main flow in the mark ignore these exterior labels. On exterior edges ordinary norms are bounded, and the old inverse rates are bounded. Thus
+\begin{equation}\label{patch}
+ R^+_{\rm patch}\le B+K(1+L+W/L).
+\end{equation}
+
+\subsection{Price per unit length}
+For every fixed finite background, the increment of $R_*$ converges uniformly in $p$ to $\sum_c a_c H_{m,c}(r(p))$, in the sense of arbitrarily small error by first choosing $M$, then $S$. It is nonnegative by monotonicity.
+
+Here are the error estimates. Use a long window, sending its length to infinity first. Write $\pi=e^{-S}$. Any two distinct starts have joint marking probability at most $K\pi^2$ by conditioning on the anchors. For a lower bound tile by $h$-edge blocks and retain old open resistances on blocks disjoint from all new marks. Include \eqref{lower} on all complete marks. Superadditivity gives at least
+\[
+ h^{-1}\EE R^-_{\rm old}(0,h)+(1-K/M)\sum_c a_c H_{m,c}
+        -K(h+m)\pi .
+\]
+Indeed at most an expected fraction $K(h+m)\pi$ of blocks are lost and each costs at most $h/\delta$.
+
+For the upper bound take $L=\lceil e^{S/2}\rceil$. Expand every marked interval by $L$ edges on both sides. On isolated expanded intervals use \eqref{patch}. For marks whose expanded intervals collide, use constant flow on the mark itself at cost at most $KW$. Their intensity is at most $K(L+m)\pi^2$. Retain the old closed flows on $h$-blocks untouched by any expanded interval, and use constant flow on remaining old edges. All pieces concatenate exactly by \eqref{plus}. Incomplete boundary pieces disappear per unit length at fixed parameters. This yields at most
+\[
+ h^{-1}\EE R^+_{\rm old}(0,h)+\sum_c a_c H_{m,c}
+   +K\big[(L+m+h)\pi+\pi W/L+(L+m)\pi^2 W\big].
+\]
+Use \eqref{bracket} first with large $h$, then take $M$ large and $S$ sufficiently large at fixed $M$. This proves the price assertion. At this step the old $h$-block bounds converge uniformly by \eqref{bracket}, while the new lower and upper bounds only need the definition \eqref{rstar} and $R^-\le R^+$.
+
+\section{Realizing the curve}
+First, every continuous nonnegative function $f$ compactly supported in $(0,1)$ can be uniformly approximated by finite positive sums of $H_{m,c}$ with one arbitrarily large common $m$. Indeed $H_{m,c}(x)\le e^{-m|x-c|}$ by the logarithm bound on the larger ratio. Uniformly for $c$ in an interior compact set and bounded $v$,
+\[
+ H_{m,c}(c+v/m)\to h_c(v)=(e^{v/c}+e^{-v/(1-c)})^{-1}.
+\]
+The mass $A(c)=\int_{\mathbb R}h_c(v)\,dv$ is positive and continuous there. Along any $x_m\to x$ the substitution $v=m(x_m-c)$ and the exponential bound give
+$m\int f(c)H_{m,c}(x_m)/A(c)\,dc\to f(x)$,
+including the endpoints. This proves uniform convergence. Use positive Riemann sums at fixed $m$.
+
+Now $R=1/d\ge1$ is lower semicontinuous, possibly infinite. Extend by lower limits to the endpoints. The continuous functions
+\[
+ F_j(p)=\min\left\{j,\inf_{y\in[0,1]}(R(y)+j|p-y|)\right\}
+\]
+increase to $R$, by lower semicontinuity and compactness. Let $R_0=1/C$, $\delta_0=(1-1/C)/2$, $\delta_j=2^{-j}\delta_0$. At stage $j$ let $R_{j-1}$ be the actual finite-layer resistance per edge, continuous by \eqref{bracket}. Take continuous cutoffs $0\le\xi_j\le1$ with compact support in $(0,1)$, eventually one on each interior compact set. Since $r$ is an increasing homeomorphism, the following defines a continuous target increment:
+\[
+ f_j(r(p))=\xi_j(p)\min\{1/j,[F_j(p)-\delta_{j-1}-R_{j-1}(p)]_+\}.
+\]
+By the peak approximation and the price assertion choose a new layer with
+$R_j\ge R_{j-1}$ and $|R_j-R_{j-1}-f_j\circ r|\le\delta_j$ everywhere in the open interval. Skip a zero target. At points of finite $R$, induction gives $R_j\le R-\delta_j$, using $F_j\le R$ and $\delta_{j-1}=2\delta_j$. If the increasing limit were finite and strictly below $R(p)$, each sufficiently late increment would be at least $1/j-\delta_j$, a contradiction.
+
+Every edge is modified at most once since different layers use different gap lengths. In any fixed window the tables therefore eventually stabilize. Open resistances increase, so monotone convergence gives
+\[
+ R_*^{\rm final}(p)=\sup_h\sup_j h^{-1}\EE R^-_j(0,h)
+                 =\sup_j R_j(p)=R(p).
+\]
+Only the nearest two enclosing anchors and a uniform mark are needed for a table. Truncating the two half-line constructions at distance one third of a separating gap uses disjoint inputs except on an event of exponentially small probability (no anchor in one of the two buffers). This gives exponential mixing as well as the coding radius bound. Finally the contribution of a new layer to any prescribed moment is at most
+$(4m+1)(\sum_c a_c)e^{-S}\Phi(Me^S)$,
+which goes to zero after fixing $m,M$. At stage $j$ make this below $2^{-j}$ for the first $j$ functions. This completes the proof of Theorem~\ref{thm}.
+
+\paragraph{Consequences and limits.}
+The possible zero sets are exactly relative $G_\delta$ sets. Necessity follows from $\{D=0\}=\bigcap_j\{D<1/j\}$. For sufficiency write the complement as an increasing union of relatively closed $F_j$ and use $d=\sum_j2^{-j}\ind_{F_j}$. In particular, $d(a/b)=1/b$ in lowest terms and zero at irrationals works because each positive superlevel set is finite. The opposite zero set is impossible by the Baire theorem. If $\EE[1/\min c_i]<\infty$, constant flow gives a uniform positive lower bound. Also $C>1$ leaves indispensable slack for arbitrary targets reaching one. When $C=1$, equality $D(p)=1$ at an interior point forces every table to be identically one almost surely, by the single-edge trial energy and full support.
+
+\paragraph{Checks and status.}
+The accompanying rational calculations enumerate cells for $m=1,2,3$, test flux corrections on four lengths, and solve selected small open and closed problems. A separate test checks the peak bounds and approximates a triangular profile on a finite grid. The limiting arguments are analytical and remain open to independent scrutiny. This is a research note, not a peer-reviewed article.
+
+\paragraph{Contributions.}
+Zhonghan Wang directed the research and set its objectives. OpenAI Codex assisted with the mathematical arguments, literature comparisons, writing, and computational checks. No independent verification of the full proof is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{FJL} A. Faggionato, M. Jara and C. Landim.
+Hydrodynamic behavior of one dimensional subdiffusive exclusion processes with random conductances.
+\href{https://arxiv.org/abs/0709.0306}{arXiv:0709.0306}.
+\bibitem{FGW} T. Funaki, C. Gu and H. Wang.
+Quantitative homogenization and hydrodynamic limit of non-gradient exclusion process.
+\href{https://arxiv.org/abs/2404.12234}{arXiv:2404.12234}.
+\bibitem{N} G. S. Nahum. A gradient model for the Bernstein polynomial basis.
+\href{https://arxiv.org/abs/2411.15954}{arXiv:2411.15954}.
+\bibitem{NW} G. S. Nahum. Hydrodynamic Limit with a Weierstrass-type result.
+\href{https://arxiv.org/abs/2601.10568}{arXiv:2601.10568}.
+\end{thebibliography}
+\end{document}

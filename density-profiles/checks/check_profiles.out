@@ -1,0 +1,6 @@
+756 rational peak checks passed
+m=8, 201 points, max absolute error 0.338849
+m=16, 201 points, max absolute error 0.193419
+m=32, 201 points, max absolute error 0.103703
+m=64, 201 points, max absolute error 0.053739
+m=128, 201 points, max absolute error 0.027360

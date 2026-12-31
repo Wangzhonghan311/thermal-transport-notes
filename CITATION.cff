@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "For a specific result, cite the individual paper using its title and version."
 title: "Transport and equilibrium — computational supplement"
-version: "1.1.0"
-date-released: 2026-12-30
+version: "1.2.0"
+date-released: 2026-12-31
 type: software
 authors:
   - family-names: Wang

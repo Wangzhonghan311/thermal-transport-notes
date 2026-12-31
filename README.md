@@ -1,6 +1,6 @@
 # Transport and equilibrium
 
-**Zhonghan Wang · 30 December 2026 · Collection v1.1.0**
+**Zhonghan Wang · 31 December 2026 · Collection v1.2.0**
 
 How much can a local observation tell us about heat transport? The papers study the statistics needed to predict a response, the behavior of specific chains, and bounds on quantum equilibrium fluctuations.
 
@@ -18,13 +18,21 @@ How much can a local observation tell us about heat transport? The papers study 
 | [Linear second moments without a diffusive heat profile in a connected anharmonic chain](https://wangzhonghan311.github.io/research/renewal-chain/) | [PDF](renewal-chain/renewal-chain.pdf) · [Source](renewal-chain/paper.tex) | [Local charge identities and the coefficient of a separate pinned-model prediction](renewal-chain/checks/) |
 | [Binary harmonic chains with identical three-site laws and different low-frequency scattering orders](https://wangzhonghan311.github.io/research/binary-masses/) | [PDF](binary-masses/binary-masses.pdf) · [Source](binary-masses/paper.tex) | [Parity classes, mass correlations, modular polynomial certificate and a series network](binary-masses/checks/) |
 
+## New research note
+
+[Which density-dependent diffusivities can a single exclusion medium realize?](density-profiles/density-profiles.pdf) · [Source](density-profiles/paper.tex) · [Finite checks](density-profiles/checks)
+
+The note studies the two-time covariance of equilibrium density fluctuations in a fixed random medium. It allows arbitrarily small local rates and classifies bounded nonnegative upper semicontinuous profiles. It makes no claim about a nonlinear hydrodynamic limit for discontinuous coefficients. The proof awaits independent review. Run `python3 -B reproduce.py density-profiles` with a standard Python 3.11+ installation. For the PDF use `SOURCE_DATE_EPOCH=1798675200 tectonic paper.tex` in the new directory.
+
 ## Scope
 
 The papers give their own hypotheses. In particular, the window result uses a known distribution of consecutive bonds. The single-peak conductance guarantee is for a specified pair of oscillators. The phonon resonance calculation does not derive a fractional heat equation. The pinned-chain coefficient is a prediction for a different model from the unpinned example.
 
 ## Author contribution and use of AI
 
-Zhonghan Wang conceived and led the research, defined the objectives and verification standards, reviewed and verified the arguments and results, and takes full responsibility for the manuscript. AI assistance (OpenAI Codex) was used for mathematical derivation, literature checking, numerical and symbolic calculations, drafting, and internal verification.
+For the first nine papers, Zhonghan Wang conceived and led the research, defined the objectives and verification standards, reviewed and verified the arguments and results, and takes full responsibility for the manuscript. AI assistance (OpenAI Codex) was used for mathematical derivation, literature checking, numerical and symbolic calculations, drafting, and internal verification.
+
+For the density-profiles research note, Zhonghan Wang directed the project and set the objectives. OpenAI Codex assisted with the arguments, literature comparisons, writing and checks. No independent verification of this proof is claimed.
 
 ## Run the checks
 
@@ -53,4 +61,4 @@ Use SOURCE_DATE_EPOCH=1798646400 for the two FPUT papers. This writes `paper.pdf
 
 ## Citation
 
-Use the individual manuscript title, Zhonghan Wang, 2026, version 1.0.0 for the two FPUT papers and version 1.0.1 for the other seven, and the paper page linked in the table. The citation file identifies the computational supplement.
+Use the individual manuscript title, Zhonghan Wang, 2026, version 1.0.0 for the new note and the two FPUT papers and version 1.0.1 for the other seven, and the paper page linked in the table. The citation file identifies the computational supplement.
